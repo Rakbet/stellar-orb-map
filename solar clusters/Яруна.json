@@ -1,0 +1,415 @@
+{
+  "name": "Яруна",
+  "schemaVersion": 1,
+  "stars": [
+    {
+      "id": "gen-17h52ln-0",
+      "name": "Пелиэс",
+      "x": -44.666,
+      "y": -75.909,
+      "z": -46.15,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-1",
+      "name": "Талиэль",
+      "x": 318.152,
+      "y": 147.555,
+      "z": 28.427,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-2",
+      "name": "Юмуна",
+      "x": 39.485,
+      "y": -14.058,
+      "z": -257.518,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-3",
+      "name": "Миоанта",
+      "x": 60.988,
+      "y": -61.513,
+      "z": 332.401,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-17h52ln-4",
+      "name": "Пелония",
+      "x": 115.709,
+      "y": 63.541,
+      "z": -99.506,
+      "spectralType": "G",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-5",
+      "name": "Авиира",
+      "x": -87.6,
+      "y": -157.178,
+      "z": -8.9,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-6",
+      "name": "Цирида",
+      "x": 144.708,
+      "y": -116.254,
+      "z": -306.463,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-7",
+      "name": "Риоорра",
+      "x": 223.498,
+      "y": -183.521,
+      "z": -21.132,
+      "spectralType": "G",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-8",
+      "name": "Норон",
+      "x": 112.48,
+      "y": -337.064,
+      "z": -79.626,
+      "spectralType": "G",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-9",
+      "name": "Валис",
+      "x": -209.557,
+      "y": 148.784,
+      "z": -133.42,
+      "spectralType": "G",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-10",
+      "name": "Пелай",
+      "x": 92.171,
+      "y": -260.776,
+      "z": -105.295,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-11",
+      "name": "Орория",
+      "x": 212.923,
+      "y": 262.606,
+      "z": 10.106,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-12",
+      "name": "Лирония",
+      "x": -323.223,
+      "y": -89.872,
+      "z": 114.411,
+      "spectralType": "F",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-13",
+      "name": "Ланерин",
+      "x": -105.259,
+      "y": 66.911,
+      "z": -128.322,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-14",
+      "name": "Зарай",
+      "x": 34.631,
+      "y": -2.55,
+      "z": 5.817,
+      "spectralType": "BLACK_HOLE",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      },
+      "starDisplayScale": 2.1
+    },
+    {
+      "id": "gen-17h52ln-15",
+      "name": "Ланат",
+      "x": 132.257,
+      "y": -188.423,
+      "z": -45.733,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-16",
+      "name": "Велерин",
+      "x": -117.378,
+      "y": 77.405,
+      "z": 158.727,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-17",
+      "name": "Белолис",
+      "x": 310.684,
+      "y": -177.087,
+      "z": 166.097,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-18",
+      "name": "Орианта",
+      "x": 215.274,
+      "y": 134.329,
+      "z": 263.4,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-19",
+      "name": "Аэрея",
+      "x": 21.315,
+      "y": -150.052,
+      "z": -79.015,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-20",
+      "name": "Велум",
+      "x": -14.26,
+      "y": 43.238,
+      "z": 176.368,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-21",
+      "name": "Ренанта",
+      "x": -170.459,
+      "y": -229.546,
+      "z": -20.933,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-22",
+      "name": "Миоион",
+      "x": 390.934,
+      "y": -9.377,
+      "z": -53.94,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null
+    },
+    {
+      "id": "gen-17h52ln-23",
+      "name": "Поларис",
+      "x": -56.252,
+      "y": 330.678,
+      "z": -131.151,
+      "spectralType": "F",
+      "secondarySpectralType": null,
+      "sceneId": null
+    }
+  ],
+  "routes": [
+    {
+      "a": "gen-17h52ln-0",
+      "b": "gen-17h52ln-14"
+    },
+    {
+      "a": "gen-17h52ln-0",
+      "b": "gen-17h52ln-13"
+    },
+    {
+      "a": "gen-17h52ln-13",
+      "b": "gen-17h52ln-9"
+    },
+    {
+      "a": "gen-17h52ln-14",
+      "b": "gen-17h52ln-4"
+    },
+    {
+      "a": "gen-17h52ln-0",
+      "b": "gen-17h52ln-19"
+    },
+    {
+      "a": "gen-17h52ln-19",
+      "b": "gen-17h52ln-5"
+    },
+    {
+      "a": "gen-17h52ln-5",
+      "b": "gen-17h52ln-21"
+    },
+    {
+      "a": "gen-17h52ln-19",
+      "b": "gen-17h52ln-10"
+    },
+    {
+      "a": "gen-17h52ln-10",
+      "b": "gen-17h52ln-8"
+    },
+    {
+      "a": "gen-17h52ln-10",
+      "b": "gen-17h52ln-15"
+    },
+    {
+      "a": "gen-17h52ln-15",
+      "b": "gen-17h52ln-7"
+    },
+    {
+      "a": "gen-17h52ln-14",
+      "b": "gen-17h52ln-20"
+    },
+    {
+      "a": "gen-17h52ln-20",
+      "b": "gen-17h52ln-16"
+    },
+    {
+      "a": "gen-17h52ln-4",
+      "b": "gen-17h52ln-2"
+    },
+    {
+      "a": "gen-17h52ln-2",
+      "b": "gen-17h52ln-6"
+    },
+    {
+      "a": "gen-17h52ln-20",
+      "b": "gen-17h52ln-3"
+    },
+    {
+      "a": "gen-17h52ln-7",
+      "b": "gen-17h52ln-17"
+    },
+    {
+      "a": "gen-17h52ln-9",
+      "b": "gen-17h52ln-23"
+    },
+    {
+      "a": "gen-17h52ln-4",
+      "b": "gen-17h52ln-11"
+    },
+    {
+      "a": "gen-17h52ln-11",
+      "b": "gen-17h52ln-1"
+    },
+    {
+      "a": "gen-17h52ln-1",
+      "b": "gen-17h52ln-22"
+    },
+    {
+      "a": "gen-17h52ln-21",
+      "b": "gen-17h52ln-12"
+    },
+    {
+      "a": "gen-17h52ln-1",
+      "b": "gen-17h52ln-18"
+    },
+    {
+      "a": "gen-17h52ln-3",
+      "b": "gen-17h52ln-18"
+    },
+    {
+      "a": "gen-17h52ln-4",
+      "b": "gen-17h52ln-0"
+    },
+    {
+      "a": "gen-17h52ln-6",
+      "b": "gen-17h52ln-10"
+    },
+    {
+      "a": "gen-17h52ln-7",
+      "b": "gen-17h52ln-10"
+    },
+    {
+      "a": "gen-17h52ln-8",
+      "b": "gen-17h52ln-15"
+    },
+    {
+      "a": "gen-17h52ln-12",
+      "b": "gen-17h52ln-16"
+    },
+    {
+      "a": "gen-17h52ln-16",
+      "b": "gen-17h52ln-14"
+    },
+    {
+      "a": "gen-17h52ln-21",
+      "b": "gen-17h52ln-19"
+    },
+    {
+      "a": "gen-17h52ln-22",
+      "b": "gen-17h52ln-7"
+    },
+    {
+      "a": "gen-17h52ln-23",
+      "b": "gen-17h52ln-13"
+    },
+    {
+      "a": "gen-17h52ln-5",
+      "b": "gen-17h52ln-0"
+    },
+    {
+      "a": "gen-17h52ln-22",
+      "b": "gen-17h52ln-17"
+    },
+    {
+      "a": "gen-17h52ln-19",
+      "b": "gen-17h52ln-15"
+    }
+  ]
+}

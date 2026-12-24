@@ -1,0 +1,3891 @@
+/* ==========================================================================
+   Stellar Orb Map — Foundry VTT v14
+   All rules are scoped under .stellar-orb-map so the module never leaks styles
+   into the host interface. Two surfaces share the palette:
+     .som-orb-app      frameless circular glass orb (players + GM)
+     .som-editor-window framed ApplicationV2 editor (GM only)
+   ========================================================================== */
+
+/* Colour tokens live in styles/stellar-orb-themes.css (loaded after this file). */
+
+.stellar-orb-map {
+  --som-ink: #e9f5ff;
+  --som-ink-soft: #c2dcf4;
+  --som-muted: #83a8cb;
+  --som-faint: #6282a2;
+  --som-cyan: #73d8ff;
+  --som-mint: #75ffd2;
+  --som-gold: #ffd166;
+  --som-amber: #ffc857;
+  --som-danger: #ff8d9d;
+  --som-bg: #061225;
+  --som-panel: #0a1c36;
+  --som-line: rgba(105, 181, 255, 0.17);
+  --som-font: "Signika", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color-scheme: dark;
+}
+
+.stellar-orb-map *,
+.stellar-orb-map *::before,
+.stellar-orb-map *::after {
+  box-sizing: border-box;
+}
+
+.stellar-orb-map [hidden] {
+  display: none !important;
+}
+
+.stellar-orb-map button {
+  font-family: var(--som-font);
+  text-shadow: none;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.stellar-orb-map button:focus-visible {
+  outline: 2px solid #9fe6ff;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   1. Player orb — frame, glass, stage, labels
+   ========================================================================== */
+
+.som-orb-app {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  pointer-events: none;
+  font-family: var(--som-font);
+  color: var(--som-ink);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.som-orb {
+  container-type: size;
+  container-name: som-orb;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  overflow: visible;
+  border-radius: 50%;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  color: var(--som-ink);
+  background:
+    radial-gradient(circle at 30% 22%, rgba(174, 224, 255, 0.13) 0%, rgba(83, 152, 235, 0.05) 22%, rgba(48, 105, 210, 0) 43%),
+    radial-gradient(circle at 66% 78%, rgba(68, 129, 224, 0.075) 0%, rgba(30, 74, 175, 0) 40%),
+    radial-gradient(circle at 50% 48%, rgba(12, 43, 105, 0.62) 0%, rgba(7, 28, 78, 0.74) 38%, rgba(4, 18, 54, 0.86) 64%, rgba(2, 11, 34, 0.94) 84%, rgba(1, 7, 22, 0.985) 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(162, 216, 248, 0.72),
+    inset 0 0 0 1.5px rgba(207, 236, 255, 0.28),
+    inset 0 0 22px rgba(114, 194, 245, 0.46),
+    inset 0 -28px 54px rgba(1, 9, 32, 0.72),
+    0 0 0 4px rgba(63, 139, 235, 0.12),
+    0 0 24px rgba(61, 151, 235, 0.46),
+    0 0 68px rgba(25, 94, 216, 0.27),
+    0 22px 50px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(4px) saturate(118%);
+  -webkit-backdrop-filter: blur(4px) saturate(118%);
+}
+
+.som-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(215, 240, 255, 0.17) 0%, rgba(174, 216, 245, 0.04) 18%, transparent 33%),
+    radial-gradient(circle at 77% 83%, rgba(80, 148, 228, 0.075) 0%, transparent 30%);
+  box-shadow:
+    inset 0 0 15px 2px rgba(148, 211, 246, 0.3),
+    inset 0 0 70px rgba(29, 87, 205, 0.17);
+}
+
+.som-orb::after {
+  content: "";
+  position: absolute;
+  inset: 2.3%;
+  z-index: 7;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 44% 13% at 32% 3.2%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 80%),
+    radial-gradient(ellipse 24% 8% at 76% 96%, rgba(130, 207, 255, 0.16) 0%, transparent 80%);
+  opacity: 0.7;
+  mix-blend-mode: screen;
+}
+
+.som-orb-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.stellar-orb-map .som-webgl-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stellar-orb-map .som-label-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stellar-orb-map .som-star-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 211, 255, 0.24);
+  background: rgba(4, 17, 40, 0.78);
+  color: #eaf6ff;
+  font-family: var(--som-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.012em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.38), 0 0 12px rgba(83, 178, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.som-star-label.is-ordinary {
+  max-width: 175px;
+  padding: 2px 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #b8d8f5;
+  background: rgba(4, 16, 38, 0.58);
+  border-color: rgba(124, 190, 255, 0.14);
+  box-shadow: none;
+  opacity: 0.9;
+}
+
+.som-star-label.is-hovered {
+  color: #ffffff;
+  background: rgba(9, 28, 56, 0.9);
+  border-color: rgba(185, 228, 255, 0.6);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.42), 0 0 14px rgba(130, 210, 255, 0.18);
+}
+
+.som-star-label.is-pending {
+  color: #b9efff;
+  background: rgba(5, 30, 56, 0.9);
+  border-color: rgba(111, 216, 255, 0.68);
+  box-shadow: 0 0 15px rgba(76, 190, 255, 0.22);
+}
+
+.som-star-label.is-selected {
+  color: #ffe4a3;
+  background: rgba(43, 30, 8, 0.9);
+  border-color: rgba(255, 209, 102, 0.68);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.42), 0 0 16px rgba(255, 200, 87, 0.24);
+}
+
+.som-star-label.is-active {
+  color: #b5ffe9;
+  background: rgba(7, 44, 42, 0.92);
+  border-color: rgba(117, 255, 210, 0.68);
+  font-weight: 700;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4), 0 0 18px rgba(117, 255, 210, 0.28);
+}
+
+.som-star-label.is-active::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  vertical-align: 2px;
+  background: var(--som-mint);
+  box-shadow: 0 0 7px rgba(117, 255, 210, 0.9);
+}
+
+/* Orb HUD */
+
+.som-orb-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  font-family: var(--som-font);
+  color: var(--som-ink);
+}
+
+.som-location {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  max-width: 31%;
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  background: rgba(4, 19, 43, 0.56);
+  border: 1px solid rgba(125, 255, 213, 0.25);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.06), 0 0 18px rgba(68, 224, 183, 0.08);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.som-location-mark {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--som-mint);
+  box-shadow: 0 0 8px rgba(117, 255, 210, 0.9), 0 0 0 3px rgba(117, 255, 210, 0.13);
+  animation: som-location-pulse 2.8s ease-in-out infinite;
+}
+
+.som-location-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.1;
+}
+
+.som-eyebrow {
+  color: #8fffe0;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.som-location-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #edfbff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.28;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.som-location.is-unknown {
+  border-color: rgba(140, 188, 238, 0.19);
+  background: rgba(4, 17, 40, 0.5);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.som-location.is-unknown .som-location-mark {
+  background: #8ea9c6;
+  box-shadow: none;
+  animation: none;
+}
+
+.som-location.is-unknown .som-eyebrow {
+  color: #9ab8d8;
+  letter-spacing: 0.13em;
+}
+
+.som-location.is-unknown .som-location-name {
+  color: #b8cee5;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.som-route-card {
+  position: absolute;
+  left: 50%;
+  bottom: 12.5%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 72%;
+  min-width: 160px;
+  padding: 11px 16px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(121, 194, 255, 0.26);
+  background: linear-gradient(155deg, rgba(9, 29, 59, 0.88), rgba(4, 16, 37, 0.92));
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.38),
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 0 24px rgba(45, 135, 255, 0.12);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  color: #e9f5ff;
+  text-align: center;
+  pointer-events: none;
+}
+
+.som-route-card[data-kind="route"] {
+  border-color: rgba(255, 208, 112, 0.32);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.38),
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 0 26px rgba(255, 190, 72, 0.1);
+}
+
+.som-route-card[data-kind="unreachable"] {
+  border-color: rgba(255, 127, 144, 0.34);
+}
+
+.som-route-card[data-kind="here"] {
+  border-color: rgba(117, 255, 210, 0.34);
+}
+
+.som-route-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 18px 0 1px;
+  text-align: left;
+}
+
+.som-route-kicker {
+  color: #90b7dd;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.135em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.som-route-card[data-kind="route"] .som-route-kicker {
+  color: #ffd98a;
+}
+
+.som-route-card[data-kind="unreachable"] .som-route-kicker {
+  color: #ffa2ae;
+}
+
+.som-route-card[data-kind="here"] .som-route-kicker {
+  color: #8fffe0;
+}
+
+.som-route-total {
+  flex: 0 0 auto;
+  color: #ffe1a0;
+  font-family: var(--som-font);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 0 16px rgba(255, 200, 87, 0.28);
+}
+
+.som-route-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 6px;
+  margin-top: 6px;
+  color: #e8f4ff;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.som-route-node {
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.som-route-arrow {
+  color: rgba(139, 197, 255, 0.58);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.som-route-card[data-kind="route"] .som-route-arrow {
+  color: rgba(255, 209, 128, 0.68);
+}
+
+.som-route-card[data-kind="route"] .som-route-node:last-child {
+  color: #ffe4a8;
+}
+
+.som-route-card[data-kind="here"] .som-route-node {
+  color: #b5ffe9;
+}
+
+.som-route-note {
+  margin-top: 5px;
+  color: #a8c4e4;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.som-route-card[data-kind="unreachable"] .som-route-note {
+  color: #d9b9c2;
+}
+
+.som-route-dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(136, 192, 255, 0.08);
+  color: #9bbbd9;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.som-route-dismiss svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.som-route-dismiss:hover {
+  background: rgba(158, 211, 255, 0.18);
+  color: #ffffff;
+}
+
+.som-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 25%;
+  color: #d9edff;
+  text-align: center;
+}
+
+.som-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  color: #a8ddff;
+  background: radial-gradient(circle at 35% 25%, rgba(102, 180, 255, 0.22), rgba(6, 27, 61, 0.5));
+  border: 1px solid rgba(132, 205, 255, 0.28);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.12), 0 0 26px rgba(58, 152, 255, 0.2);
+}
+
+.som-empty-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.som-empty strong {
+  font-family: var(--som-font);
+  font-size: 16px;
+  font-weight: 700;
+  color: #e5f3ff;
+}
+
+.som-empty span {
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #9ebfdf;
+}
+
+.som-orb-chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  font-family: var(--som-font);
+}
+
+.som-orb .som-orb-button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(165, 222, 255, 0.34);
+  background: radial-gradient(circle at 35% 25%, rgba(44, 98, 172, 0.92), rgba(5, 23, 53, 0.95));
+  color: #d9efff;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 0.82;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.18), 0 0 12px rgba(75, 165, 255, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.som-orb .som-orb-button svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+.som-orb .som-orb-button:hover {
+  opacity: 1;
+  color: #ffffff;
+  border-color: rgba(190, 235, 255, 0.78);
+  background: radial-gradient(circle at 35% 25%, rgba(65, 140, 225, 0.96), rgba(11, 44, 92, 0.96));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.25), 0 0 18px rgba(95, 190, 255, 0.36);
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.som-orb .som-orb-button:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+.som-orb .som-orb-button:focus-visible {
+  opacity: 1;
+  outline: 2px solid #a9e8ff;
+  outline-offset: 3px;
+}
+
+.som-orb .som-orb-reset {
+  left: 68.4%;
+  top: 4.6%;
+}
+
+.som-orb .som-orb-lock {
+  left: 78.1%;
+  top: 9.9%;
+}
+
+.som-orb .som-orb-lock.is-active {
+  opacity: 1;
+  color: #ffe3a0;
+  border-color: rgba(255, 214, 130, 0.85);
+  background: radial-gradient(circle at 35% 25%, rgba(132, 100, 38, 0.96), rgba(37, 27, 12, 0.96));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.25), 0 0 18px rgba(255, 196, 85, 0.4);
+}
+
+.som-orb .som-orb-close {
+  left: 86.4%;
+  top: 17.2%;
+}
+
+.som-orb .som-orb-close:hover {
+  border-color: rgba(255, 174, 185, 0.78);
+  background: radial-gradient(circle at 35% 25%, rgba(172, 65, 88, 0.95), rgba(55, 14, 28, 0.96));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.22), 0 0 18px rgba(255, 110, 135, 0.35);
+}
+
+.som-orb .som-orb-resize {
+  left: 73%;
+  top: 93.26%;
+  cursor: nwse-resize;
+  color: #c3e7ff;
+}
+
+.som-orb .som-orb-resize:hover {
+  color: #fff3cf;
+  border-color: rgba(255, 220, 150, 0.74);
+  background: radial-gradient(circle at 35% 25%, rgba(105, 115, 142, 0.95), rgba(20, 36, 66, 0.96));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.24), 0 0 18px rgba(255, 209, 102, 0.24);
+}
+
+.som-orb.is-moving,
+.som-orb.is-moving * {
+  cursor: grabbing !important;
+}
+
+.som-orb.is-resizing,
+.som-orb.is-resizing * {
+  cursor: nwse-resize !important;
+}
+
+.som-webgl-error {
+  position: absolute;
+  inset: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #d9edff;
+  text-align: center;
+  font-family: var(--som-font);
+  pointer-events: none;
+}
+
+.som-webgl-error strong {
+  font-size: 15px;
+}
+
+.som-webgl-error span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a3c3e1;
+}
+
+@keyframes som-location-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(117, 255, 210, 0.9), 0 0 0 3px rgba(117, 255, 210, 0.13); }
+  50% { box-shadow: 0 0 11px rgba(117, 255, 210, 1), 0 0 0 5px rgba(117, 255, 210, 0.05); }
+}
+
+@keyframes som-soft-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@container som-orb (max-width: 540px) {
+  .som-location {
+    top: 1.6%;
+    gap: 7px;
+    padding: 5px 11px 5px 9px;
+  }
+
+  .som-location-mark {
+    width: 6px;
+    height: 6px;
+  }
+
+  .som-eyebrow {
+    font-size: 7.5px;
+    letter-spacing: 0.13em;
+  }
+
+  .som-location-name {
+    font-size: 11.5px;
+  }
+
+  .som-route-card {
+    bottom: 11%;
+    max-width: 76%;
+    min-width: 138px;
+    padding: 9px 12px 10px;
+    border-radius: 14px;
+  }
+
+  .som-route-top {
+    gap: 8px;
+    padding-right: 16px;
+  }
+
+  .som-route-kicker {
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .som-route-total {
+    font-size: 16px;
+  }
+
+  .som-route-path {
+    gap: 1px 4px;
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .som-route-arrow {
+    font-size: 10px;
+  }
+
+  .som-route-note {
+    margin-top: 4px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .som-route-dismiss {
+    top: 6px;
+    right: 6px;
+    width: 19px;
+    height: 19px;
+  }
+
+  .som-route-dismiss svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .som-empty strong {
+    font-size: 13.5px;
+  }
+
+  .som-empty span {
+    font-size: 10.5px;
+  }
+
+  .som-empty-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .som-orb .som-orb-button {
+    width: 29px;
+    height: 29px;
+  }
+
+  .som-orb .som-orb-button svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .stellar-orb-map .som-star-label {
+    padding: 2px 7px;
+    font-size: 11px;
+  }
+}
+
+@container som-orb (min-width: 880px) {
+  .som-location {
+    gap: 11px;
+    padding: 8px 18px 8px 15px;
+  }
+
+  .som-location-mark {
+    width: 9px;
+    height: 9px;
+  }
+
+  .som-eyebrow {
+    font-size: 10.5px;
+  }
+
+  .som-location-name {
+    font-size: 17px;
+  }
+
+  .som-route-card {
+    bottom: 13%;
+    max-width: 70%;
+    padding: 14px 20px 15px;
+    border-radius: 19px;
+  }
+
+  .som-route-kicker {
+    font-size: 10.5px;
+  }
+
+  .som-route-total {
+    font-size: 24px;
+  }
+
+  .som-route-path {
+    gap: 3px 8px;
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  .som-route-note {
+    margin-top: 6px;
+    font-size: 13.5px;
+  }
+
+  .som-route-dismiss {
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .som-orb .som-orb-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .som-orb .som-orb-button svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .stellar-orb-map .som-star-label {
+    padding: 4px 12px;
+    font-size: 14px;
+  }
+}
+
+/* ==========================================================================
+   2. Editor — Foundry window overrides and overall layout
+   ========================================================================== */
+
+.som-editor-window {
+  --som-ink: #e9f5ff;
+  --som-muted: #83a8cb;
+  --som-mint: #75ffd2;
+  --som-gold: #ffd166;
+  --som-danger: #ff9eab;
+  --som-font: "Signika", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
+  min-width: 820px;
+  min-height: 560px;
+  border: 1px solid rgba(105, 181, 255, 0.22);
+  border-radius: 14px;
+  background: #061225;
+  color: var(--som-ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  color-scheme: dark;
+  font-family: var(--som-font);
+}
+
+.som-editor-window > .window-header {
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, #0e223f 0%, #0a192e 100%);
+  border-bottom: 1px solid rgba(103, 176, 255, 0.17);
+  color: #dcecff;
+}
+
+.som-editor-window > .window-header .window-title {
+  color: #dcecff;
+  font-family: var(--som-font);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.som-editor-window > .window-header .header-control {
+  color: #9cc0e2;
+}
+
+.som-editor-window > .window-header .header-control:hover {
+  color: #ffffff;
+}
+
+.som-editor-window > .window-header > .som-window-control {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin: 0 1px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #a3c7e8;
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.som-editor-window > .window-header > .som-window-control svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.som-editor-window > .window-header > .som-window-control:hover {
+  color: #ffffff;
+  border-color: rgba(144, 207, 255, 0.24);
+  background: rgba(93, 163, 238, 0.16);
+}
+
+.som-editor-window > .window-header > .som-window-close:hover {
+  color: #ffd2d8;
+  border-color: rgba(255, 132, 148, 0.35);
+  background: rgba(255, 86, 110, 0.17);
+}
+
+.som-editor-window > .window-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--som-ink);
+}
+
+.som-editor-window .som-editor {
+  container-type: inline-size;
+  container-name: som-editor;
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #061225;
+  color: var(--som-ink);
+  font-family: var(--som-font);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Toolbar */
+
+.som-editor .som-editor-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 62px;
+  padding: 11px 16px;
+  z-index: 6;
+  background: linear-gradient(180deg, rgba(12, 30, 57, 0.985), rgba(8, 21, 42, 0.985));
+  border-bottom: 1px solid rgba(104, 180, 255, 0.16);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
+}
+
+.som-editor .som-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.som-editor .som-brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  color: #a5e5ff;
+  border: 1px solid rgba(125, 202, 255, 0.29);
+  background: radial-gradient(circle at 30% 20%, rgba(85, 176, 255, 0.35), rgba(20, 55, 110, 0.62));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.15), 0 0 18px rgba(55, 150, 255, 0.17);
+}
+
+.som-editor .som-brand-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+.som-editor .som-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.som-editor .som-brand-text strong {
+  color: #ecf7ff;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: 0.012em;
+  white-space: nowrap;
+}
+
+.som-editor .som-stats {
+  color: #84a9cd;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.012em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.som-editor .som-tools {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(105, 183, 255, 0.12);
+  background: rgba(3, 12, 27, 0.55);
+}
+
+.som-editor .som-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #98b9d9;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.som-editor .som-tool svg {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  opacity: 0.88;
+}
+
+.som-editor .som-tool:hover {
+  color: #e8f5ff;
+  background: rgba(96, 169, 255, 0.09);
+}
+
+.som-editor .som-tool.is-active {
+  color: #f0faff;
+  border-color: rgba(112, 201, 255, 0.41);
+  background: linear-gradient(180deg, rgba(49, 134, 235, 0.43), rgba(27, 93, 184, 0.33));
+  box-shadow: 0 0 16px rgba(56, 154, 255, 0.2), inset 0 1px rgba(255, 255, 255, 0.13);
+}
+
+.som-editor .som-tool.is-active svg {
+  color: #93e4ff;
+  opacity: 1;
+}
+
+.som-editor .som-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.som-editor .som-save-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 88px;
+  padding-right: 2px;
+  color: #88abc9;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.som-editor .som-save-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #75ffd2;
+  box-shadow: 0 0 7px rgba(117, 255, 210, 0.72);
+}
+
+.som-editor .som-save-status[data-state="saving"] .som-save-dot {
+  background: #ffd166;
+  box-shadow: 0 0 7px rgba(255, 209, 102, 0.62);
+  animation: som-soft-blink 1s ease-in-out infinite;
+}
+
+.som-editor .som-save-status[data-state="error"] {
+  color: #ff9eab;
+}
+
+.som-editor .som-save-status[data-state="error"] .som-save-dot {
+  background: #ff7d8e;
+  box-shadow: 0 0 7px rgba(255, 110, 130, 0.65);
+}
+
+.som-editor .som-button-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(105, 183, 255, 0.1);
+  background: rgba(3, 12, 27, 0.5);
+}
+
+.som-editor .som-icon-button,
+.som-editor .som-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a8c6e3;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.som-editor .som-icon-button {
+  width: 30px;
+}
+
+.som-editor .som-text-button {
+  padding: 0 9px;
+}
+
+.som-editor .som-icon-button svg,
+.som-editor .som-text-button svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.som-editor .som-icon-button:hover:not(:disabled),
+.som-editor .som-text-button:hover:not(:disabled) {
+  color: #f2f9ff;
+  border-color: rgba(110, 190, 255, 0.19);
+  background: rgba(92, 166, 255, 0.12);
+}
+
+.som-editor .som-icon-button:disabled,
+.som-editor .som-text-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.som-editor .som-icon-button:active:not(:disabled),
+.som-editor .som-text-button:active:not(:disabled) {
+  background: rgba(92, 166, 255, 0.19);
+}
+
+.som-editor .som-text-button.is-active {
+  color: #f3fbff;
+  border-color: rgba(112, 201, 255, 0.4);
+  background: linear-gradient(180deg, rgba(49, 134, 235, 0.4), rgba(27, 93, 184, 0.3));
+}
+
+/* Saved clusters popover, anchored under the toolbar. */
+.som-editor .som-saved-popover {
+  position: absolute;
+  top: 66px;
+  right: 14px;
+  z-index: 30;
+  width: 310px;
+  max-width: calc(100% - 28px);
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(111, 190, 255, 0.28);
+  background: linear-gradient(165deg, rgba(12, 34, 67, 0.988), rgba(5, 18, 40, 0.994));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px rgba(255, 255, 255, 0.07);
+  color: #e6f3ff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.som-editor .som-saved-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 4px 4px;
+}
+
+.som-editor .som-saved-head .som-icon-button {
+  width: 28px;
+  height: 28px;
+  color: #8fb6da;
+}
+
+.som-editor .som-saved-head .som-icon-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.som-editor .som-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 286px;
+  margin: 4px 0 8px;
+  overflow-y: auto;
+  scrollbar-color: rgba(95, 162, 230, 0.35) transparent;
+  scrollbar-width: thin;
+}
+
+.som-editor .som-saved-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 35px;
+  margin: 0;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(105, 170, 240, 0.13);
+  background: rgba(4, 16, 36, 0.44);
+  color: #d9ebfc;
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.som-editor .som-saved-item:hover {
+  color: #ffffff;
+  border-color: rgba(116, 200, 255, 0.38);
+  background: rgba(71, 151, 243, 0.17);
+}
+
+.som-editor .som-saved-item-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: #ffd166;
+  opacity: 0.9;
+}
+
+.som-editor .som-saved-item-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.som-editor .som-saved-item-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.som-editor .som-saved-empty {
+  padding: 15px 10px;
+  color: #89aacb;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11.5px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.som-editor .som-saved-folder {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 2px;
+  border-top: 1px solid rgba(102, 175, 245, 0.13);
+  color: #7397ba;
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.som-editor .som-saved-folder svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Editor body and 3D viewport */
+
+.som-editor .som-editor-body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.som-editor .som-editor-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  background:
+    radial-gradient(1.2px 1.2px at 12% 22%, rgba(206, 234, 255, 0.58), transparent 100%),
+    radial-gradient(1px 1px at 31% 69%, rgba(177, 221, 255, 0.48), transparent 100%),
+    radial-gradient(1.4px 1.4px at 47% 14%, rgba(220, 240, 255, 0.52), transparent 100%),
+    radial-gradient(1px 1px at 68% 34%, rgba(188, 226, 255, 0.45), transparent 100%),
+    radial-gradient(1.5px 1.5px at 83% 62%, rgba(212, 238, 255, 0.55), transparent 100%),
+    radial-gradient(1px 1px at 58% 88%, rgba(169, 216, 255, 0.44), transparent 100%),
+    radial-gradient(1px 1px at 91% 14%, rgba(204, 233, 255, 0.46), transparent 100%),
+    radial-gradient(1.1px 1.1px at 22% 87%, rgba(189, 226, 255, 0.4), transparent 100%),
+    radial-gradient(ellipse at 50% 44%, rgba(25, 77, 148, 0.5) 0%, rgba(9, 31, 66, 0.86) 44%, #040d1d 100%);
+}
+
+.som-editor .som-editor-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: inset 0 0 96px rgba(1, 7, 18, 0.56);
+}
+
+.som-editor .som-editor-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.som-editor .som-editor-stage .som-label-layer {
+  overflow: hidden;
+}
+
+.som-editor .som-editor-hint {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 5;
+  max-width: calc(100% - 400px);
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(105, 183, 255, 0.14);
+  background: rgba(4, 15, 33, 0.76);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  color: #a9c7e3;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11.5px;
+  line-height: 1.45;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.som-editor .som-editor-legend {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(105, 183, 255, 0.12);
+  background: rgba(4, 15, 33, 0.72);
+  color: #8fb0d1;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.som-editor .som-editor-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.som-editor .som-legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.som-editor .som-legend-dot.is-active {
+  background: #75ffd2;
+  box-shadow: 0 0 6px rgba(117, 255, 210, 0.72);
+}
+
+.som-editor .som-legend-dot.is-selected {
+  background: #ffd166;
+  box-shadow: 0 0 6px rgba(255, 209, 102, 0.68);
+}
+
+.som-editor .som-legend-line {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 3px solid var(--som-accent-strong, #8adcff);
+  border-radius: 2px;
+}
+
+.som-editor .som-legend-line.is-route {
+  border-top-color: var(--som-accent-strong, #8adcff);
+  box-shadow: 0 0 6px rgba(var(--som-accent-rgb), 0.55);
+}
+
+.som-editor .som-legend-line.is-drop {
+  border-top-width: 1px;
+  border-top-color: rgba(var(--som-accent-rgb), 0.72);
+  border-radius: 0;
+}
+
+.som-editor .som-editor-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 7;
+  max-width: 78%;
+  padding: 8px 15px;
+  border-radius: 11px;
+  border: 1px solid rgba(113, 191, 255, 0.27);
+  background: rgba(6, 21, 43, 0.94);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  color: #dceeff;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 12px;
+  line-height: 1.42;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.som-editor .som-editor-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.som-editor .som-editor-toast[data-kind="success"] {
+  border-color: rgba(117, 255, 210, 0.38);
+  color: #c9ffed;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), 0 0 20px rgba(70, 210, 170, 0.1);
+}
+
+.som-editor .som-editor-toast[data-kind="warning"] {
+  border-color: rgba(255, 209, 102, 0.42);
+  color: #ffe8b4;
+}
+
+.som-editor .som-editor-toast[data-kind="error"] {
+  border-color: rgba(255, 127, 144, 0.48);
+  color: #ffd3d9;
+}
+
+.som-editor .som-webgl-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px;
+  color: #dbeafb;
+  text-align: center;
+}
+
+.som-webgl-fallback strong {
+  font-size: 15px;
+}
+
+.som-webgl-fallback span {
+  font-size: 12px;
+  color: #9bbbd9;
+}
+
+/* ==========================================================================
+   3. Editor inspector
+   ========================================================================== */
+
+.som-editor .som-inspector {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: 0 0 326px;
+  flex-direction: column;
+  gap: 8px;
+  width: 326px;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-left: 1px solid rgba(102, 178, 255, 0.16);
+  background: linear-gradient(180deg, rgba(9, 25, 48, 0.985), rgba(5, 16, 34, 0.995));
+  scrollbar-color: rgba(95, 162, 230, 0.35) transparent;
+  scrollbar-width: thin;
+}
+
+.som-editor .som-inspector::-webkit-scrollbar {
+  width: 8px;
+}
+
+.som-editor .som-inspector::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgba(95, 162, 230, 0.3);
+}
+
+.som-editor .som-search {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.som-editor .som-search input {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  padding: 0 34px 0 34px;
+  border-radius: 11px;
+  border: 1px solid rgba(103, 176, 249, 0.19);
+  background: rgba(3, 13, 29, 0.62);
+  color: #e8f4ff;
+  font-family: var(--som-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.som-editor .som-search input::placeholder {
+  color: #6788a9;
+  opacity: 1;
+}
+
+.som-editor .som-search input:hover {
+  border-color: rgba(122, 197, 255, 0.37);
+}
+
+.som-editor .som-search input:focus {
+  border-color: rgba(111, 207, 255, 0.64);
+  background: rgba(3, 15, 34, 0.86);
+  box-shadow: 0 0 0 3px rgba(70, 162, 255, 0.13), inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.som-editor .som-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  display: inline-flex;
+  color: #7399be;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.som-editor .som-search-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.som-editor .som-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #85abd0;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.som-editor .som-search-clear:hover {
+  background: rgba(121, 183, 255, 0.12);
+  color: #ffffff;
+}
+
+.som-editor .som-search-clear svg {
+  width: 13px;
+  height: 13px;
+}
+
+.som-editor .som-search-results {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 252px;
+  margin-top: -3px;
+  padding: 5px;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(108, 183, 255, 0.2);
+  background: rgba(5, 19, 41, 0.96);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+}
+
+.som-editor .som-search-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #dcecfb;
+  font-family: var(--som-font);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.som-editor .som-search-result:hover {
+  border-color: rgba(108, 186, 255, 0.2);
+  background: rgba(80, 160, 255, 0.13);
+  color: #ffffff;
+}
+
+.som-editor .som-search-result-dot {
+  flex: 0 0 14px;
+  width: 14px;
+  font-size: 10px;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 6px currentColor;
+}
+
+.som-editor .som-search-result-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.som-editor .som-search-result-meta {
+  flex: 0 0 auto;
+  color: #7b9bbd;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.som-editor .som-search-empty,
+.som-editor .som-search-more {
+  padding: 8px 10px;
+  color: #86a7c7;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.som-editor .som-panel {
+  flex: 0 0 auto;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(100, 176, 255, 0.13);
+  background: linear-gradient(155deg, rgba(19, 47, 84, 0.48), rgba(8, 25, 50, 0.46));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.som-editor .som-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+  margin-bottom: 9px;
+}
+
+.som-editor .som-kicker {
+  color: #82aad1;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.som-editor .som-heading-icon {
+  display: inline-flex;
+  color: #ffd166;
+  opacity: 0.88;
+}
+
+.som-editor .som-heading-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.som-editor .som-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(117, 255, 210, 0.34);
+  background: rgba(38, 154, 128, 0.18);
+  color: #8fffe0;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.som-editor .som-selection-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 4px;
+  text-align: center;
+}
+
+.som-editor .som-empty-orb {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(112, 188, 255, 0.23);
+  background: radial-gradient(circle at 35% 25%, rgba(75, 155, 255, 0.24), rgba(8, 30, 62, 0.6));
+  color: #84cbff;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), 0 0 22px rgba(51, 140, 255, 0.13);
+}
+
+.som-editor .som-empty-orb svg {
+  width: 21px;
+  height: 21px;
+}
+
+.som-editor .som-selection-empty strong {
+  color: #d8e9fb;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.som-editor .som-selection-empty p {
+  margin: 0;
+  color: #88a9ca;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.som-editor .som-selection-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.som-editor .som-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  color: #8fb2d3;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.012em;
+}
+
+.som-editor .som-field > span:first-child {
+  color: #8fb2d3;
+}
+
+.som-editor .som-field small {
+  color: #7091b2;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.som-editor input[type="text"],
+.som-editor input[type="number"],
+.som-editor select {
+  display: block;
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(108, 175, 245, 0.21);
+  background: rgba(3, 13, 29, 0.7);
+  color: #e8f4ff;
+  font-family: var(--som-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24);
+  text-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.som-editor input::placeholder {
+  color: #5f7f9e;
+  opacity: 1;
+}
+
+.som-editor input:hover,
+.som-editor select:hover {
+  border-color: rgba(122, 197, 255, 0.38);
+}
+
+.som-editor input:focus,
+.som-editor select:focus {
+  border-color: rgba(111, 214, 255, 0.7);
+  background: rgba(4, 17, 36, 0.88);
+  box-shadow: 0 0 0 3px rgba(68, 166, 255, 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-editor input.is-invalid {
+  border-color: #ff7b8a;
+  box-shadow: 0 0 0 3px rgba(255, 98, 119, 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-editor select {
+  padding-right: 28px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.som-editor .som-coord-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.som-editor .som-coord-grid label {
+  position: relative;
+  display: block;
+  margin: 0;
+  min-width: 0;
+}
+
+.som-editor .som-coord-grid label > span {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  z-index: 1;
+  color: #70b8ef;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* Spectral class / star colour picker. */
+.som-editor .som-type-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  align-items: stretch;
+}
+
+.som-editor .som-type-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: auto;
+  height: 39px;
+  margin: 0;
+  padding: 3px 0 2px;
+  border-radius: 9px;
+  border: 1px solid rgba(108, 175, 245, 0.15);
+  background: rgba(3, 13, 29, 0.5);
+  color: #90afce;
+  font-family: var(--som-font);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.som-editor .som-type-swatch:hover {
+  color: #edf8ff;
+  border-color: rgba(134, 204, 255, 0.4);
+  background: rgba(71, 145, 235, 0.12);
+}
+
+.som-editor .som-type-swatch.is-selected {
+  color: #f5fbff;
+  border-color: rgba(154, 222, 255, 0.66);
+  background: rgba(55, 128, 225, 0.2);
+  box-shadow: 0 0 0 2px rgba(92, 181, 255, 0.13), inset 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.som-editor .som-type-orb {
+  position: relative;
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #ffffff 0%, #ffffff 13%, var(--som-type-color) 48%, var(--som-type-color) 60%, rgba(0, 0, 0, 0) 100%);
+  box-shadow: 0 0 7px var(--som-type-color);
+}
+
+.som-editor .som-type-swatch[data-star-type="NEUTRON"] .som-type-orb {
+  background: radial-gradient(circle, #ffffff 0%, #e1f8ff 24%, #7fd4ff 50%, rgba(80, 166, 255, 0.25) 72%, rgba(0, 0, 0, 0) 100%);
+  box-shadow: 0 0 8px rgba(143, 228, 255, 0.9), 0 0 2px #ffffff;
+}
+
+.som-editor .som-type-swatch[data-star-type="NEUTRON"] .som-type-orb::before,
+.som-editor .som-type-swatch[data-star-type="NEUTRON"] .som-type-orb::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: linear-gradient(90deg, transparent, rgba(220, 248, 255, 0.92), transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.som-editor .som-type-swatch[data-star-type="NEUTRON"] .som-type-orb::before {
+  width: 23px;
+  height: 1px;
+}
+
+.som-editor .som-type-swatch[data-star-type="NEUTRON"] .som-type-orb::after {
+  width: 1px;
+  height: 23px;
+  background: linear-gradient(180deg, transparent, rgba(220, 248, 255, 0.92), transparent);
+}
+
+.som-editor .som-type-swatch[data-star-type="BLACK_HOLE"] .som-type-orb {
+  width: 17px;
+  height: 17px;
+  background: radial-gradient(circle, #01030a 0%, #01030a 34%, #ff9a3d 48%, #ffd993 53%, #ff9a3d 60%, rgba(255, 138, 42, 0.3) 74%, rgba(0, 0, 0, 0) 100%);
+  box-shadow: 0 0 7px rgba(255, 155, 62, 0.55);
+}
+
+.som-editor .som-coord-grid input {
+  padding-right: 4px;
+  padding-left: 24px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.som-editor .som-facts {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 171, 255, 0.09);
+  background: rgba(3, 13, 29, 0.38);
+}
+
+.som-editor .som-fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(108, 169, 230, 0.08);
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.som-editor .som-fact:last-child {
+  border-bottom: 0;
+}
+
+.som-editor .som-fact span {
+  flex: 0 1 auto;
+  color: #7f9dbd;
+}
+
+.som-editor .som-fact strong {
+  flex: 0 1 auto;
+  max-width: 60%;
+  color: #cde4fa;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.som-editor .som-danger {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  margin: 0;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 124, 142, 0.23);
+  background: rgba(255, 86, 110, 0.07);
+  color: var(--som-danger);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.som-editor .som-danger svg {
+  width: 15px;
+  height: 15px;
+}
+
+.som-editor .som-danger:hover:not(:disabled) {
+  border-color: rgba(255, 124, 142, 0.5);
+  background: rgba(255, 86, 110, 0.16);
+  color: #ffd2d8;
+  box-shadow: 0 0 16px rgba(255, 86, 110, 0.12);
+}
+
+.som-editor .som-danger:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.som-editor .som-panel-desc {
+  margin: 0 0 9px;
+  color: #86a8c9;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11px;
+  line-height: 1.52;
+}
+
+.som-editor .som-gen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.som-editor .som-gen-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  color: #8fb2d3;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.som-editor .som-gen-grid input {
+  padding: 0 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.som-editor .som-seed-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.som-editor .som-seed-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: "Cascadia Mono", "Consolas", "SFMono-Regular", monospace !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.02em;
+}
+
+.som-editor .som-seed-row .som-icon-button {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(108, 175, 245, 0.21);
+  border-radius: 9px;
+  background: rgba(3, 13, 29, 0.55);
+}
+
+.som-editor .som-generator-panel .som-field {
+  margin-bottom: 9px;
+}
+
+.som-editor .som-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 37px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 214, 255, 0.46);
+  background: linear-gradient(180deg, rgba(44, 139, 236, 0.84), rgba(24, 98, 198, 0.86));
+  color: #f4fbff;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(12, 89, 201, 0.28), inset 0 1px rgba(255, 255, 255, 0.2);
+  transition: filter 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.som-editor .som-primary svg {
+  width: 17px;
+  height: 17px;
+}
+
+.som-editor .som-primary:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 6px 22px rgba(20, 111, 235, 0.4), inset 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.som-editor .som-primary:active {
+  transform: translateY(1px);
+}
+
+/* Responsive editor: compact controls when the window is narrowed. */
+
+@container som-editor (max-width: 1140px) {
+  .som-editor .som-editor-toolbar {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .som-editor .som-brand-text strong {
+    font-size: 14px;
+  }
+
+  .som-editor .som-text-button {
+    width: 30px;
+    padding: 0;
+  }
+
+  .som-editor .som-text-button span {
+    display: none;
+  }
+
+  .som-editor .som-tool {
+    padding: 0 9px;
+    gap: 6px;
+  }
+
+  .som-editor .som-inspector {
+    flex-basis: 304px;
+    width: 304px;
+  }
+
+  .som-editor .som-editor-legend {
+    display: none;
+  }
+
+  .som-editor .som-editor-hint {
+    max-width: calc(100% - 32px);
+  }
+}
+
+@container som-editor (max-width: 1000px) {
+  .som-editor .som-brand-text {
+    display: none;
+  }
+
+  .som-editor .som-tool span {
+    display: none;
+  }
+
+  .som-editor .som-tool {
+    width: 34px;
+    padding: 0;
+  }
+
+  .som-editor .som-save-status {
+    min-width: 0;
+  }
+
+  .som-editor .som-inspector {
+    flex-basis: 288px;
+    width: 288px;
+    padding: 12px 10px 16px;
+  }
+
+  .som-editor .som-panel {
+    padding: 12px;
+  }
+
+  .som-editor .som-gen-grid {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .som-location-mark,
+  .som-editor .som-save-status[data-state="saving"] .som-save-dot {
+    animation: none;
+  }
+
+  .som-editor .som-editor-toast,
+  .som-orb .som-orb-button {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   4. Search field: keep the magnifier clear of the placeholder text
+   ========================================================================== */
+
+/* The generic `.som-editor input[type="text"]` rule resets padding later in
+   this file with the same specificity as the search rule above. This more
+   specific selector restores the icon gutters for the search input only. */
+.som-editor .som-search input[type="text"] {
+  padding: 0 34px 0 37px;
+  text-indent: 0;
+}
+
+.som-editor .som-search input[type="text"]::placeholder {
+  padding-left: 0;
+  text-indent: 0;
+}
+
+/* ==========================================================================
+   5. Editor: single / binary star switch and the second colour row
+   ========================================================================== */
+
+.som-editor .som-binary-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: 3px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(108, 175, 245, 0.13);
+  background: rgba(3, 13, 29, 0.36);
+  color: #7f9fbe;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+}
+
+.som-editor .som-binary-toggle:hover {
+  border-color: rgba(126, 198, 255, 0.32);
+}
+
+.som-editor .som-binary-toggle input[role="switch"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.som-editor .som-binary-toggle .som-binary-option {
+  flex: 1 1 0;
+  transition: color 0.16s ease;
+}
+
+.som-editor .som-binary-toggle .som-binary-option:first-child {
+  text-align: right;
+}
+
+.som-editor .som-binary-toggle .som-binary-option:last-child {
+  text-align: left;
+}
+
+.som-editor .som-binary-toggle:has(input:not(:checked)) .som-binary-option:first-child,
+.som-editor .som-binary-toggle:has(input:checked) .som-binary-option:last-child {
+  color: #e9f5ff;
+}
+
+.som-editor .som-binary-track {
+  position: relative;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 19px;
+  border-radius: 999px;
+  border: 1px solid rgba(132, 190, 255, 0.28);
+  background: rgba(5, 18, 39, 0.88);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.32);
+  transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.som-editor .som-binary-thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f2fbff, #85c8ff 70%, #4a8ed6);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(-50%);
+  transition: left 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.som-editor .som-binary-toggle input:checked ~ .som-binary-track {
+  border-color: rgba(255, 211, 130, 0.6);
+  background: linear-gradient(180deg, rgba(104, 78, 26, 0.9), rgba(52, 36, 12, 0.9));
+  box-shadow: 0 0 10px rgba(255, 196, 87, 0.25), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.som-editor .som-binary-toggle input:checked ~ .som-binary-track .som-binary-thumb {
+  left: 18px;
+  background: radial-gradient(circle at 35% 30%, #fff6da, #ffd166 70%, #d99a2b);
+  box-shadow: 0 0 8px rgba(255, 207, 100, 0.8);
+}
+
+.som-editor .som-binary-toggle input:focus-visible ~ .som-binary-track {
+  outline: 2px solid #a9e8ff;
+  outline-offset: 2px;
+}
+
+.som-editor .som-secondary-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 3px;
+  padding: 9px 9px 8px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 205, 120, 0.2);
+  background: linear-gradient(160deg, rgba(63, 44, 14, 0.32), rgba(12, 19, 35, 0.4));
+}
+
+.som-editor .som-secondary-label {
+  color: #d3b784;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   6. Orb: "Jump" button inside the route card
+   ========================================================================== */
+
+.som-route-card .som-jump-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 9px auto 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 210, 120, 0.5);
+  background: linear-gradient(160deg, rgba(110, 82, 28, 0.92), rgba(46, 32, 12, 0.94));
+  color: #ffe6ab;
+  font-family: var(--som-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255, 255, 255, 0.12);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.som-route-card .som-jump-button svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+.som-route-card .som-jump-button:hover:not(:disabled) {
+  color: #fff8e2;
+  border-color: rgba(255, 228, 164, 0.92);
+  background: linear-gradient(160deg, rgba(150, 112, 38, 0.96), rgba(66, 46, 16, 0.96));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px rgba(255, 255, 255, 0.2), 0 0 16px rgba(255, 196, 85, 0.3);
+  transform: translateY(-1px);
+}
+
+.som-route-card .som-jump-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.som-route-card .som-jump-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@container som-orb (max-width: 540px) {
+  .som-route-card .som-jump-button {
+    gap: 4px;
+    margin-top: 7px;
+    padding: 5px 11px;
+    font-size: 10.5px;
+  }
+
+  .som-route-card .som-jump-button svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@container som-orb (min-width: 880px) {
+  .som-route-card .som-jump-button {
+    gap: 7px;
+    margin-top: 11px;
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+
+  .som-route-card .som-jump-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ==========================================================================
+   7. Modal dialogs (export file name, GM jump confirmation)
+   ========================================================================== */
+
+.som-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: #e9f5ff;
+  font-family: var(--som-font);
+}
+
+.som-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(8, 26, 55, 0.55), rgba(1, 6, 16, 0.78));
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.som-modal {
+  position: relative;
+  width: min(500px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(112, 190, 255, 0.32);
+  background: linear-gradient(160deg, #0c2344, #051329 70%);
+  color: #e9f5ff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 255, 255, 0.08), 0 0 40px rgba(53, 137, 255, 0.12);
+  outline: none;
+}
+
+.som-modal.som-jump-modal {
+  width: min(540px, calc(100vw - 32px));
+}
+
+.som-modal-form {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.som-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px 0;
+}
+
+.som-modal-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #f0f9ff;
+  font-family: var(--som-font);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.som-modal-body {
+  padding: 13px 20px 4px;
+  color: #d6e8fb;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.som-modal-error {
+  margin: 8px 20px 0;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 126, 147, 0.4);
+  background: rgba(120, 24, 42, 0.35);
+  color: #ffc5cd;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.som-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 16px 20px 18px;
+}
+
+.som-modal-root .som-modal-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  height: auto;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(132, 192, 255, 0.25);
+  background: rgba(14, 37, 69, 0.75);
+  color: #d8ebff;
+  font-family: var(--som-font);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  text-shadow: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.som-modal-root .som-modal-button:hover:not(:disabled) {
+  border-color: rgba(164, 219, 255, 0.58);
+  background: rgba(32, 71, 126, 0.85);
+  color: #ffffff;
+}
+
+.som-modal-root .som-modal-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.som-modal-root .som-modal-confirm {
+  border-color: rgba(255, 211, 125, 0.55);
+  background: linear-gradient(160deg, rgba(113, 82, 27, 0.95), rgba(56, 37, 10, 0.95));
+  color: #ffe7b0;
+}
+
+.som-modal-root .som-modal-confirm:hover:not(:disabled) {
+  border-color: rgba(255, 230, 173, 0.92);
+  background: linear-gradient(160deg, rgba(153, 113, 38, 0.97), rgba(76, 51, 14, 0.97));
+  color: #fff8e2;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 16px rgba(255, 196, 85, 0.25);
+}
+
+/* GM jump confirmation content. */
+.som-jump-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.som-modal-body .som-jump-intro {
+  margin: 0;
+  color: #cfe4fb;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.som-jump-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(108, 181, 255, 0.15);
+  background: rgba(2, 12, 28, 0.5);
+}
+
+.som-jump-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(105, 171, 240, 0.2);
+  color: #d7ebff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.som-jump-chip.is-current {
+  border-color: rgba(117, 255, 210, 0.34);
+  color: #9bffe2;
+}
+
+.som-jump-chip.is-unbound {
+  border-style: dashed;
+  color: #7f9dbd;
+}
+
+.som-jump-arrow {
+  color: rgba(140, 197, 255, 0.55);
+  font-size: 11px;
+  line-height: 1;
+}
+
+.som-jump-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.som-modal-body .som-jump-options legend {
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  color: #8fb2d3;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.som-jump-option {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid rgba(108, 175, 245, 0.16);
+  background: rgba(4, 18, 40, 0.55);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.som-jump-option:has(input:checked) {
+  border-color: rgba(255, 208, 118, 0.45);
+  background: rgba(67, 48, 16, 0.38);
+}
+
+.som-jump-option.is-disabled {
+  opacity: 0.5;
+}
+
+.som-jump-option-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.som-jump-option.is-disabled .som-jump-option-head {
+  cursor: not-allowed;
+}
+
+.som-modal-root .som-jump-option input[type="radio"] {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: #ffd166;
+  cursor: pointer;
+}
+
+.som-jump-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.som-jump-option-text strong {
+  color: #edf7ff;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.som-jump-option-dest {
+  color: #92b4d6;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.som-modal-root .som-jump-intermediate {
+  display: block;
+  width: 100%;
+  height: 32px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 26px 0 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(108, 175, 245, 0.22);
+  background-color: rgba(3, 13, 29, 0.8);
+  color: #dfedff;
+  font-family: var(--som-font);
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+
+.som-modal-root .som-jump-intermediate:disabled {
+  opacity: 0.55;
+}
+
+.som-modal-body .som-jump-warning {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 160, 110, 0.32);
+  background: rgba(100, 45, 16, 0.3);
+  color: #ffd0ad;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* Export file-name prompt. */
+.som-export-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.som-export-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  color: #8fb2d3;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+.som-modal-root .som-export-name {
+  display: block;
+  width: 100%;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(108, 175, 245, 0.28);
+  background: rgba(3, 13, 29, 0.74);
+  color: #e8f4ff;
+  font-family: var(--som-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-modal-root .som-export-name:focus {
+  border-color: rgba(111, 214, 255, 0.7);
+  box-shadow: 0 0 0 3px rgba(68, 166, 255, 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-export-dialog small {
+  color: #7d9fc1;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   8. v0.4.0 — editor header, inspector tabs, info editor, info card, settings
+   ========================================================================== */
+
+/* Larger cluster name + system/route counters in warm gold. */
+.som-editor .som-stats {
+  color: #D3B784;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.014em;
+}
+
+/* Inspector tabs: "Selected system" / "Cluster generator". */
+.som-editor .som-inspector-tabs {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.16);
+  background: rgba(3, 12, 27, 0.55);
+}
+
+.som-editor .som-inspector-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  height: auto;
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #96b8d9;
+  font-family: var(--som-font);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.som-editor .som-inspector-tab:hover {
+  color: #e9f5ff;
+  background: rgba(var(--som-accent-rgb), 0.08);
+}
+
+.som-editor .som-inspector-tab.is-active {
+  color: #f4fbff;
+  border-color: rgba(var(--som-accent-rgb), 0.44);
+  background: linear-gradient(180deg, rgba(var(--som-accent-rgb), 0.26), rgba(var(--som-accent-rgb), 0.1));
+  box-shadow: 0 0 14px rgba(var(--som-accent-rgb), 0.15), inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* "Create and bind scenes" button in the Selected system tab. */
+.som-editor .som-create-scenes-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(var(--som-accent-rgb), 0.1);
+}
+
+.som-editor .som-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  height: auto;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.38);
+  background: rgba(var(--som-accent-rgb), 0.1);
+  color: #e7f6ff;
+  font-family: var(--som-font);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+}
+
+.som-editor .som-secondary-button svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.som-editor .som-secondary-button:hover:not(:disabled) {
+  border-color: rgba(var(--som-accent-rgb), 0.72);
+  background: rgba(var(--som-accent-rgb), 0.2);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(var(--som-accent-rgb), 0.17);
+}
+
+.som-editor .som-secondary-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.som-editor .som-create-scenes-block small {
+  color: #7898b9;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* starDisplayScale controls (Cluster generator tab). */
+.som-editor .som-scale-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.som-editor .som-scale-row input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--som-accent);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.som-editor .som-scale-row input[type="number"] {
+  flex: 0 0 70px;
+  width: 70px;
+  padding: 0 6px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.som-editor .som-star-scale-field {
+  margin-bottom: 10px;
+}
+
+/* Astro-information editor (Selected system tab). */
+.som-editor .som-info-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 9px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.16);
+  background: rgba(3, 13, 29, 0.36);
+}
+
+.som-editor .som-info-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.som-editor .som-info-editor-title {
+  color: #b5d1ec;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.som-editor .som-info-editor-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.som-editor .som-mini-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  white-space: nowrap;
+  gap: 4px;
+  height: 26px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.28);
+  background: rgba(var(--som-accent-rgb), 0.08);
+  color: #cfeaff;
+  font-family: var(--som-font);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.som-editor .som-mini-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+.som-editor .som-mini-button:hover {
+  background: rgba(var(--som-accent-rgb), 0.18);
+  color: #ffffff;
+}
+
+.som-editor .som-info-editor-hint {
+  margin: 0;
+  color: #7798ba;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9.5px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.som-editor .som-info-builtins,
+.som-editor .som-info-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.som-editor .som-info-custom {
+  padding-top: 7px;
+  border-top: 1px dashed rgba(var(--som-accent-rgb), 0.14);
+}
+
+.som-editor .som-info-edit-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 3px 7px;
+  align-items: center;
+}
+
+.som-editor .som-info-toggle {
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--som-accent);
+  cursor: pointer;
+}
+
+.som-editor .som-info-edit-label {
+  color: #a9c6e2;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.som-editor .som-info-edit-row:has(.som-info-toggle:not(:checked)) .som-info-edit-label,
+.som-editor .som-info-edit-row:has(.som-info-toggle:not(:checked)) .som-info-edit-controls {
+  opacity: 0.5;
+}
+
+.som-editor .som-info-edit-controls {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.som-editor .som-info-static {
+  color: #89a8c7;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.som-editor .som-info-mini {
+  display: flex;
+  flex: 1 1 68px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  color: #7f9fbe;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 8.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.som-editor .som-info-edit-controls input[type="number"] {
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 4px;
+  font-size: 11px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.som-editor .som-info-edit-controls input[type="text"],
+.som-editor .som-info-custom-row input[type="text"] {
+  width: 100%;
+  height: 30px;
+  min-height: 30px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.som-editor .som-info-custom-row {
+  grid-template-columns: 16px minmax(0, 1fr) 26px;
+  align-items: center;
+}
+
+.som-editor .som-info-custom-row .som-info-custom-label {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.som-editor .som-info-custom-row .som-info-remove {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.som-editor .som-info-custom-row .som-info-custom-value {
+  grid-column: 2 / -1;
+  grid-row: 2;
+}
+
+.som-editor .som-info-remove {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 124, 142, 0.18);
+  background: rgba(255, 86, 110, 0.05);
+  color: #c798a8;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.som-editor .som-info-remove svg {
+  width: 12px;
+  height: 12px;
+}
+
+.som-editor .som-info-remove:hover {
+  border-color: rgba(255, 124, 142, 0.5);
+  background: rgba(255, 86, 110, 0.16);
+  color: #ffd2d8;
+}
+
+/* Free-flight route card accent. */
+.som-route-card[data-kind="route"][data-free-flight="true"] {
+  border-color: rgba(98, 228, 255, 0.46);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 255, 255, 0.08), 0 0 26px rgba(80, 215, 255, 0.15);
+}
+
+.som-route-card[data-free-flight="true"] .som-route-kicker {
+  color: #9bf2ff;
+}
+
+.som-route-card[data-free-flight="true"] .som-route-note {
+  color: #93c9e7;
+}
+
+/* ==========================================================================
+   9. Astro-information card — left edge of the screen, vertically centred
+   ========================================================================== */
+
+.som-info-card {
+  box-sizing: border-box;
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  z-index: 1400;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  transform: translateY(-50%);
+  padding: 16px 17px 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.36);
+  background: linear-gradient(160deg, rgba(8, 26, 54, 0.95), rgba(3, 12, 28, 0.96));
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48), inset 0 1px rgba(255, 255, 255, 0.08), 0 0 32px rgba(var(--som-accent-rgb), 0.1);
+  color: #e5f2ff;
+  font-family: "Segoe UI", var(--som-font);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  pointer-events: auto;
+  scrollbar-color: rgba(var(--som-accent-rgb), 0.35) transparent;
+  scrollbar-width: thin;
+}
+
+.som-info-card[hidden] {
+  display: none !important;
+}
+
+.som-info-header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(var(--som-accent-rgb), 0.2);
+}
+
+.som-info-eyebrow {
+  color: rgba(var(--som-accent-rgb), 0.92);
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+}
+
+.som-info-title {
+  margin: 0;
+  color: #f3f9ff;
+  font-family: var(--som-font);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.som-info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.som-info-row {
+  color: #d3e6fa;
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.som-info-label {
+  color: #9fc5e8;
+  font-weight: 700;
+}
+
+.som-info-value {
+  color: #e8f4ff;
+}
+
+.som-info-row.is-binary {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 208, 120, 0.42);
+  background: rgba(111, 78, 24, 0.38);
+  color: #ffe3a6;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   10. Module settings window (editor gear button + Foundry settings menu)
+   ========================================================================== */
+
+.som-settings-window {
+  --som-ink: #e9f5ff;
+  --som-muted: #83a8cb;
+  --som-font: "Signika", "Segoe UI", system-ui, -apple-system, "Noto Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.27);
+  border-radius: 14px;
+  background: #061225;
+  color: var(--som-ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  color-scheme: dark;
+  font-family: var(--som-font);
+}
+
+.som-settings-window > .window-header {
+  flex: 0 0 auto;
+  background: linear-gradient(180deg, #0e223f 0%, #0a192e 100%);
+  border-bottom: 1px solid rgba(var(--som-accent-rgb), 0.17);
+  color: #dcecff;
+}
+
+.som-settings-window > .window-header .window-title {
+  color: #dcecff;
+  font-family: var(--som-font);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.som-settings-window > .window-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--som-ink);
+}
+
+.som-settings-window .som-settings {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: radial-gradient(circle at 18% 0%, rgba(var(--som-accent-rgb), 0.13), transparent 55%), #061225;
+  color: var(--som-ink);
+  text-align: left;
+}
+
+.som-settings-window .som-settings-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.som-settings-window .som-settings-hero {
+  flex: 0 0 auto;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid rgba(var(--som-accent-rgb), 0.12);
+}
+
+.som-settings-window .som-settings-heading {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  color: #f1f9ff;
+  font-family: var(--som-font);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.som-settings-window .som-settings-lead {
+  margin: 0;
+  color: #87a9ca;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.som-settings-window .som-settings-scroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px 20px 4px;
+  overflow-y: auto;
+  scrollbar-color: rgba(var(--som-accent-rgb), 0.35) transparent;
+  scrollbar-width: thin;
+}
+
+.som-settings-window .som-settings-section {
+  padding: 13px 14px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.14);
+  background: linear-gradient(155deg, rgba(19, 47, 84, 0.48), rgba(8, 25, 50, 0.46));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.som-settings-window .som-settings-section-title {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  color: #b9d6f2;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.som-settings-window .som-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 9px;
+}
+
+.som-settings-window .som-setting-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.som-settings-window .som-setting-copy strong {
+  color: #e2f1ff;
+  font-family: var(--som-font);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.som-settings-window .som-setting-copy small {
+  color: #7f9fc0;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.som-settings-window select.som-setting-select {
+  flex: 0 0 190px;
+  width: 190px;
+  height: 32px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 25px 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.28);
+  background-color: rgba(3, 13, 29, 0.8);
+  color: #e3f1ff;
+  font-family: var(--som-font);
+  font-size: 11.5px;
+  line-height: 1.2;
+  outline: none;
+}
+
+.som-settings-window select.som-setting-select:focus {
+  border-color: rgba(var(--som-accent-rgb), 0.7);
+  box-shadow: 0 0 0 3px rgba(var(--som-accent-rgb), 0.14);
+}
+
+.som-settings-window .som-setting-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 9px;
+  cursor: pointer;
+}
+
+.som-settings-window .som-setting-toggle-row:last-child {
+  margin-bottom: 0;
+}
+
+.som-settings-window .som-setting-checkbox {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--som-accent);
+  cursor: pointer;
+}
+
+.som-settings-window .som-setting-checkbox:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.som-settings-window .som-appearance-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -3px 0 10px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.12);
+  background: rgba(3, 13, 29, 0.36);
+  color: #9ebeda;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.som-settings-window .som-appearance-swatch {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: var(--som-preview-color, var(--som-accent));
+  box-shadow: 0 0 10px var(--som-preview-color, var(--som-accent));
+}
+
+.som-settings-window .som-appearance-caption strong {
+  color: #e9f5ff;
+}
+
+.som-settings-window .som-freeflight-range {
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.som-settings-window .som-setting-number {
+  flex: 0 0 116px;
+  width: 116px;
+  height: 32px;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.28);
+  background: rgba(3, 13, 29, 0.8);
+  color: #e3f1ff;
+  font-family: var(--som-font);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-settings-window .som-setting-number:focus {
+  border-color: rgba(var(--som-accent-rgb), 0.7);
+  box-shadow: 0 0 0 3px rgba(var(--som-accent-rgb), 0.14), inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-settings-window .som-settings-note {
+  margin: 6px 0 0;
+  color: #7f9fc0;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.som-settings-window .som-settings-note.is-restricted {
+  color: #e6b98a;
+}
+
+.som-settings-window .som-settings-error {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 126, 147, 0.4);
+  background: rgba(120, 24, 42, 0.35);
+  color: #ffc5cd;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.som-settings-window .som-settings-footer {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 13px 20px 16px;
+  border-top: 1px solid rgba(var(--som-accent-rgb), 0.12);
+  background: rgba(4, 14, 30, 0.65);
+}
+
+.som-settings-window .som-settings-cancel,
+.som-settings-window .som-settings-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(132, 192, 255, 0.25);
+  background: rgba(14, 37, 69, 0.75);
+  color: #d8ebff;
+  font-family: var(--som-font);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  text-shadow: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.som-settings-window .som-settings-cancel:hover {
+  border-color: rgba(164, 219, 255, 0.58);
+  background: rgba(32, 71, 126, 0.85);
+  color: #ffffff;
+}
+
+.som-settings-window .som-settings-save {
+  border-color: rgba(var(--som-accent-rgb), 0.6);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.34), rgba(8, 30, 58, 0.95));
+  color: #f2fbff;
+}
+
+.som-settings-window .som-settings-save:hover {
+  border-color: rgba(var(--som-accent-rgb), 0.92);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.48), rgba(12, 41, 76, 0.95));
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 16px rgba(var(--som-accent-rgb), 0.25);
+}
+
+/* Accent rules moved to styles/stellar-orb-themes.css (Block 9). */
+
+/* ==========================================================================
+   v0.6.0 — editor view controls, triple stars, editable cards and cluster name
+   ========================================================================== */
+
+/* Reset view + lock, mirroring the orb rim controls. */
+.som-editor .som-editor-view-controls {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+}
+
+.som-editor .som-editor-view-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.34);
+  background: rgba(var(--som-bg-1-rgb, 5, 16, 32), 0.82);
+  color: var(--som-accent-strong, #bfe9ff);
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.08);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.som-editor .som-editor-view-button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.som-editor .som-editor-view-button:hover {
+  border-color: rgba(var(--som-accent-rgb), 0.78);
+  background: rgba(var(--som-accent-rgb), 0.18);
+  color: #ffffff;
+}
+
+.som-editor .som-editor-view-button.is-active {
+  border-color: rgba(255, 209, 102, 0.78);
+  background: linear-gradient(160deg, rgba(112, 82, 27, 0.92), rgba(45, 31, 10, 0.94));
+  color: #ffe5a5;
+  box-shadow: 0 0 14px rgba(255, 196, 87, 0.3), inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Editable cluster name, always visible above the inspector tabs. */
+.som-editor .som-cluster-name-field {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #a8c6e3;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.som-editor .som-cluster-name-field > span {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.som-editor .som-cluster-name-field input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  min-height: 32px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Triple star switch and the companion scale sliders. */
+.som-editor .som-triple-toggle {
+  margin-top: 1px;
+}
+
+.som-editor .som-secondary-field .som-companion-scale-field {
+  margin-top: 2px;
+  gap: 3px;
+}
+
+.som-editor .som-secondary-field .som-companion-scale-field > span:first-child {
+  color: #d3b784;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.som-editor .som-secondary-field .som-scale-row input[type="range"] {
+  accent-color: #e7bd70;
+}
+
+.som-editor .som-secondary-field .som-scale-row input[type="number"] {
+  height: 28px;
+  min-height: 28px;
+  font-size: 11px;
+}
+
+.som-editor .som-tertiary-field {
+  border-color: rgba(var(--som-accent-rgb), 0.24);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.12), rgba(12, 19, 35, 0.4));
+}
+
+/* Information-card editor: «Изменения для всех», draggable rows and bottom add button. */
+.som-editor .som-info-apply-all {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: #a9c9e8;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.som-editor .som-info-apply-all-checkbox {
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--som-accent);
+  cursor: pointer;
+}
+
+.som-editor .som-info-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.som-editor .som-info-edit-row {
+  grid-template-columns: 16px 16px minmax(0, 1fr);
+  padding: 2px 0;
+  border-radius: 7px;
+  transition: background 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+}
+
+.som-editor .som-info-edit-row .som-info-edit-controls {
+  grid-column: 3 / -1;
+}
+
+.som-editor .som-info-drag-handle {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  place-items: center;
+  width: 16px;
+  height: 24px;
+  color: #6f91b4;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.som-editor .som-info-drag-handle:hover {
+  color: #d6ecff;
+}
+
+.som-editor .som-info-drag-handle:active {
+  cursor: grabbing;
+}
+
+.som-editor .som-info-drag-handle svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+.som-editor .som-info-edit-row.is-dragging {
+  opacity: 0.4;
+}
+
+.som-editor .som-info-edit-row.is-drop-before {
+  box-shadow: inset 0 2px 0 var(--som-accent);
+}
+
+.som-editor .som-info-edit-row.is-drop-after {
+  box-shadow: inset 0 -2px 0 var(--som-accent);
+}
+
+.som-editor .som-info-custom-row {
+  grid-template-columns: 16px 16px minmax(0, 1fr) 26px;
+}
+
+.som-editor .som-info-custom-row .som-info-toggle {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.som-editor .som-info-custom-row .som-info-custom-label {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.som-editor .som-info-custom-row .som-info-remove {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.som-editor .som-info-custom-row .som-info-custom-value {
+  grid-column: 3 / -1;
+  grid-row: 2;
+}
+
+.som-editor .som-info-editor > .som-mini-button {
+  align-self: flex-start;
+  margin-top: 1px;
+}

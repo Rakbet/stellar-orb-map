@@ -1,0 +1,850 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 4000 3000">
+  <defs>
+    <style>
+      .cls-1{fill:#04060d}
+      .cls-2{opacity:0.75}
+      .cls-3{fill:#cfdfff}
+      .cls-4{fill:#dce8ff}
+      .cls-5{fill:#d4e2ff}
+      .cls-6{fill:#ffffff}
+      .cls-7{fill:#cddcff}
+      .cls-8{fill:#ffd9a8}
+      .cls-9{fill:#e6efff}
+      .cls-10{fill:#d9e6ff}
+      .cls-11{fill:#ffd49e}
+      .cls-12{fill:#c7d8ff}
+      .cls-13{fill:#ffe4c2}
+      .cls-14{fill:#e0ebff}
+      .cls-15{fill:url(#radial-gradient-1)}
+      .cls-16{fill:url(#radial-gradient-2)}
+      .cls-17{fill:#f5f9ff}
+      .cls-18{fill:url(#radial-gradient-3)}
+      .cls-19{fill:url(#radial-gradient-4)}
+      .cls-20{fill:#fff4e0}
+      .cls-21{fill:url(#radial-gradient-5)}
+      .cls-22{fill:#fff2db}
+      .cls-23{fill:url(#radial-gradient-6)}
+      .cls-24{fill:#fff6e6}
+      .cls-25{fill:url(#radial-gradient-7)}
+      .cls-26{fill:url(#radial-gradient-8)}
+      .cls-27{fill:#fff6e3}
+      .cls-28{fill:url(#radial-gradient-9)}
+      .cls-29{fill:url(#radial-gradient-10)}
+      .cls-30{fill:url(#radial-gradient-11)}
+      .cls-31{fill:url(#radial-gradient-12)}
+      .cls-32{fill:url(#radial-gradient-13)}
+      .cls-33{fill:url(#radial-gradient-14)}
+      .cls-34{fill:url(#radial-gradient-15)}
+      .cls-35{fill:url(#radial-gradient-16)}
+      .cls-36{fill:url(#radial-gradient-17)}
+      .cls-37{fill:url(#radial-gradient-18)}
+      .cls-38{fill:url(#radial-gradient-19)}
+      .cls-39{fill:url(#radial-gradient-20)}
+      .cls-40{fill:url(#radial-gradient-21)}
+      .cls-41{fill:url(#radial-gradient-22)}
+      .cls-42{fill:url(#radial-gradient-23)}
+      .cls-43{fill:url(#radial-gradient-24)}
+      .cls-44{fill:url(#radial-gradient-25)}
+      .cls-45{fill:url(#radial-gradient-26)}
+      .cls-46{fill:url(#radial-gradient-27)}
+      .cls-47{fill:url(#radial-gradient-28)}
+      .cls-48{fill:url(#radial-gradient-29)}
+      .cls-49{fill:url(#radial-gradient-30)}
+      .cls-50{fill:url(#radial-gradient-31)}
+      .cls-51{fill:url(#radial-gradient-32)}
+      .cls-52{fill:url(#radial-gradient-33)}
+      .cls-53{fill:url(#radial-gradient-34)}
+      .cls-54{fill:url(#radial-gradient-35)}
+      .cls-55{fill:url(#radial-gradient-36)}
+      .cls-56{fill:url(#radial-gradient-37)}
+      .cls-57{fill:url(#radial-gradient-38)}
+      .cls-58{fill:url(#radial-gradient-39)}
+      .cls-59{fill:url(#radial-gradient-40)}
+      .cls-60{fill:url(#radial-gradient-41)}
+      .cls-61{fill:url(#radial-gradient-42)}
+      .cls-62{fill:url(#radial-gradient-43)}
+      .cls-63{fill:url(#radial-gradient-44)}
+      .cls-64{fill:url(#radial-gradient-45)}
+      .cls-65{fill:url(#radial-gradient-46)}
+      .cls-66{fill:url(#radial-gradient-47)}
+      .cls-67{fill:url(#radial-gradient-48)}
+      .cls-68{fill:url(#radial-gradient-49)}
+      .cls-69{fill:url(#radial-gradient-50)}
+      .cls-70{fill:url(#radial-gradient-51)}
+      .cls-71{fill:url(#radial-gradient-52)}
+      .cls-72{fill:url(#radial-gradient-53)}
+      .cls-73{fill:url(#radial-gradient-54)}
+      .cls-74{fill:url(#radial-gradient-55)}
+      .cls-75{fill:url(#radial-gradient-56)}
+      .cls-76{fill:url(#radial-gradient-57)}
+      .cls-77{fill:url(#radial-gradient-58)}
+      .cls-78{fill:url(#radial-gradient-59)}
+      .cls-79{fill:url(#radial-gradient-60)}
+      .cls-80{fill:url(#radial-gradient-61)}
+      .cls-81{fill:url(#radial-gradient-62)}
+      .cls-82{fill:url(#radial-gradient-63)}
+      .cls-83{fill:url(#radial-gradient-64)}
+      .cls-84{fill:url(#radial-gradient-65)}
+      .cls-85{fill:url(#radial-gradient-66)}
+      .cls-86{fill:url(#radial-gradient-67)}
+      .cls-87{fill:url(#radial-gradient-68)}
+      .cls-88{fill:url(#radial-gradient-69)}
+      .cls-89{fill:url(#radial-gradient-70)}
+      .cls-90{fill:url(#radial-gradient-71)}
+      .cls-91{fill:url(#radial-gradient-72)}
+      .cls-92{fill:url(#radial-gradient-73)}
+      .cls-93{fill:url(#radial-gradient-74)}
+      .cls-94{fill:url(#radial-gradient-75)}
+      .cls-95{fill:url(#radial-gradient-76)}
+      .cls-96{fill:url(#radial-gradient-77)}
+      .cls-97{fill:url(#radial-gradient-78)}
+      .cls-98{fill:url(#radial-gradient-79)}
+      .cls-99{fill:url(#radial-gradient-80)}
+      .cls-100{fill:url(#radial-gradient-81)}
+      .cls-101{fill:url(#radial-gradient-82)}
+      .cls-102{fill:url(#radial-gradient-83)}
+      .cls-103{fill:url(#radial-gradient-84)}
+      .cls-104{fill:url(#radial-gradient-85)}
+      .cls-105{fill:url(#radial-gradient-86)}
+      .cls-106{fill:url(#radial-gradient-87)}
+      .cls-107{fill:url(#radial-gradient-88)}
+      .cls-108{fill:url(#radial-gradient-89)}
+      .cls-109{fill:url(#radial-gradient-90)}
+    </style>
+    <radialGradient id="radial-gradient-1" cx="225" cy="108" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-2" cx="1503" cy="422" r="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-3" cx="1290" cy="195" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-4" cx="724" cy="174" r="6.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-5" cx="334" cy="478" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-6" cx="965" cy="740" r="6.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-7" cx="1410" cy="235" r="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-8" cx="455" cy="870" r="13.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-9" cx="2477.75" cy="1182.25" r="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-10" cx="1522.75" cy="1817.25" r="13.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-11" cx="0" cy="0" r="9.956" gradientTransform="matrix(1 0 0 0.915 2552.557 1063.521)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-12" cx="0" cy="0" r="10.339" gradientTransform="matrix(1 0 0 0.915 1821.158 1508.539)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-13" cx="1360.75" cy="1184.25" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-14" cx="2638.75" cy="1498.25" r="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-15" cx="2425.75" cy="1271.25" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-16" cx="1859.75" cy="1250.25" r="6.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-17" cx="1469.75" cy="1554.25" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-18" cx="2100.75" cy="1816.25" r="6.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-19" cx="0" cy="0" r="13.711" gradientTransform="matrix(0.871 0.492 -0.353 0.625 1045.174 450.991)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-20" cx="0" cy="0" r="14.69" gradientTransform="matrix(0.871 0.492 -0.353 0.625 3006.841 2066.031)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-21" cx="0" cy="0" r="11.752" gradientTransform="matrix(0.871 0.492 -0.353 0.625 2800.615 1583.193)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-22" cx="0" cy="0" r="12.731" gradientTransform="matrix(0.871 0.492 -0.353 0.625 1850.234 1012.35)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-23" cx="0" cy="0" r="13.711" gradientTransform="matrix(0.871 0.492 -0.353 0.625 975.273 1008.586)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-24" cx="0" cy="0" r="12.731" gradientTransform="matrix(0.871 0.492 -0.353 0.625 1869.9 1936.843)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-25" cx="0" cy="0" r="6.039" gradientTransform="matrix(1 0 0 1.478 2484.711 1178.175)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-26" cx="0" cy="0" r="6.271" gradientTransform="matrix(1 0 0 1.478 2041.074 1614.149)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-27" cx="0" cy="0" r="16.977" gradientTransform="matrix(-0.675 0.738 -0.915 -0.837 2936.417 1554.442)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-28" cx="0" cy="0" r="17.629" gradientTransform="matrix(-0.675 0.738 -0.915 -0.837 3020.93 -60.413)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-29" cx="0" cy="0" r="3.98" gradientTransform="matrix(1 0 0 1.262 2486.77 1174.274)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-30" cx="0" cy="0" r="4.133" gradientTransform="matrix(1 0 0 1.262 2194.365 1419.653)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-31" cx="0" cy="0" r="14.151" gradientTransform="matrix(0.108 0.994 -1.029 0.112 803.591 2123.017)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-32" cx="0" cy="0" r="14.696" gradientTransform="matrix(0.108 0.994 -1.029 0.112 -14.63 1162.29)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-33" cx="783.535" cy="2195.031" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-34" cx="-110.462" cy="1229.293" r="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-35" cx="-57.626" cy="1536.06" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-36" cx="403.308" cy="1865.206" r="6.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-37" cx="896.248" cy="1826.145" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-38" cx="513.737" cy="1260.027" r="6.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-39" cx="0" cy="0" r="10.126" gradientTransform="matrix(1 0 0 0.755 786.66 1648.295)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-40" cx="0" cy="0" r="10.849" gradientTransform="matrix(1 0 0 0.755 2635.401 1991.289)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-41" cx="0" cy="0" r="8.68" gradientTransform="matrix(1 0 0 0.755 2327.277 1743.329)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-42" cx="0" cy="0" r="9.403" gradientTransform="matrix(1 0 0 0.755 1508.508 1720.389)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-43" cx="0" cy="0" r="10.126" gradientTransform="matrix(1 0 0 0.755 944.338 2052.46)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-44" cx="0" cy="0" r="9.403" gradientTransform="matrix(1 0 0 0.755 1857.136 2338.652)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-45" cx="0" cy="0" r="8.072" gradientTransform="matrix(1 0 0 1.016 128.972 2117.064)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-46" cx="0" cy="0" r="8.649" gradientTransform="matrix(1 0 0 1.016 1602.731 2484.942)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-47" cx="0" cy="0" r="6.919" gradientTransform="matrix(1 0 0 1.016 1357.105 2218.992)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-48" cx="0" cy="0" r="7.496" gradientTransform="matrix(1 0 0 1.016 704.407 2194.388)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-49" cx="0" cy="0" r="8.072" gradientTransform="matrix(1 0 0 1.016 254.668 2550.551)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-50" cx="0" cy="0" r="7.496" gradientTransform="matrix(1 0 0 1.016 982.323 2857.508)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-51" cx="0" cy="0" r="8.96" gradientTransform="matrix(0.888 0.46 -0.359 0.694 334.669 459.114)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-52" cx="0" cy="0" r="9.6" gradientTransform="matrix(0.888 0.46 -0.359 0.694 1645.517 1486.824)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-53" cx="0" cy="0" r="7.68" gradientTransform="matrix(0.888 0.46 -0.359 0.694 1506.965 1160.23)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-54" cx="0" cy="0" r="8.32" gradientTransform="matrix(0.888 0.46 -0.359 0.694 872.394 810.058)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-55" cx="0" cy="0" r="8.96" gradientTransform="matrix(0.888 0.46 -0.359 0.694 289.422 851.947)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-56" cx="0" cy="0" r="8.32" gradientTransform="matrix(0.888 0.46 -0.359 0.694 887.696 1454.48)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-57" cx="0" cy="0" r="9.402" gradientTransform="matrix(1 0 0 1.26 1827.902 212.842)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-58" cx="0" cy="0" r="10.073" gradientTransform="matrix(1 0 0 1.26 3544.406 744.029)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-59" cx="0" cy="0" r="8.059" gradientTransform="matrix(1 0 0 1.26 3258.322 360.018)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-60" cx="0" cy="0" r="8.73" gradientTransform="matrix(1 0 0 1.26 2498.117 324.492)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-61" cx="0" cy="0" r="9.402" gradientTransform="matrix(1 0 0 1.26 1974.302 838.763)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-62" cx="0" cy="0" r="8.73" gradientTransform="matrix(1 0 0 1.26 2821.809 1281.982)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-63" cx="0" cy="0" r="11.82" gradientTransform="matrix(1 0 0 0.934 1507.258 693.29)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-64" cx="0" cy="0" r="12.665" gradientTransform="matrix(1 0 0 0.934 3665.302 1188.492)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-65" cx="0" cy="0" r="10.132" gradientTransform="matrix(1 0 0 0.934 3305.628 830.496)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-66" cx="0" cy="0" r="10.976" gradientTransform="matrix(1 0 0 0.934 2349.875 797.377)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-67" cx="0" cy="0" r="11.82" gradientTransform="matrix(1 0 0 0.934 1691.317 1276.808)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-68" cx="0" cy="0" r="10.976" gradientTransform="matrix(1 0 0 0.934 2756.829 1690.001)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-69" cx="0" cy="0" r="10.985" gradientTransform="matrix(0.719 0.695 -0.963 0.996 2805.516 -28.82)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-70" cx="0" cy="0" r="11.77" gradientTransform="matrix(0.719 0.695 -0.963 0.996 3775.009 1854.867)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-71" cx="0" cy="0" r="9.416" gradientTransform="matrix(0.719 0.695 -0.963 0.996 3877.067 1267.603)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-72" cx="0" cy="0" r="10.2" gradientTransform="matrix(0.719 0.695 -0.963 0.996 3269.493 618.102)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-73" cx="0" cy="0" r="10.985" gradientTransform="matrix(0.719 0.695 -0.963 0.996 2370.152 668.903)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-74" cx="0" cy="0" r="10.2" gradientTransform="matrix(0.719 0.695 -0.963 0.996 2687.376 1766.332)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-75" cx="1084.652" cy="1550.918" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-76" cx="2362.652" cy="1864.918" r="7.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-77" cx="2149.652" cy="1637.918" r="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-78" cx="1583.652" cy="1616.918" r="6.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-79" cx="1193.652" cy="1920.918" r="7" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-80" cx="1824.652" cy="2182.918" r="6.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-81" cx="0" cy="0" r="9.379" gradientTransform="matrix(1 0 0 0.764 2034.803 2228.262)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-82" cx="0" cy="0" r="10.049" gradientTransform="matrix(1 0 0 0.764 3747.201 2549.511)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-83" cx="0" cy="0" r="8.039" gradientTransform="matrix(1 0 0 0.764 3461.801 2317.271)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#e6eeff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-84" cx="0" cy="0" r="8.709" gradientTransform="matrix(1 0 0 0.764 2703.415 2295.786)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-85" cx="0" cy="0" r="9.379" gradientTransform="matrix(1 0 0 0.764 2180.853 2606.804)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-86" cx="0" cy="0" r="8.709" gradientTransform="matrix(1 0 0 0.764 3026.332 2874.852)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-87" cx="2477.75" cy="1530.918" r="13" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-88" cx="1522.75" cy="2165.918" r="13.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-89" cx="0" cy="0" r="19.637" gradientTransform="matrix(0.921 0.389 -0.369 0.874 2674.333 2355.366)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#b8d4ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#6ba3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-90" cx="0" cy="0" r="20.392" gradientTransform="matrix(0.921 0.389 -0.369 0.874 992.896 2638.507)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8eb"/>
+      <stop offset="0.35" stop-color="#ffd28a" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ff9d3b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <title>document.svg</title>
+  <g id="Layer_2" data-name="Layer 2">
+    <path d="M0 0 L4000 0 L4000 3000 L0 3000 Z" class="cls-1"/>
+  </g>
+  <g id="Layer_1" data-name="Layer 1">
+    <g class="cls-2">
+      <path d="M113.4 360 C113.4 360.773 112.773 361.4 112 361.4 C111.227 361.4 110.6 360.773 110.6 360 C110.6 359.227 111.227 358.6 112 358.6 C112.773 358.6 113.4 359.227 113.4 360 Z" class="cls-3"/>
+      <path d="M493.6 252 C493.6 252.424 493.431 252.831 493.131 253.131 C492.831 253.431 492.424 253.6 492 253.6 C491.576 253.6 491.169 253.431 490.869 253.131 C490.569 252.831 490.4 252.424 490.4 252 C490.4 251.576 490.569 251.169 490.869 250.869 C491.169 250.569 491.576 250.4 492 250.4 C492.424 250.4 492.831 250.569 493.131 250.869 C493.431 251.169 493.6 251.576 493.6 252 Z" class="cls-4"/>
+      <path d="M865.5 144 C865.5 144.828 864.828 145.5 864 145.5 C863.172 145.5 862.5 144.828 862.5 144 C862.5 143.172 863.172 142.5 864 142.5 C864.828 142.5 865.5 143.172 865.5 144 Z" class="cls-5"/>
+      <path d="M569.5 686 C569.5 686.828 568.828 687.5 568 687.5 C567.172 687.5 566.5 686.828 566.5 686 C566.5 685.172 567.172 684.5 568 684.5 C568.828 684.5 569.5 685.172 569.5 686 Z" class="cls-6"/>
+      <path d="M229.4 758 C229.4 758.371 229.253 758.727 228.99 758.99 C228.727 759.253 228.371 759.4 228 759.4 C227.629 759.4 227.273 759.253 227.01 758.99 C226.747 758.727 226.6 758.371 226.6 758 C226.6 757.629 226.747 757.273 227.01 757.01 C227.273 756.747 227.629 756.6 228 756.6 C228.371 756.6 228.727 756.747 228.99 757.01 C229.253 757.273 229.4 757.629 229.4 758 Z" class="cls-7"/>
+      <path d="M727.3 516 C727.3 516.718 726.718 517.3 726 517.3 C725.282 517.3 724.7 516.718 724.7 516 C724.7 515.282 725.282 514.7 726 514.7 C726.718 514.7 727.3 515.282 727.3 516 Z" class="cls-8"/>
+      <path d="M1573.5 102 C1573.5 102.828 1572.828 103.5 1572 103.5 C1571.172 103.5 1570.5 102.828 1570.5 102 C1570.5 101.172 1571.172 100.5 1572 100.5 C1572.828 100.5 1573.5 101.172 1573.5 102 Z" class="cls-9"/>
+      <path d="M1423.5 642 C1423.5 642.828 1422.828 643.5 1422 643.5 C1421.172 643.5 1420.5 642.828 1420.5 642 C1420.5 641.172 1421.172 640.5 1422 640.5 C1422.828 640.5 1423.5 641.172 1423.5 642 Z" class="cls-10"/>
+      <path d="M1793.4 494 C1793.4 494.371 1793.253 494.727 1792.99 494.99 C1792.727 495.253 1792.371 495.4 1792 495.4 C1791.629 495.4 1791.273 495.253 1791.01 494.99 C1790.747 494.727 1790.6 494.371 1790.6 494 C1790.6 493.629 1790.747 493.273 1791.01 493.01 C1791.273 492.747 1791.629 492.6 1792 492.6 C1792.371 492.6 1792.727 492.747 1792.99 493.01 C1793.253 493.273 1793.4 493.629 1793.4 494 Z" class="cls-11"/>
+      <path d="M1146.3 890 C1146.3 890.345 1146.163 890.675 1145.919 890.919 C1145.675 891.163 1145.345 891.3 1145 891.3 C1144.655 891.3 1144.325 891.163 1144.081 890.919 C1143.837 890.675 1143.7 890.345 1143.7 890 C1143.7 889.655 1143.837 889.325 1144.081 889.081 C1144.325 888.837 1144.655 888.7 1145 888.7 C1145.345 888.7 1145.675 888.837 1145.919 889.081 C1146.163 889.325 1146.3 889.655 1146.3 890 Z" class="cls-12"/>
+      <path d="M1681.5 915 C1681.5 915.828 1680.828 916.5 1680 916.5 C1679.172 916.5 1678.5 915.828 1678.5 915 C1678.5 914.172 1679.172 913.5 1680 913.5 C1680.828 913.5 1681.5 914.172 1681.5 915 Z" class="cls-13"/>
+      <path d="M1031.2 310 C1031.2 310.663 1030.663 311.2 1030 311.2 C1029.337 311.2 1028.8 310.663 1028.8 310 C1028.8 309.337 1029.337 308.8 1030 308.8 C1030.663 308.8 1031.2 309.337 1031.2 310 Z" class="cls-14"/>
+    </g>
+    <g>
+      <path d="M232 108 C232 111.866 228.866 115 225 115 C221.134 115 218 111.866 218 108 C218 104.134 221.134 101 225 101 C228.866 101 232 104.134 232 108 Z" class="cls-15"/>
+      <path d="M227.2 108 C227.2 109.215 226.215 110.2 225 110.2 C223.785 110.2 222.8 109.215 222.8 108 C222.8 106.785 223.785 105.8 225 105.8 C226.215 105.8 227.2 106.785 227.2 108 Z" class="cls-6"/>
+      <path d="M1510.5 422 C1510.5 426.142 1507.142 429.5 1503 429.5 C1498.858 429.5 1495.5 426.142 1495.5 422 C1495.5 417.858 1498.858 414.5 1503 414.5 C1507.142 414.5 1510.5 417.858 1510.5 422 Z" class="cls-16"/>
+      <path d="M1505.3 422 C1505.3 422.61 1505.058 423.195 1504.626 423.626 C1504.195 424.058 1503.61 424.3 1503 424.3 C1502.39 424.3 1501.805 424.058 1501.374 423.626 C1500.942 423.195 1500.7 422.61 1500.7 422 C1500.7 421.39 1500.942 420.805 1501.374 420.374 C1501.805 419.942 1502.39 419.7 1503 419.7 C1503.61 419.7 1504.195 419.942 1504.626 420.374 C1505.058 420.805 1505.3 421.39 1505.3 422 Z" class="cls-17"/>
+      <path d="M1296 195 C1296 198.314 1293.314 201 1290 201 C1286.686 201 1284 198.314 1284 195 C1284 191.686 1286.686 189 1290 189 C1293.314 189 1296 191.686 1296 195 Z" class="cls-18"/>
+      <path d="M1291.8 195 C1291.8 195.477 1291.61 195.935 1291.273 196.273 C1290.935 196.61 1290.477 196.8 1290 196.8 C1289.523 196.8 1289.065 196.61 1288.727 196.273 C1288.39 195.935 1288.2 195.477 1288.2 195 C1288.2 194.523 1288.39 194.065 1288.727 193.727 C1289.065 193.39 1289.523 193.2 1290 193.2 C1290.477 193.2 1290.935 193.39 1291.273 193.727 C1291.61 194.065 1291.8 194.523 1291.8 195 Z" class="cls-6"/>
+      <path d="M730.5 174 C730.5 177.59 727.59 180.5 724 180.5 C720.41 180.5 717.5 177.59 717.5 174 C717.5 170.41 720.41 167.5 724 167.5 C727.59 167.5 730.5 170.41 730.5 174 Z" class="cls-19"/>
+      <path d="M726 174 C726 175.105 725.105 176 724 176 C722.895 176 722 175.105 722 174 C722 172.895 722.895 172 724 172 C725.105 172 726 172.895 726 174 Z" class="cls-20"/>
+      <path d="M341 478 C341 481.866 337.866 485 334 485 C330.134 485 327 481.866 327 478 C327 474.134 330.134 471 334 471 C337.866 471 341 474.134 341 478 Z" class="cls-21"/>
+      <path d="M336.1 478 C336.1 478.557 335.879 479.091 335.485 479.485 C335.091 479.879 334.557 480.1 334 480.1 C333.443 480.1 332.909 479.879 332.515 479.485 C332.121 479.091 331.9 478.557 331.9 478 C331.9 477.443 332.121 476.909 332.515 476.515 C332.909 476.121 333.443 475.9 334 475.9 C334.557 475.9 335.091 476.121 335.485 476.515 C335.879 476.909 336.1 477.443 336.1 478 Z" class="cls-22"/>
+      <path d="M971.5 740 C971.5 743.59 968.59 746.5 965 746.5 C961.41 746.5 958.5 743.59 958.5 740 C958.5 736.41 961.41 733.5 965 733.5 C968.59 733.5 971.5 736.41 971.5 740 Z" class="cls-23"/>
+      <path d="M966.9 740 C966.9 740.504 966.7 740.987 966.344 741.344 C965.987 741.7 965.504 741.9 965 741.9 C964.496 741.9 964.013 741.7 963.656 741.344 C963.3 740.987 963.1 740.504 963.1 740 C963.1 739.496 963.3 739.013 963.656 738.656 C964.013 738.3 964.496 738.1 965 738.1 C965.504 738.1 965.987 738.3 966.344 738.656 C966.7 739.013 966.9 739.496 966.9 740 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M1423 235 C1423 242.18 1417.18 248 1410 248 C1402.82 248 1397 242.18 1397 235 C1397 227.82 1402.82 222 1410 222 C1417.18 222 1423 227.82 1423 235 Z" class="cls-25"/>
+      <path d="M1413.4 235 C1413.4 235.902 1413.042 236.767 1412.404 237.404 C1411.767 238.042 1410.902 238.4 1410 238.4 C1409.098 238.4 1408.233 238.042 1407.596 237.404 C1406.958 236.767 1406.6 235.902 1406.6 235 C1406.6 234.098 1406.958 233.233 1407.596 232.596 C1408.233 231.958 1409.098 231.6 1410 231.6 C1410.902 231.6 1411.767 231.958 1412.404 232.596 C1413.042 233.233 1413.4 234.098 1413.4 235 Z" class="cls-6"/>
+      <path d="M468.5 870 C468.5 877.456 462.456 883.5 455 883.5 C447.544 883.5 441.5 877.456 441.5 870 C441.5 862.544 447.544 856.5 455 856.5 C462.456 856.5 468.5 862.544 468.5 870 Z" class="cls-26"/>
+      <path d="M458.5 870 C458.5 871.933 456.933 873.5 455 873.5 C453.067 873.5 451.5 871.933 451.5 870 C451.5 868.067 453.067 866.5 455 866.5 C456.933 866.5 458.5 868.067 458.5 870 Z" class="cls-27"/>
+    </g>
+    <g>
+      <path d="M2490.75 1182.25 C2490.75 1189.43 2484.93 1195.25 2477.75 1195.25 C2470.57 1195.25 2464.75 1189.43 2464.75 1182.25 C2464.75 1175.07 2470.57 1169.25 2477.75 1169.25 C2484.93 1169.25 2490.75 1175.07 2490.75 1182.25 Z" class="cls-28"/>
+      <path d="M2481.15 1182.25 C2481.15 1183.152 2480.792 1184.017 2480.154 1184.654 C2479.517 1185.292 2478.652 1185.65 2477.75 1185.65 C2476.848 1185.65 2475.983 1185.292 2475.346 1184.654 C2474.708 1184.017 2474.35 1183.152 2474.35 1182.25 C2474.35 1181.348 2474.708 1180.483 2475.346 1179.846 C2475.983 1179.208 2476.848 1178.85 2477.75 1178.85 C2478.652 1178.85 2479.517 1179.208 2480.154 1179.846 C2480.792 1180.483 2481.15 1181.348 2481.15 1182.25 Z" class="cls-6"/>
+      <path d="M1536.25 1817.25 C1536.25 1824.706 1530.206 1830.75 1522.75 1830.75 C1515.294 1830.75 1509.25 1824.706 1509.25 1817.25 C1509.25 1809.794 1515.294 1803.75 1522.75 1803.75 C1530.206 1803.75 1536.25 1809.794 1536.25 1817.25 Z" class="cls-29"/>
+      <path d="M1526.25 1817.25 C1526.25 1819.183 1524.683 1820.75 1522.75 1820.75 C1520.817 1820.75 1519.25 1819.183 1519.25 1817.25 C1519.25 1815.317 1520.817 1813.75 1522.75 1813.75 C1524.683 1813.75 1526.25 1815.317 1526.25 1817.25 Z" class="cls-27"/>
+    </g>
+    <g>
+      <path d="M2562.513 1063.521 C2562.513 1068.552 2558.055 1072.631 2552.557 1072.631 C2547.058 1072.631 2542.601 1068.552 2542.601 1063.521 C2542.601 1058.489 2547.058 1054.41 2552.557 1054.41 C2558.055 1054.41 2562.513 1058.489 2562.513 1063.521 Z" class="cls-30"/>
+      <path d="M2555.161 1063.521 C2555.161 1064.153 2554.886 1064.759 2554.398 1065.206 C2553.91 1065.652 2553.247 1065.903 2552.557 1065.903 C2551.866 1065.903 2551.204 1065.652 2550.715 1065.206 C2550.227 1064.759 2549.953 1064.153 2549.953 1063.521 C2549.953 1062.889 2550.227 1062.283 2550.715 1061.836 C2551.204 1061.389 2551.866 1061.138 2552.557 1061.138 C2553.247 1061.138 2553.91 1061.389 2554.398 1061.836 C2554.886 1062.283 2555.161 1062.889 2555.161 1063.521 Z" class="cls-6"/>
+      <path d="M1831.497 1508.539 C1831.497 1513.764 1826.868 1518 1821.158 1518 C1815.448 1518 1810.819 1513.764 1810.819 1508.539 C1810.819 1503.314 1815.448 1499.078 1821.158 1499.078 C1826.868 1499.078 1831.497 1503.314 1831.497 1508.539 Z" class="cls-31"/>
+      <path d="M1823.839 1508.539 C1823.839 1509.894 1822.638 1510.992 1821.158 1510.992 C1819.678 1510.992 1818.478 1509.894 1818.478 1508.539 C1818.478 1507.184 1819.678 1506.086 1821.158 1506.086 C1822.638 1506.086 1823.839 1507.184 1823.839 1508.539 Z" class="cls-27"/>
+    </g>
+    <g>
+      <path d="M1367.75 1184.25 C1367.75 1188.116 1364.616 1191.25 1360.75 1191.25 C1356.884 1191.25 1353.75 1188.116 1353.75 1184.25 C1353.75 1180.384 1356.884 1177.25 1360.75 1177.25 C1364.616 1177.25 1367.75 1180.384 1367.75 1184.25 Z" class="cls-32"/>
+      <path d="M1362.95 1184.25 C1362.95 1185.465 1361.965 1186.45 1360.75 1186.45 C1359.535 1186.45 1358.55 1185.465 1358.55 1184.25 C1358.55 1183.035 1359.535 1182.05 1360.75 1182.05 C1361.965 1182.05 1362.95 1183.035 1362.95 1184.25 Z" class="cls-6"/>
+      <path d="M2646.25 1498.25 C2646.25 1502.392 2642.892 1505.75 2638.75 1505.75 C2634.608 1505.75 2631.25 1502.392 2631.25 1498.25 C2631.25 1494.108 2634.608 1490.75 2638.75 1490.75 C2642.892 1490.75 2646.25 1494.108 2646.25 1498.25 Z" class="cls-33"/>
+      <path d="M2641.05 1498.25 C2641.05 1498.86 2640.808 1499.445 2640.376 1499.876 C2639.945 1500.308 2639.36 1500.55 2638.75 1500.55 C2638.14 1500.55 2637.555 1500.308 2637.124 1499.876 C2636.692 1499.445 2636.45 1498.86 2636.45 1498.25 C2636.45 1497.64 2636.692 1497.055 2637.124 1496.624 C2637.555 1496.192 2638.14 1495.95 2638.75 1495.95 C2639.36 1495.95 2639.945 1496.192 2640.376 1496.624 C2640.808 1497.055 2641.05 1497.64 2641.05 1498.25 Z" class="cls-17"/>
+      <path d="M2431.75 1271.25 C2431.75 1274.564 2429.064 1277.25 2425.75 1277.25 C2422.436 1277.25 2419.75 1274.564 2419.75 1271.25 C2419.75 1267.936 2422.436 1265.25 2425.75 1265.25 C2429.064 1265.25 2431.75 1267.936 2431.75 1271.25 Z" class="cls-34"/>
+      <path d="M2427.55 1271.25 C2427.55 1271.727 2427.36 1272.185 2427.023 1272.523 C2426.685 1272.86 2426.227 1273.05 2425.75 1273.05 C2425.273 1273.05 2424.815 1272.86 2424.477 1272.523 C2424.14 1272.185 2423.95 1271.727 2423.95 1271.25 C2423.95 1270.773 2424.14 1270.315 2424.477 1269.977 C2424.815 1269.64 2425.273 1269.45 2425.75 1269.45 C2426.227 1269.45 2426.685 1269.64 2427.023 1269.977 C2427.36 1270.315 2427.55 1270.773 2427.55 1271.25 Z" class="cls-6"/>
+      <path d="M1866.25 1250.25 C1866.25 1253.84 1863.34 1256.75 1859.75 1256.75 C1856.16 1256.75 1853.25 1253.84 1853.25 1250.25 C1853.25 1246.66 1856.16 1243.75 1859.75 1243.75 C1863.34 1243.75 1866.25 1246.66 1866.25 1250.25 Z" class="cls-35"/>
+      <path d="M1861.75 1250.25 C1861.75 1251.355 1860.855 1252.25 1859.75 1252.25 C1858.645 1252.25 1857.75 1251.355 1857.75 1250.25 C1857.75 1249.145 1858.645 1248.25 1859.75 1248.25 C1860.855 1248.25 1861.75 1249.145 1861.75 1250.25 Z" class="cls-20"/>
+      <path d="M1476.75 1554.25 C1476.75 1558.116 1473.616 1561.25 1469.75 1561.25 C1465.884 1561.25 1462.75 1558.116 1462.75 1554.25 C1462.75 1550.384 1465.884 1547.25 1469.75 1547.25 C1473.616 1547.25 1476.75 1550.384 1476.75 1554.25 Z" class="cls-36"/>
+      <path d="M1471.85 1554.25 C1471.85 1554.807 1471.629 1555.341 1471.235 1555.735 C1470.841 1556.129 1470.307 1556.35 1469.75 1556.35 C1469.193 1556.35 1468.659 1556.129 1468.265 1555.735 C1467.871 1555.341 1467.65 1554.807 1467.65 1554.25 C1467.65 1553.693 1467.871 1553.159 1468.265 1552.765 C1468.659 1552.371 1469.193 1552.15 1469.75 1552.15 C1470.307 1552.15 1470.841 1552.371 1471.235 1552.765 C1471.629 1553.159 1471.85 1553.693 1471.85 1554.25 Z" class="cls-22"/>
+      <path d="M2107.25 1816.25 C2107.25 1819.84 2104.34 1822.75 2100.75 1822.75 C2097.16 1822.75 2094.25 1819.84 2094.25 1816.25 C2094.25 1812.66 2097.16 1809.75 2100.75 1809.75 C2104.34 1809.75 2107.25 1812.66 2107.25 1816.25 Z" class="cls-37"/>
+      <path d="M2102.65 1816.25 C2102.65 1816.754 2102.45 1817.237 2102.094 1817.594 C2101.737 1817.95 2101.254 1818.15 2100.75 1818.15 C2100.246 1818.15 2099.763 1817.95 2099.406 1817.594 C2099.05 1817.237 2098.85 1816.754 2098.85 1816.25 C2098.85 1815.746 2099.05 1815.263 2099.406 1814.906 C2099.763 1814.55 2100.246 1814.35 2100.75 1814.35 C2101.254 1814.35 2101.737 1814.55 2102.094 1814.906 C2102.45 1815.263 2102.65 1815.746 2102.65 1816.25 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M1057.107 457.733 C1054.435 462.462 1046.926 463.278 1040.336 459.554 C1033.745 455.83 1030.569 448.978 1033.241 444.249 C1035.912 439.52 1043.421 438.705 1050.012 442.428 C1056.602 446.152 1059.779 453.004 1057.107 457.733 Z" class="cls-38"/>
+      <path d="M1048.924 453.11 C1048.085 454.596 1045.725 454.853 1043.653 453.682 C1041.582 452.512 1040.584 450.358 1041.423 448.872 C1042.263 447.386 1044.623 447.13 1046.694 448.3 C1048.766 449.47 1049.764 451.624 1048.924 453.11 Z" class="cls-6"/>
+      <path d="M3019.627 2073.255 C3016.764 2078.322 3008.719 2079.195 3001.658 2075.205 C2994.596 2071.216 2991.193 2063.874 2994.055 2058.807 C2996.918 2053.74 3004.963 2052.867 3012.025 2056.856 C3019.086 2060.846 3022.49 2068.188 3019.627 2073.255 Z" class="cls-39"/>
+      <path d="M3010.762 2068.246 C3010.341 2068.992 3009.523 2069.475 3008.49 2069.587 C3007.456 2069.699 3006.291 2069.432 3005.252 2068.844 C3004.212 2068.257 3003.382 2067.397 3002.945 2066.454 C3002.507 2065.511 3002.499 2064.562 3002.92 2063.816 C3003.342 2063.069 3004.159 2062.587 3005.193 2062.475 C3006.226 2062.363 3007.391 2062.63 3008.431 2063.217 C3009.471 2063.805 3010.301 2064.665 3010.738 2065.608 C3011.175 2066.551 3011.184 2067.5 3010.762 2068.246 Z" class="cls-17"/>
+      <path d="M2810.843 1588.973 C2808.553 1593.026 2802.117 1593.725 2796.468 1590.533 C2790.819 1587.341 2788.096 1581.468 2790.386 1577.414 C2792.676 1573.361 2799.112 1572.662 2804.761 1575.854 C2810.411 1579.046 2813.133 1584.919 2810.843 1588.973 Z" class="cls-40"/>
+      <path d="M2803.683 1584.927 C2803.353 1585.511 2802.713 1585.889 2801.905 1585.976 C2801.096 1586.064 2800.184 1585.855 2799.371 1585.395 C2798.557 1584.936 2797.907 1584.263 2797.565 1583.525 C2797.223 1582.786 2797.216 1582.044 2797.546 1581.46 C2797.876 1580.876 2798.516 1580.498 2799.324 1580.411 C2800.133 1580.323 2801.045 1580.532 2801.859 1580.992 C2802.673 1581.451 2803.322 1582.124 2803.664 1582.862 C2804.006 1583.6 2804.013 1584.343 2803.683 1584.927 Z" class="cls-6"/>
+      <path d="M1861.315 1018.61 C1858.834 1023.001 1851.862 1023.758 1845.742 1020.301 C1839.622 1016.843 1836.672 1010.48 1839.153 1006.089 C1841.634 1001.698 1848.607 1000.941 1854.727 1004.398 C1860.846 1007.856 1863.796 1014.219 1861.315 1018.61 Z" class="cls-41"/>
+      <path d="M1853.644 1014.276 C1852.88 1015.627 1850.735 1015.86 1848.852 1014.796 C1846.969 1013.732 1846.061 1011.774 1846.825 1010.423 C1847.588 1009.072 1849.734 1008.839 1851.617 1009.903 C1853.5 1010.967 1854.407 1012.925 1853.644 1014.276 Z" class="cls-20"/>
+      <path d="M987.207 1015.328 C984.535 1020.057 977.026 1020.872 970.435 1017.149 C963.845 1013.425 960.668 1006.573 963.34 1001.844 C966.012 997.114 973.521 996.299 980.111 1000.023 C986.702 1003.747 989.878 1010.599 987.207 1015.328 Z" class="cls-42"/>
+      <path d="M978.853 1010.609 C978.468 1011.29 977.722 1011.73 976.778 1011.833 C975.835 1011.935 974.771 1011.691 973.822 1011.155 C972.872 1010.618 972.115 1009.833 971.715 1008.972 C971.316 1008.111 971.308 1007.244 971.693 1006.563 C972.078 1005.882 972.824 1005.442 973.768 1005.339 C974.712 1005.237 975.775 1005.481 976.725 1006.017 C977.674 1006.553 978.432 1007.339 978.831 1008.2 C979.23 1009.061 979.238 1009.927 978.853 1010.609 Z" class="cls-22"/>
+      <path d="M1880.981 1943.104 C1878.5 1947.495 1871.527 1948.252 1865.407 1944.795 C1859.288 1941.337 1856.338 1934.974 1858.819 1930.583 C1861.3 1926.192 1868.272 1925.435 1874.392 1928.892 C1880.512 1932.35 1883.462 1938.713 1880.981 1943.104 Z" class="cls-43"/>
+      <path d="M1873.139 1938.674 C1872.791 1939.29 1872.115 1939.688 1871.262 1939.781 C1870.408 1939.874 1869.446 1939.653 1868.587 1939.168 C1867.728 1938.682 1867.042 1937.972 1866.681 1937.193 C1866.32 1936.414 1866.312 1935.63 1866.661 1935.013 C1867.009 1934.397 1867.684 1933.999 1868.538 1933.906 C1869.392 1933.813 1870.354 1934.034 1871.213 1934.519 C1872.072 1935.005 1872.757 1935.715 1873.119 1936.494 C1873.48 1937.273 1873.487 1938.057 1873.139 1938.674 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M1367.75 1184.25 C1367.75 1188.116 1364.616 1191.25 1360.75 1191.25 C1356.884 1191.25 1353.75 1188.116 1353.75 1184.25 C1353.75 1180.384 1356.884 1177.25 1360.75 1177.25 C1364.616 1177.25 1367.75 1180.384 1367.75 1184.25 Z" class="cls-32"/>
+      <path d="M1362.95 1184.25 C1362.95 1185.465 1361.965 1186.45 1360.75 1186.45 C1359.535 1186.45 1358.55 1185.465 1358.55 1184.25 C1358.55 1183.035 1359.535 1182.05 1360.75 1182.05 C1361.965 1182.05 1362.95 1183.035 1362.95 1184.25 Z" class="cls-6"/>
+      <path d="M2646.25 1498.25 C2646.25 1502.392 2642.892 1505.75 2638.75 1505.75 C2634.608 1505.75 2631.25 1502.392 2631.25 1498.25 C2631.25 1494.108 2634.608 1490.75 2638.75 1490.75 C2642.892 1490.75 2646.25 1494.108 2646.25 1498.25 Z" class="cls-33"/>
+      <path d="M2641.05 1498.25 C2641.05 1498.86 2640.808 1499.445 2640.376 1499.876 C2639.945 1500.308 2639.36 1500.55 2638.75 1500.55 C2638.14 1500.55 2637.555 1500.308 2637.124 1499.876 C2636.692 1499.445 2636.45 1498.86 2636.45 1498.25 C2636.45 1497.64 2636.692 1497.055 2637.124 1496.624 C2637.555 1496.192 2638.14 1495.95 2638.75 1495.95 C2639.36 1495.95 2639.945 1496.192 2640.376 1496.624 C2640.808 1497.055 2641.05 1497.64 2641.05 1498.25 Z" class="cls-17"/>
+      <path d="M2431.75 1271.25 C2431.75 1274.564 2429.064 1277.25 2425.75 1277.25 C2422.436 1277.25 2419.75 1274.564 2419.75 1271.25 C2419.75 1267.936 2422.436 1265.25 2425.75 1265.25 C2429.064 1265.25 2431.75 1267.936 2431.75 1271.25 Z" class="cls-34"/>
+      <path d="M2427.55 1271.25 C2427.55 1271.727 2427.36 1272.185 2427.023 1272.523 C2426.685 1272.86 2426.227 1273.05 2425.75 1273.05 C2425.273 1273.05 2424.815 1272.86 2424.477 1272.523 C2424.14 1272.185 2423.95 1271.727 2423.95 1271.25 C2423.95 1270.773 2424.14 1270.315 2424.477 1269.977 C2424.815 1269.64 2425.273 1269.45 2425.75 1269.45 C2426.227 1269.45 2426.685 1269.64 2427.023 1269.977 C2427.36 1270.315 2427.55 1270.773 2427.55 1271.25 Z" class="cls-6"/>
+      <path d="M1866.25 1250.25 C1866.25 1253.84 1863.34 1256.75 1859.75 1256.75 C1856.16 1256.75 1853.25 1253.84 1853.25 1250.25 C1853.25 1246.66 1856.16 1243.75 1859.75 1243.75 C1863.34 1243.75 1866.25 1246.66 1866.25 1250.25 Z" class="cls-35"/>
+      <path d="M1861.75 1250.25 C1861.75 1251.355 1860.855 1252.25 1859.75 1252.25 C1858.645 1252.25 1857.75 1251.355 1857.75 1250.25 C1857.75 1249.145 1858.645 1248.25 1859.75 1248.25 C1860.855 1248.25 1861.75 1249.145 1861.75 1250.25 Z" class="cls-20"/>
+      <path d="M1476.75 1554.25 C1476.75 1558.116 1473.616 1561.25 1469.75 1561.25 C1465.884 1561.25 1462.75 1558.116 1462.75 1554.25 C1462.75 1550.384 1465.884 1547.25 1469.75 1547.25 C1473.616 1547.25 1476.75 1550.384 1476.75 1554.25 Z" class="cls-36"/>
+      <path d="M1471.85 1554.25 C1471.85 1554.807 1471.629 1555.341 1471.235 1555.735 C1470.841 1556.129 1470.307 1556.35 1469.75 1556.35 C1469.193 1556.35 1468.659 1556.129 1468.265 1555.735 C1467.871 1555.341 1467.65 1554.807 1467.65 1554.25 C1467.65 1553.693 1467.871 1553.159 1468.265 1552.765 C1468.659 1552.371 1469.193 1552.15 1469.75 1552.15 C1470.307 1552.15 1470.841 1552.371 1471.235 1552.765 C1471.629 1553.159 1471.85 1553.693 1471.85 1554.25 Z" class="cls-22"/>
+      <path d="M2107.25 1816.25 C2107.25 1819.84 2104.34 1822.75 2100.75 1822.75 C2097.16 1822.75 2094.25 1819.84 2094.25 1816.25 C2094.25 1812.66 2097.16 1809.75 2100.75 1809.75 C2104.34 1809.75 2107.25 1812.66 2107.25 1816.25 Z" class="cls-37"/>
+      <path d="M2102.65 1816.25 C2102.65 1816.754 2102.45 1817.237 2102.094 1817.594 C2101.737 1817.95 2101.254 1818.15 2100.75 1818.15 C2100.246 1818.15 2099.763 1817.95 2099.406 1817.594 C2099.05 1817.237 2098.85 1816.754 2098.85 1816.25 C2098.85 1815.746 2099.05 1815.263 2099.406 1814.906 C2099.763 1814.55 2100.246 1814.35 2100.75 1814.35 C2101.254 1814.35 2101.737 1814.55 2102.094 1814.906 C2102.45 1815.263 2102.65 1815.746 2102.65 1816.25 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M1367.75 1184.25 C1367.75 1188.116 1364.616 1191.25 1360.75 1191.25 C1356.884 1191.25 1353.75 1188.116 1353.75 1184.25 C1353.75 1180.384 1356.884 1177.25 1360.75 1177.25 C1364.616 1177.25 1367.75 1180.384 1367.75 1184.25 Z" class="cls-32"/>
+      <path d="M1362.95 1184.25 C1362.95 1185.465 1361.965 1186.45 1360.75 1186.45 C1359.535 1186.45 1358.55 1185.465 1358.55 1184.25 C1358.55 1183.035 1359.535 1182.05 1360.75 1182.05 C1361.965 1182.05 1362.95 1183.035 1362.95 1184.25 Z" class="cls-6"/>
+      <path d="M2646.25 1498.25 C2646.25 1502.392 2642.892 1505.75 2638.75 1505.75 C2634.608 1505.75 2631.25 1502.392 2631.25 1498.25 C2631.25 1494.108 2634.608 1490.75 2638.75 1490.75 C2642.892 1490.75 2646.25 1494.108 2646.25 1498.25 Z" class="cls-33"/>
+      <path d="M2641.05 1498.25 C2641.05 1498.86 2640.808 1499.445 2640.376 1499.876 C2639.945 1500.308 2639.36 1500.55 2638.75 1500.55 C2638.14 1500.55 2637.555 1500.308 2637.124 1499.876 C2636.692 1499.445 2636.45 1498.86 2636.45 1498.25 C2636.45 1497.64 2636.692 1497.055 2637.124 1496.624 C2637.555 1496.192 2638.14 1495.95 2638.75 1495.95 C2639.36 1495.95 2639.945 1496.192 2640.376 1496.624 C2640.808 1497.055 2641.05 1497.64 2641.05 1498.25 Z" class="cls-17"/>
+      <path d="M2431.75 1271.25 C2431.75 1274.564 2429.064 1277.25 2425.75 1277.25 C2422.436 1277.25 2419.75 1274.564 2419.75 1271.25 C2419.75 1267.936 2422.436 1265.25 2425.75 1265.25 C2429.064 1265.25 2431.75 1267.936 2431.75 1271.25 Z" class="cls-34"/>
+      <path d="M2427.55 1271.25 C2427.55 1271.727 2427.36 1272.185 2427.023 1272.523 C2426.685 1272.86 2426.227 1273.05 2425.75 1273.05 C2425.273 1273.05 2424.815 1272.86 2424.477 1272.523 C2424.14 1272.185 2423.95 1271.727 2423.95 1271.25 C2423.95 1270.773 2424.14 1270.315 2424.477 1269.977 C2424.815 1269.64 2425.273 1269.45 2425.75 1269.45 C2426.227 1269.45 2426.685 1269.64 2427.023 1269.977 C2427.36 1270.315 2427.55 1270.773 2427.55 1271.25 Z" class="cls-6"/>
+      <path d="M1866.25 1250.25 C1866.25 1253.84 1863.34 1256.75 1859.75 1256.75 C1856.16 1256.75 1853.25 1253.84 1853.25 1250.25 C1853.25 1246.66 1856.16 1243.75 1859.75 1243.75 C1863.34 1243.75 1866.25 1246.66 1866.25 1250.25 Z" class="cls-35"/>
+      <path d="M1861.75 1250.25 C1861.75 1251.355 1860.855 1252.25 1859.75 1252.25 C1858.645 1252.25 1857.75 1251.355 1857.75 1250.25 C1857.75 1249.145 1858.645 1248.25 1859.75 1248.25 C1860.855 1248.25 1861.75 1249.145 1861.75 1250.25 Z" class="cls-20"/>
+      <path d="M1476.75 1554.25 C1476.75 1558.116 1473.616 1561.25 1469.75 1561.25 C1465.884 1561.25 1462.75 1558.116 1462.75 1554.25 C1462.75 1550.384 1465.884 1547.25 1469.75 1547.25 C1473.616 1547.25 1476.75 1550.384 1476.75 1554.25 Z" class="cls-36"/>
+      <path d="M1471.85 1554.25 C1471.85 1554.807 1471.629 1555.341 1471.235 1555.735 C1470.841 1556.129 1470.307 1556.35 1469.75 1556.35 C1469.193 1556.35 1468.659 1556.129 1468.265 1555.735 C1467.871 1555.341 1467.65 1554.807 1467.65 1554.25 C1467.65 1553.693 1467.871 1553.159 1468.265 1552.765 C1468.659 1552.371 1469.193 1552.15 1469.75 1552.15 C1470.307 1552.15 1470.841 1552.371 1471.235 1552.765 C1471.629 1553.159 1471.85 1553.693 1471.85 1554.25 Z" class="cls-22"/>
+      <path d="M2107.25 1816.25 C2107.25 1819.84 2104.34 1822.75 2100.75 1822.75 C2097.16 1822.75 2094.25 1819.84 2094.25 1816.25 C2094.25 1812.66 2097.16 1809.75 2100.75 1809.75 C2104.34 1809.75 2107.25 1812.66 2107.25 1816.25 Z" class="cls-37"/>
+      <path d="M2102.65 1816.25 C2102.65 1816.754 2102.45 1817.237 2102.094 1817.594 C2101.737 1817.95 2101.254 1818.15 2100.75 1818.15 C2100.246 1818.15 2099.763 1817.95 2099.406 1817.594 C2099.05 1817.237 2098.85 1816.754 2098.85 1816.25 C2098.85 1815.746 2099.05 1815.263 2099.406 1814.906 C2099.763 1814.55 2100.246 1814.35 2100.75 1814.35 C2101.254 1814.35 2101.737 1814.55 2102.094 1814.906 C2102.45 1815.263 2102.65 1815.746 2102.65 1816.25 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M2490.75 1178.175 C2490.75 1183.105 2488.046 1187.101 2484.711 1187.101 C2481.376 1187.101 2478.672 1183.105 2478.672 1178.175 C2478.672 1173.246 2481.376 1169.25 2484.711 1169.25 C2488.046 1169.25 2490.75 1173.246 2490.75 1178.175 Z" class="cls-44"/>
+      <path d="M2486.29 1178.175 C2486.29 1178.795 2486.124 1179.388 2485.828 1179.826 C2485.532 1180.264 2485.13 1180.51 2484.711 1180.51 C2484.292 1180.51 2483.89 1180.264 2483.594 1179.826 C2483.298 1179.388 2483.132 1178.795 2483.132 1178.175 C2483.132 1177.556 2483.298 1176.963 2483.594 1176.525 C2483.89 1176.087 2484.292 1175.841 2484.711 1175.841 C2485.13 1175.841 2485.532 1176.087 2485.828 1176.525 C2486.124 1176.963 2486.29 1177.556 2486.29 1178.175 Z" class="cls-6"/>
+      <path d="M2047.346 1614.149 C2047.346 1619.268 2044.538 1623.418 2041.074 1623.418 C2037.611 1623.418 2034.803 1619.268 2034.803 1614.149 C2034.803 1609.03 2037.611 1604.881 2041.074 1604.881 C2044.538 1604.881 2047.346 1609.03 2047.346 1614.149 Z" class="cls-45"/>
+      <path d="M2042.7 1614.149 C2042.7 1615.477 2041.972 1616.553 2041.074 1616.553 C2040.176 1616.553 2039.448 1615.477 2039.448 1614.149 C2039.448 1612.822 2040.176 1611.746 2041.074 1611.746 C2041.972 1611.746 2042.7 1612.822 2042.7 1614.149 Z" class="cls-27"/>
+    </g>
+    <g>
+      <path d="M2924.944 1566.968 C2916.369 1559.114 2914.555 1547.139 2920.892 1540.221 C2927.228 1533.303 2939.317 1534.062 2947.891 1541.916 C2956.466 1549.77 2958.28 1561.745 2951.943 1568.663 C2945.606 1575.581 2933.518 1574.823 2924.944 1566.968 Z" class="cls-46"/>
+      <path d="M2933.416 1557.718 C2932.34 1556.732 2931.623 1555.441 2931.424 1554.129 C2931.225 1552.817 2931.561 1551.592 2932.357 1550.723 C2933.153 1549.854 2934.344 1549.412 2935.668 1549.496 C2936.992 1549.579 2938.341 1550.18 2939.418 1551.166 C2940.495 1552.152 2941.212 1553.444 2941.411 1554.756 C2941.609 1556.067 2941.274 1557.293 2940.478 1558.162 C2939.682 1559.03 2938.491 1559.472 2937.167 1559.389 C2935.842 1559.306 2934.493 1558.705 2933.416 1557.718 Z" class="cls-6"/>
+      <path d="M3009.015 -47.405 C3000.111 -55.562 2998.227 -67.997 3004.807 -75.182 C3011.388 -82.366 3023.941 -81.578 3032.846 -73.421 C3041.75 -65.265 3043.634 -52.829 3037.053 -45.645 C3030.473 -38.461 3017.92 -39.249 3009.015 -47.405 Z" class="cls-47"/>
+      <path d="M3017.841 -57.041 C3015.533 -59.155 3015.044 -62.38 3016.75 -64.242 C3018.456 -66.105 3021.711 -65.9 3024.019 -63.786 C3026.328 -61.671 3026.816 -58.447 3025.11 -56.585 C3023.404 -54.722 3020.15 -54.926 3017.841 -57.041 Z" class="cls-27"/>
+    </g>
+    <g>
+      <path d="M2490.75 1174.274 C2490.75 1177.048 2488.968 1179.297 2486.77 1179.297 C2484.571 1179.297 2482.789 1177.048 2482.789 1174.274 C2482.789 1171.499 2484.571 1169.25 2486.77 1169.25 C2488.968 1169.25 2490.75 1171.499 2490.75 1174.274 Z" class="cls-48"/>
+      <path d="M2487.811 1174.274 C2487.811 1174.622 2487.701 1174.956 2487.506 1175.203 C2487.311 1175.449 2487.046 1175.587 2486.77 1175.587 C2486.494 1175.587 2486.229 1175.449 2486.034 1175.203 C2485.838 1174.956 2485.729 1174.622 2485.729 1174.274 C2485.729 1173.925 2485.838 1173.591 2486.034 1173.344 C2486.229 1173.098 2486.494 1172.96 2486.77 1172.96 C2487.046 1172.96 2487.311 1173.098 2487.506 1173.344 C2487.701 1173.591 2487.811 1173.925 2487.811 1174.274 Z" class="cls-6"/>
+      <path d="M2198.499 1419.653 C2198.499 1422.534 2196.648 1424.87 2194.365 1424.87 C2192.083 1424.87 2190.232 1422.534 2190.232 1419.653 C2190.232 1416.772 2192.083 1414.437 2194.365 1414.437 C2196.648 1414.437 2198.499 1416.772 2198.499 1419.653 Z" class="cls-49"/>
+      <path d="M2195.437 1419.653 C2195.437 1420.4 2194.957 1421.006 2194.365 1421.006 C2193.774 1421.006 2193.294 1420.4 2193.294 1419.653 C2193.294 1418.906 2193.774 1418.301 2194.365 1418.301 C2194.957 1418.301 2195.437 1418.906 2195.437 1419.653 Z" class="cls-27"/>
+    </g>
+    <g>
+      <path d="M805.037 2137.091 C796.988 2137.919 789.815 2132.288 789.016 2124.516 C788.217 2116.743 794.094 2109.771 802.144 2108.943 C810.194 2108.116 817.367 2113.746 818.166 2121.519 C818.965 2129.292 813.087 2136.264 805.037 2137.091 Z" class="cls-50"/>
+      <path d="M803.969 2126.698 C802.958 2126.802 801.949 2126.514 801.163 2125.897 C800.377 2125.28 799.879 2124.385 799.779 2123.409 C799.678 2122.433 799.984 2121.455 800.628 2120.692 C801.272 2119.928 802.201 2119.44 803.212 2119.336 C804.223 2119.232 805.233 2119.521 806.019 2120.137 C806.804 2120.754 807.302 2121.649 807.403 2122.625 C807.503 2123.602 807.198 2124.579 806.554 2125.343 C805.91 2126.107 804.98 2126.594 803.969 2126.698 Z" class="cls-6"/>
+      <path d="M-13.128 1176.905 C-21.487 1177.764 -28.936 1171.917 -29.766 1163.845 C-30.596 1155.774 -24.492 1148.533 -16.133 1147.674 C-7.773 1146.815 -0.324 1152.662 0.506 1160.734 C1.335 1168.806 -4.769 1176.046 -13.128 1176.905 Z" class="cls-51"/>
+      <path d="M-14.241 1166.079 C-16.408 1166.302 -18.339 1164.786 -18.554 1162.693 C-18.769 1160.6 -17.187 1158.723 -15.02 1158.5 C-12.853 1158.278 -10.921 1159.794 -10.706 1161.886 C-10.491 1163.979 -12.074 1165.856 -14.241 1166.079 Z" class="cls-27"/>
+    </g>
+    <g>
+      <path d="M1367.75 1184.25 C1367.75 1188.116 1364.616 1191.25 1360.75 1191.25 C1356.884 1191.25 1353.75 1188.116 1353.75 1184.25 C1353.75 1180.384 1356.884 1177.25 1360.75 1177.25 C1364.616 1177.25 1367.75 1180.384 1367.75 1184.25 Z" class="cls-32"/>
+      <path d="M1362.95 1184.25 C1362.95 1185.465 1361.965 1186.45 1360.75 1186.45 C1359.535 1186.45 1358.55 1185.465 1358.55 1184.25 C1358.55 1183.035 1359.535 1182.05 1360.75 1182.05 C1361.965 1182.05 1362.95 1183.035 1362.95 1184.25 Z" class="cls-6"/>
+      <path d="M2646.25 1498.25 C2646.25 1502.392 2642.892 1505.75 2638.75 1505.75 C2634.608 1505.75 2631.25 1502.392 2631.25 1498.25 C2631.25 1494.108 2634.608 1490.75 2638.75 1490.75 C2642.892 1490.75 2646.25 1494.108 2646.25 1498.25 Z" class="cls-33"/>
+      <path d="M2641.05 1498.25 C2641.05 1498.86 2640.808 1499.445 2640.376 1499.876 C2639.945 1500.308 2639.36 1500.55 2638.75 1500.55 C2638.14 1500.55 2637.555 1500.308 2637.124 1499.876 C2636.692 1499.445 2636.45 1498.86 2636.45 1498.25 C2636.45 1497.64 2636.692 1497.055 2637.124 1496.624 C2637.555 1496.192 2638.14 1495.95 2638.75 1495.95 C2639.36 1495.95 2639.945 1496.192 2640.376 1496.624 C2640.808 1497.055 2641.05 1497.64 2641.05 1498.25 Z" class="cls-17"/>
+      <path d="M2431.75 1271.25 C2431.75 1274.564 2429.064 1277.25 2425.75 1277.25 C2422.436 1277.25 2419.75 1274.564 2419.75 1271.25 C2419.75 1267.936 2422.436 1265.25 2425.75 1265.25 C2429.064 1265.25 2431.75 1267.936 2431.75 1271.25 Z" class="cls-34"/>
+      <path d="M2427.55 1271.25 C2427.55 1271.727 2427.36 1272.185 2427.023 1272.523 C2426.685 1272.86 2426.227 1273.05 2425.75 1273.05 C2425.273 1273.05 2424.815 1272.86 2424.477 1272.523 C2424.14 1272.185 2423.95 1271.727 2423.95 1271.25 C2423.95 1270.773 2424.14 1270.315 2424.477 1269.977 C2424.815 1269.64 2425.273 1269.45 2425.75 1269.45 C2426.227 1269.45 2426.685 1269.64 2427.023 1269.977 C2427.36 1270.315 2427.55 1270.773 2427.55 1271.25 Z" class="cls-6"/>
+      <path d="M1866.25 1250.25 C1866.25 1253.84 1863.34 1256.75 1859.75 1256.75 C1856.16 1256.75 1853.25 1253.84 1853.25 1250.25 C1853.25 1246.66 1856.16 1243.75 1859.75 1243.75 C1863.34 1243.75 1866.25 1246.66 1866.25 1250.25 Z" class="cls-35"/>
+      <path d="M1861.75 1250.25 C1861.75 1251.355 1860.855 1252.25 1859.75 1252.25 C1858.645 1252.25 1857.75 1251.355 1857.75 1250.25 C1857.75 1249.145 1858.645 1248.25 1859.75 1248.25 C1860.855 1248.25 1861.75 1249.145 1861.75 1250.25 Z" class="cls-20"/>
+      <path d="M1476.75 1554.25 C1476.75 1558.116 1473.616 1561.25 1469.75 1561.25 C1465.884 1561.25 1462.75 1558.116 1462.75 1554.25 C1462.75 1550.384 1465.884 1547.25 1469.75 1547.25 C1473.616 1547.25 1476.75 1550.384 1476.75 1554.25 Z" class="cls-36"/>
+      <path d="M1471.85 1554.25 C1471.85 1554.807 1471.629 1555.341 1471.235 1555.735 C1470.841 1556.129 1470.307 1556.35 1469.75 1556.35 C1469.193 1556.35 1468.659 1556.129 1468.265 1555.735 C1467.871 1555.341 1467.65 1554.807 1467.65 1554.25 C1467.65 1553.693 1467.871 1553.159 1468.265 1552.765 C1468.659 1552.371 1469.193 1552.15 1469.75 1552.15 C1470.307 1552.15 1470.841 1552.371 1471.235 1552.765 C1471.629 1553.159 1471.85 1553.693 1471.85 1554.25 Z" class="cls-22"/>
+      <path d="M2107.25 1816.25 C2107.25 1819.84 2104.34 1822.75 2100.75 1822.75 C2097.16 1822.75 2094.25 1819.84 2094.25 1816.25 C2094.25 1812.66 2097.16 1809.75 2100.75 1809.75 C2104.34 1809.75 2107.25 1812.66 2107.25 1816.25 Z" class="cls-37"/>
+      <path d="M2102.65 1816.25 C2102.65 1816.754 2102.45 1817.237 2102.094 1817.594 C2101.737 1817.95 2101.254 1818.15 2100.75 1818.15 C2100.246 1818.15 2099.763 1817.95 2099.406 1817.594 C2099.05 1817.237 2098.85 1816.754 2098.85 1816.25 C2098.85 1815.746 2099.05 1815.263 2099.406 1814.906 C2099.763 1814.55 2100.246 1814.35 2100.75 1814.35 C2101.254 1814.35 2101.737 1814.55 2102.094 1814.906 C2102.45 1815.263 2102.65 1815.746 2102.65 1816.25 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M777.691 2191.177 C779.82 2187.95 784.162 2187.059 787.389 2189.187 C790.616 2191.316 791.507 2195.657 789.379 2198.885 C787.25 2202.112 782.908 2203.003 779.681 2200.874 C776.454 2198.746 775.563 2194.404 777.691 2191.177 Z" class="cls-52"/>
+      <path d="M781.698 2193.82 C782.367 2192.805 783.732 2192.525 784.746 2193.194 C785.76 2193.863 786.04 2195.228 785.372 2196.242 C784.703 2197.256 783.338 2197.536 782.324 2196.867 C781.309 2196.198 781.029 2194.834 781.698 2193.82 Z" class="cls-6"/>
+      <path d="M-116.723 1225.164 C-114.442 1221.706 -109.79 1220.751 -106.333 1223.032 C-102.875 1225.312 -101.92 1229.964 -104.201 1233.422 C-106.481 1236.88 -111.133 1237.834 -114.591 1235.554 C-118.049 1233.273 -119.003 1228.621 -116.723 1225.164 Z" class="cls-53"/>
+      <path d="M-112.382 1228.026 C-112.046 1227.517 -111.522 1227.162 -110.924 1227.04 C-110.326 1226.917 -109.705 1227.037 -109.195 1227.373 C-108.686 1227.709 -108.331 1228.233 -108.209 1228.83 C-108.086 1229.428 -108.206 1230.05 -108.542 1230.559 C-108.877 1231.068 -109.402 1231.423 -109.999 1231.546 C-110.597 1231.668 -111.219 1231.549 -111.728 1231.213 C-112.237 1230.877 -112.592 1230.353 -112.715 1229.755 C-112.837 1229.157 -112.718 1228.536 -112.382 1228.026 Z" class="cls-17"/>
+      <path d="M-62.635 1532.757 C-60.811 1529.991 -57.089 1529.227 -54.323 1531.052 C-51.557 1532.876 -50.793 1536.597 -52.617 1539.364 C-54.442 1542.13 -58.163 1542.894 -60.93 1541.069 C-63.696 1539.245 -64.459 1535.523 -62.635 1532.757 Z" class="cls-54"/>
+      <path d="M-59.129 1535.069 C-58.866 1534.671 -58.456 1534.393 -57.988 1534.297 C-57.52 1534.201 -57.034 1534.295 -56.635 1534.558 C-56.237 1534.821 -55.959 1535.231 -55.863 1535.699 C-55.767 1536.166 -55.861 1536.653 -56.124 1537.051 C-56.386 1537.45 -56.797 1537.728 -57.264 1537.824 C-57.732 1537.92 -58.219 1537.826 -58.617 1537.563 C-59.016 1537.3 -59.294 1536.89 -59.389 1536.422 C-59.485 1535.955 -59.392 1535.468 -59.129 1535.069 Z" class="cls-6"/>
+      <path d="M397.881 1861.628 C399.858 1858.631 403.889 1857.804 406.886 1859.78 C409.883 1861.757 410.71 1865.788 408.734 1868.785 C406.757 1871.782 402.726 1872.609 399.729 1870.633 C396.732 1868.656 395.905 1864.624 397.881 1861.628 Z" class="cls-55"/>
+      <path d="M401.638 1864.105 C402.246 1863.183 403.487 1862.929 404.409 1863.537 C405.331 1864.145 405.585 1865.385 404.977 1866.307 C404.369 1867.23 403.129 1867.484 402.207 1866.876 C401.284 1866.268 401.03 1865.027 401.638 1864.105 Z" class="cls-20"/>
+      <path d="M890.404 1822.291 C892.533 1819.064 896.875 1818.173 900.102 1820.301 C903.329 1822.43 904.22 1826.772 902.092 1829.999 C899.963 1833.226 895.621 1834.117 892.394 1831.989 C889.167 1829.86 888.276 1825.518 890.404 1822.291 Z" class="cls-56"/>
+      <path d="M894.495 1824.989 C894.802 1824.524 895.28 1824.2 895.826 1824.088 C896.372 1823.976 896.939 1824.085 897.404 1824.392 C897.869 1824.699 898.193 1825.177 898.305 1825.723 C898.417 1826.268 898.308 1826.836 898.001 1827.301 C897.694 1827.766 897.216 1828.09 896.67 1828.202 C896.124 1828.314 895.557 1828.205 895.092 1827.898 C894.627 1827.591 894.303 1827.113 894.191 1826.567 C894.079 1826.021 894.188 1825.454 894.495 1824.989 Z" class="cls-22"/>
+      <path d="M508.31 1256.448 C510.287 1253.451 514.318 1252.624 517.315 1254.6 C520.312 1256.577 521.139 1260.608 519.163 1263.605 C517.186 1266.602 513.155 1267.429 510.158 1265.453 C507.161 1263.476 506.334 1259.445 508.31 1256.448 Z" class="cls-57"/>
+      <path d="M512.15 1258.981 C512.428 1258.56 512.861 1258.267 513.355 1258.165 C513.848 1258.064 514.362 1258.163 514.783 1258.44 C515.203 1258.718 515.496 1259.151 515.598 1259.645 C515.699 1260.138 515.6 1260.652 515.323 1261.073 C515.045 1261.493 514.612 1261.787 514.118 1261.888 C513.625 1261.989 513.111 1261.89 512.69 1261.613 C512.27 1261.335 511.977 1260.902 511.875 1260.409 C511.774 1259.915 511.873 1259.401 512.15 1258.981 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M796.786 1648.295 C796.786 1652.518 792.253 1655.942 786.66 1655.942 C781.068 1655.942 776.534 1652.518 776.534 1648.295 C776.534 1644.072 781.068 1640.649 786.66 1640.649 C792.253 1640.649 796.786 1644.072 796.786 1648.295 Z" class="cls-58"/>
+      <path d="M789.843 1648.295 C789.843 1649.622 788.418 1650.698 786.66 1650.698 C784.903 1650.698 783.478 1649.622 783.478 1648.295 C783.478 1646.968 784.903 1645.892 786.66 1645.892 C788.418 1645.892 789.843 1646.968 789.843 1648.295 Z" class="cls-6"/>
+      <path d="M2646.25 1991.289 C2646.25 1995.814 2641.392 1999.482 2635.401 1999.482 C2629.409 1999.482 2624.551 1995.814 2624.551 1991.289 C2624.551 1986.764 2629.409 1983.097 2635.401 1983.097 C2641.392 1983.097 2646.25 1986.764 2646.25 1991.289 Z" class="cls-59"/>
+      <path d="M2638.728 1991.289 C2638.728 1991.955 2638.377 1992.594 2637.753 1993.066 C2637.129 1993.537 2636.283 1993.801 2635.401 1993.801 C2634.518 1993.801 2633.672 1993.537 2633.048 1993.066 C2632.424 1992.594 2632.073 1991.955 2632.073 1991.289 C2632.073 1990.623 2632.424 1989.984 2633.048 1989.513 C2633.672 1989.041 2634.518 1988.777 2635.401 1988.777 C2636.283 1988.777 2637.129 1989.041 2637.753 1989.513 C2638.377 1989.984 2638.728 1990.623 2638.728 1991.289 Z" class="cls-17"/>
+      <path d="M2335.957 1743.329 C2335.957 1746.948 2332.071 1749.883 2327.277 1749.883 C2322.484 1749.883 2318.598 1746.948 2318.598 1743.329 C2318.598 1739.709 2322.484 1736.774 2327.277 1736.774 C2332.071 1736.774 2335.957 1739.709 2335.957 1743.329 Z" class="cls-60"/>
+      <path d="M2329.881 1743.329 C2329.881 1743.85 2329.607 1744.35 2329.118 1744.719 C2328.63 1745.088 2327.968 1745.295 2327.277 1745.295 C2326.587 1745.295 2325.924 1745.088 2325.436 1744.719 C2324.948 1744.35 2324.673 1743.85 2324.673 1743.329 C2324.673 1742.807 2324.948 1742.307 2325.436 1741.938 C2325.924 1741.569 2326.587 1741.362 2327.277 1741.362 C2327.968 1741.362 2328.63 1741.569 2329.118 1741.938 C2329.607 1742.307 2329.881 1742.807 2329.881 1743.329 Z" class="cls-6"/>
+      <path d="M1517.911 1720.389 C1517.911 1724.311 1513.701 1727.49 1508.508 1727.49 C1503.315 1727.49 1499.105 1724.311 1499.105 1720.389 C1499.105 1716.468 1503.315 1713.289 1508.508 1713.289 C1513.701 1713.289 1517.911 1716.468 1517.911 1720.389 Z" class="cls-61"/>
+      <path d="M1511.401 1720.389 C1511.401 1721.596 1510.106 1722.574 1508.508 1722.574 C1506.91 1722.574 1505.615 1721.596 1505.615 1720.389 C1505.615 1719.183 1506.91 1718.205 1508.508 1718.205 C1510.106 1718.205 1511.401 1719.183 1511.401 1720.389 Z" class="cls-20"/>
+      <path d="M954.465 2052.46 C954.465 2056.683 949.931 2060.106 944.338 2060.106 C938.746 2060.106 934.212 2056.683 934.212 2052.46 C934.212 2048.237 938.746 2044.814 944.338 2044.814 C949.931 2044.814 954.465 2048.237 954.465 2052.46 Z" class="cls-62"/>
+      <path d="M947.376 2052.46 C947.376 2053.068 947.056 2053.652 946.487 2054.082 C945.917 2054.512 945.144 2054.754 944.338 2054.754 C943.533 2054.754 942.76 2054.512 942.19 2054.082 C941.621 2053.652 941.301 2053.068 941.301 2052.46 C941.301 2051.852 941.621 2051.268 942.19 2050.838 C942.76 2050.408 943.533 2050.166 944.338 2050.166 C945.144 2050.166 945.917 2050.408 946.487 2050.838 C947.056 2051.268 947.376 2051.852 947.376 2052.46 Z" class="cls-22"/>
+      <path d="M1866.539 2338.652 C1866.539 2342.574 1862.329 2345.752 1857.136 2345.752 C1851.943 2345.752 1847.733 2342.574 1847.733 2338.652 C1847.733 2334.731 1851.943 2331.552 1857.136 2331.552 C1862.329 2331.552 1866.539 2334.731 1866.539 2338.652 Z" class="cls-63"/>
+      <path d="M1859.884 2338.652 C1859.884 2339.203 1859.595 2339.731 1859.079 2340.12 C1858.564 2340.509 1857.865 2340.728 1857.136 2340.728 C1856.407 2340.728 1855.708 2340.509 1855.192 2340.12 C1854.677 2339.731 1854.387 2339.203 1854.387 2338.652 C1854.387 2338.102 1854.677 2337.574 1855.192 2337.185 C1855.708 2336.795 1856.407 2336.577 1857.136 2336.577 C1857.865 2336.577 1858.564 2336.795 1859.079 2337.185 C1859.595 2337.574 1859.884 2338.102 1859.884 2338.652 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M137.044 2117.064 C137.044 2121.593 133.43 2125.265 128.972 2125.265 C124.514 2125.265 120.9 2121.593 120.9 2117.064 C120.9 2112.534 124.514 2108.862 128.972 2108.862 C133.43 2108.862 137.044 2112.534 137.044 2117.064 Z" class="cls-64"/>
+      <path d="M131.509 2117.064 C131.509 2118.487 130.373 2119.641 128.972 2119.641 C127.571 2119.641 126.435 2118.487 126.435 2117.064 C126.435 2115.64 127.571 2114.486 128.972 2114.486 C130.373 2114.486 131.509 2115.64 131.509 2117.064 Z" class="cls-6"/>
+      <path d="M1611.38 2484.942 C1611.38 2489.795 1607.508 2493.729 1602.731 2493.729 C1597.955 2493.729 1594.083 2489.795 1594.083 2484.942 C1594.083 2480.089 1597.955 2476.155 1602.731 2476.155 C1607.508 2476.155 1611.38 2480.089 1611.38 2484.942 Z" class="cls-65"/>
+      <path d="M1605.384 2484.942 C1605.384 2485.657 1605.104 2486.342 1604.607 2486.848 C1604.109 2487.353 1603.435 2487.637 1602.731 2487.637 C1602.028 2487.637 1601.353 2487.353 1600.856 2486.848 C1600.358 2486.342 1600.079 2485.657 1600.079 2484.942 C1600.079 2484.228 1600.358 2483.542 1600.856 2483.037 C1601.353 2482.532 1602.028 2482.248 1602.731 2482.248 C1603.435 2482.248 1604.109 2482.532 1604.607 2483.037 C1605.104 2483.542 1605.384 2484.228 1605.384 2484.942 Z" class="cls-17"/>
+      <path d="M1364.024 2218.992 C1364.024 2222.874 1360.926 2226.021 1357.105 2226.021 C1353.284 2226.021 1350.186 2222.874 1350.186 2218.992 C1350.186 2215.109 1353.284 2211.962 1357.105 2211.962 C1360.926 2211.962 1364.024 2215.109 1364.024 2218.992 Z" class="cls-66"/>
+      <path d="M1359.181 2218.992 C1359.181 2219.551 1358.962 2220.087 1358.573 2220.483 C1358.183 2220.878 1357.655 2221.101 1357.105 2221.101 C1356.554 2221.101 1356.026 2220.878 1355.637 2220.483 C1355.248 2220.087 1355.029 2219.551 1355.029 2218.992 C1355.029 2218.432 1355.248 2217.896 1355.637 2217.501 C1356.026 2217.105 1356.554 2216.883 1357.105 2216.883 C1357.655 2216.883 1358.183 2217.105 1358.573 2217.501 C1358.962 2217.896 1359.181 2218.432 1359.181 2218.992 Z" class="cls-6"/>
+      <path d="M711.903 2194.388 C711.903 2198.594 708.547 2202.004 704.407 2202.004 C700.267 2202.004 696.911 2198.594 696.911 2194.388 C696.911 2190.183 700.267 2186.773 704.407 2186.773 C708.547 2186.773 711.903 2190.183 711.903 2194.388 Z" class="cls-67"/>
+      <path d="M706.713 2194.388 C706.713 2195.682 705.681 2196.732 704.407 2196.732 C703.133 2196.732 702.101 2195.682 702.101 2194.388 C702.101 2193.094 703.133 2192.045 704.407 2192.045 C705.681 2192.045 706.713 2193.094 706.713 2194.388 Z" class="cls-20"/>
+      <path d="M262.741 2550.551 C262.741 2555.081 259.127 2558.752 254.668 2558.752 C250.21 2558.752 246.596 2555.081 246.596 2550.551 C246.596 2546.022 250.21 2542.35 254.668 2542.35 C259.127 2542.35 262.741 2546.022 262.741 2550.551 Z" class="cls-68"/>
+      <path d="M257.09 2550.551 C257.09 2551.204 256.835 2551.83 256.381 2552.291 C255.927 2552.752 255.311 2553.012 254.668 2553.012 C254.026 2553.012 253.41 2552.752 252.956 2552.291 C252.502 2551.83 252.247 2551.204 252.247 2550.551 C252.247 2549.899 252.502 2549.273 252.956 2548.812 C253.41 2548.35 254.026 2548.091 254.668 2548.091 C255.311 2548.091 255.927 2548.35 256.381 2548.812 C256.835 2549.273 257.09 2549.899 257.09 2550.551 Z" class="cls-22"/>
+      <path d="M989.818 2857.508 C989.818 2861.713 986.462 2865.123 982.323 2865.123 C978.183 2865.123 974.827 2861.713 974.827 2857.508 C974.827 2853.302 978.183 2849.892 982.323 2849.892 C986.462 2849.892 989.818 2853.302 989.818 2857.508 Z" class="cls-69"/>
+      <path d="M984.514 2857.508 C984.514 2858.098 984.283 2858.664 983.872 2859.082 C983.461 2859.499 982.904 2859.734 982.323 2859.734 C981.741 2859.734 981.184 2859.499 980.773 2859.082 C980.362 2858.664 980.132 2858.098 980.132 2857.508 C980.132 2856.917 980.362 2856.351 980.773 2855.934 C981.184 2855.516 981.741 2855.281 982.323 2855.281 C982.904 2855.281 983.461 2855.516 983.872 2855.934 C984.283 2856.351 984.514 2856.917 984.514 2857.508 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M342.636 463.213 C340.867 466.651 335.866 467.602 331.466 465.338 C327.066 463.073 324.933 458.451 326.702 455.014 C328.471 451.576 333.472 450.625 337.872 452.889 C342.272 455.154 344.405 459.776 342.636 463.213 Z" class="cls-70"/>
+      <path d="M337.173 460.402 C336.617 461.482 335.045 461.781 333.662 461.07 C332.279 460.358 331.609 458.905 332.165 457.825 C332.721 456.745 334.293 456.446 335.676 457.157 C337.059 457.869 337.729 459.322 337.173 460.402 Z" class="cls-6"/>
+      <path d="M1654.053 1491.216 C1652.158 1494.899 1646.799 1495.918 1642.085 1493.492 C1637.371 1491.066 1635.086 1486.114 1636.981 1482.431 C1638.876 1478.748 1644.235 1477.729 1648.949 1480.155 C1653.663 1482.581 1655.948 1487.533 1654.053 1491.216 Z" class="cls-71"/>
+      <path d="M1648.135 1488.171 C1647.856 1488.713 1647.312 1489.091 1646.624 1489.222 C1645.936 1489.353 1645.159 1489.226 1644.465 1488.869 C1643.77 1488.511 1643.215 1487.953 1642.922 1487.317 C1642.628 1486.681 1642.62 1486.019 1642.899 1485.477 C1643.178 1484.934 1643.722 1484.556 1644.41 1484.425 C1645.098 1484.294 1645.875 1484.421 1646.569 1484.779 C1647.264 1485.136 1647.819 1485.694 1648.112 1486.33 C1648.406 1486.966 1648.414 1487.628 1648.135 1488.171 Z" class="cls-17"/>
+      <path d="M1513.794 1163.744 C1512.278 1166.691 1507.991 1167.506 1504.22 1165.565 C1500.448 1163.624 1498.62 1159.662 1500.137 1156.716 C1501.653 1153.769 1505.939 1152.954 1509.711 1154.895 C1513.482 1156.836 1515.31 1160.798 1513.794 1163.744 Z" class="cls-72"/>
+      <path d="M1509.014 1161.284 C1508.796 1161.709 1508.37 1162.005 1507.832 1162.107 C1507.293 1162.21 1506.685 1162.11 1506.142 1161.831 C1505.598 1161.551 1505.164 1161.114 1504.934 1160.616 C1504.705 1160.118 1504.698 1159.6 1504.917 1159.176 C1505.135 1158.751 1505.56 1158.455 1506.099 1158.353 C1506.638 1158.25 1507.246 1158.35 1507.789 1158.63 C1508.332 1158.909 1508.767 1159.346 1508.996 1159.844 C1509.226 1160.342 1509.232 1160.86 1509.014 1161.284 Z" class="cls-6"/>
+      <path d="M879.792 813.865 C878.15 817.057 873.506 817.94 869.42 815.837 C865.335 813.735 863.354 809.443 864.997 806.251 C866.639 803.059 871.283 802.175 875.369 804.278 C879.454 806.38 881.435 810.673 879.792 813.865 Z" class="cls-73"/>
+      <path d="M874.671 811.229 C874.165 812.211 872.736 812.483 871.479 811.836 C870.222 811.189 869.613 809.868 870.118 808.886 C870.624 807.904 872.052 807.632 873.31 808.279 C874.567 808.926 875.176 810.247 874.671 811.229 Z" class="cls-20"/>
+      <path d="M297.389 856.047 C295.62 859.484 290.619 860.435 286.219 858.171 C281.819 855.907 279.686 851.285 281.455 847.847 C283.224 844.41 288.225 843.459 292.625 845.723 C297.025 847.987 299.158 852.609 297.389 856.047 Z" class="cls-74"/>
+      <path d="M291.812 853.177 C291.558 853.672 291.061 854.018 290.433 854.137 C289.804 854.257 289.095 854.14 288.461 853.814 C287.828 853.488 287.321 852.978 287.053 852.398 C286.785 851.817 286.777 851.212 287.032 850.717 C287.287 850.222 287.783 849.876 288.412 849.757 C289.04 849.637 289.749 849.754 290.383 850.08 C291.017 850.406 291.524 850.915 291.792 851.496 C292.06 852.077 292.067 852.682 291.812 853.177 Z" class="cls-22"/>
+      <path d="M895.094 1458.287 C893.451 1461.478 888.807 1462.362 884.722 1460.259 C880.636 1458.157 878.656 1453.865 880.298 1450.673 C881.941 1447.481 886.585 1446.597 890.67 1448.7 C894.756 1450.802 896.736 1455.095 895.094 1458.287 Z" class="cls-75"/>
+      <path d="M889.858 1455.592 C889.628 1456.04 889.179 1456.353 888.61 1456.461 C888.042 1456.569 887.4 1456.464 886.827 1456.169 C886.253 1455.874 885.795 1455.413 885.552 1454.887 C885.31 1454.362 885.303 1453.815 885.534 1453.367 C885.764 1452.919 886.213 1452.606 886.782 1452.498 C887.35 1452.39 887.992 1452.495 888.565 1452.79 C889.139 1453.085 889.597 1453.546 889.84 1454.072 C890.082 1454.597 890.089 1455.144 889.858 1455.592 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M1837.304 212.842 C1837.304 219.382 1833.094 224.683 1827.902 224.683 C1822.709 224.683 1818.5 219.382 1818.5 212.842 C1818.5 206.302 1822.709 201 1827.902 201 C1833.094 201 1837.304 206.302 1837.304 212.842 Z" class="cls-76"/>
+      <path d="M1830.857 212.842 C1830.857 214.897 1829.534 216.563 1827.902 216.563 C1826.27 216.563 1824.947 214.897 1824.947 212.842 C1824.947 210.786 1826.27 209.12 1827.902 209.12 C1829.534 209.12 1830.857 210.786 1830.857 212.842 Z" class="cls-6"/>
+      <path d="M3554.479 744.029 C3554.479 751.036 3549.969 756.716 3544.406 756.716 C3538.843 756.716 3534.333 751.036 3534.333 744.029 C3534.333 737.021 3538.843 731.341 3544.406 731.341 C3549.969 731.341 3554.479 737.021 3554.479 744.029 Z" class="cls-77"/>
+      <path d="M3547.495 744.029 C3547.495 745.061 3547.17 746.05 3546.59 746.78 C3546.011 747.51 3545.225 747.919 3544.406 747.919 C3543.587 747.919 3542.801 747.51 3542.222 746.78 C3541.642 746.05 3541.317 745.061 3541.317 744.029 C3541.317 742.997 3541.642 742.007 3542.222 741.277 C3542.801 740.548 3543.587 740.138 3544.406 740.138 C3545.225 740.138 3546.011 740.548 3546.59 741.277 C3547.17 742.007 3547.495 742.997 3547.495 744.029 Z" class="cls-17"/>
+      <path d="M3266.381 360.018 C3266.381 365.623 3262.773 370.168 3258.322 370.168 C3253.871 370.168 3250.263 365.623 3250.263 360.018 C3250.263 354.412 3253.871 349.868 3258.322 349.868 C3262.773 349.868 3266.381 354.412 3266.381 360.018 Z" class="cls-78"/>
+      <path d="M3260.74 360.018 C3260.74 360.825 3260.485 361.6 3260.032 362.171 C3259.578 362.742 3258.963 363.063 3258.322 363.063 C3257.681 363.063 3257.066 362.742 3256.612 362.171 C3256.159 361.6 3255.904 360.825 3255.904 360.018 C3255.904 359.21 3256.159 358.436 3256.612 357.865 C3257.066 357.293 3257.681 356.973 3258.322 356.973 C3258.963 356.973 3259.578 357.293 3260.032 357.865 C3260.485 358.436 3260.74 359.21 3260.74 360.018 Z" class="cls-6"/>
+      <path d="M2506.848 324.492 C2506.848 330.565 2502.939 335.488 2498.117 335.488 C2493.296 335.488 2489.387 330.565 2489.387 324.492 C2489.387 318.42 2493.296 313.497 2498.117 313.497 C2502.939 313.497 2506.848 318.42 2506.848 324.492 Z" class="cls-79"/>
+      <path d="M2500.804 324.492 C2500.804 326.361 2499.601 327.876 2498.117 327.876 C2496.634 327.876 2495.431 326.361 2495.431 324.492 C2495.431 322.624 2496.634 321.109 2498.117 321.109 C2499.601 321.109 2500.804 322.624 2500.804 324.492 Z" class="cls-20"/>
+      <path d="M1983.703 838.763 C1983.703 845.303 1979.494 850.604 1974.302 850.604 C1969.109 850.604 1964.9 845.303 1964.9 838.763 C1964.9 832.223 1969.109 826.921 1974.302 826.921 C1979.494 826.921 1983.703 832.223 1983.703 838.763 Z" class="cls-80"/>
+      <path d="M1977.122 838.763 C1977.122 839.705 1976.825 840.608 1976.296 841.275 C1975.767 841.941 1975.05 842.315 1974.302 842.315 C1973.554 842.315 1972.836 841.941 1972.307 841.275 C1971.778 840.608 1971.481 839.705 1971.481 838.763 C1971.481 837.82 1971.778 836.917 1972.307 836.251 C1972.836 835.584 1973.554 835.21 1974.302 835.21 C1975.05 835.21 1975.767 835.584 1976.296 836.251 C1976.825 836.917 1977.122 837.82 1977.122 838.763 Z" class="cls-22"/>
+      <path d="M2830.539 1281.982 C2830.539 1288.055 2826.63 1292.978 2821.809 1292.978 C2816.987 1292.978 2813.079 1288.055 2813.079 1281.982 C2813.079 1275.909 2816.987 1270.986 2821.809 1270.986 C2826.63 1270.986 2830.539 1275.909 2830.539 1281.982 Z" class="cls-81"/>
+      <path d="M2824.361 1281.982 C2824.361 1282.835 2824.092 1283.652 2823.613 1284.255 C2823.135 1284.858 2822.486 1285.196 2821.809 1285.196 C2821.132 1285.196 2820.483 1284.858 2820.004 1284.255 C2819.526 1283.652 2819.257 1282.835 2819.257 1281.982 C2819.257 1281.13 2819.526 1280.312 2820.004 1279.709 C2820.483 1279.107 2821.132 1278.768 2821.809 1278.768 C2822.486 1278.768 2823.135 1279.107 2823.613 1279.709 C2824.092 1280.312 2824.361 1281.13 2824.361 1281.982 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M1519.079 693.29 C1519.079 699.387 1513.786 704.33 1507.258 704.33 C1500.73 704.33 1495.438 699.387 1495.438 693.29 C1495.438 687.193 1500.73 682.251 1507.258 682.251 C1513.786 682.251 1519.079 687.193 1519.079 693.29 Z" class="cls-82"/>
+      <path d="M1510.973 693.29 C1510.973 695.206 1509.31 696.76 1507.258 696.76 C1505.207 696.76 1503.543 695.206 1503.543 693.29 C1503.543 691.374 1505.207 689.821 1507.258 689.821 C1509.31 689.821 1510.973 691.374 1510.973 693.29 Z" class="cls-6"/>
+      <path d="M3677.966 1188.492 C3677.966 1195.024 3672.296 1200.32 3665.302 1200.32 C3658.307 1200.32 3652.637 1195.024 3652.637 1188.492 C3652.637 1181.959 3658.307 1176.664 3665.302 1176.664 C3672.296 1176.664 3677.966 1181.959 3677.966 1188.492 Z" class="cls-83"/>
+      <path d="M3669.185 1188.492 C3669.185 1189.454 3668.776 1190.376 3668.048 1191.056 C3667.32 1191.737 3666.332 1192.119 3665.302 1192.119 C3664.272 1192.119 3663.284 1191.737 3662.555 1191.056 C3661.827 1190.376 3661.418 1189.454 3661.418 1188.492 C3661.418 1187.53 3661.827 1186.607 3662.555 1185.927 C3663.284 1185.247 3664.272 1184.864 3665.302 1184.864 C3666.332 1184.864 3667.32 1185.247 3668.048 1185.927 C3668.776 1186.607 3669.185 1187.53 3669.185 1188.492 Z" class="cls-17"/>
+      <path d="M3315.759 830.496 C3315.759 835.722 3311.223 839.958 3305.628 839.958 C3300.032 839.958 3295.496 835.722 3295.496 830.496 C3295.496 825.27 3300.032 821.033 3305.628 821.033 C3311.223 821.033 3315.759 825.27 3315.759 830.496 Z" class="cls-84"/>
+      <path d="M3308.667 830.496 C3308.667 831.249 3308.347 831.971 3307.777 832.503 C3307.207 833.035 3306.434 833.334 3305.628 833.334 C3304.821 833.334 3304.048 833.035 3303.478 832.503 C3302.908 831.971 3302.588 831.249 3302.588 830.496 C3302.588 829.743 3302.908 829.021 3303.478 828.488 C3304.048 827.956 3304.821 827.657 3305.628 827.657 C3306.434 827.657 3307.207 827.956 3307.777 828.488 C3308.347 829.021 3308.667 829.743 3308.667 830.496 Z" class="cls-6"/>
+      <path d="M2360.85 797.377 C2360.85 803.039 2355.936 807.628 2349.875 807.628 C2343.813 807.628 2338.899 803.039 2338.899 797.377 C2338.899 791.716 2343.813 787.126 2349.875 787.126 C2355.936 787.126 2360.85 791.716 2360.85 797.377 Z" class="cls-85"/>
+      <path d="M2353.252 797.377 C2353.252 799.119 2351.74 800.531 2349.875 800.531 C2348.009 800.531 2346.497 799.119 2346.497 797.377 C2346.497 795.635 2348.009 794.223 2349.875 794.223 C2351.74 794.223 2353.252 795.635 2353.252 797.377 Z" class="cls-20"/>
+      <path d="M1703.137 1276.808 C1703.137 1282.905 1697.845 1287.847 1691.317 1287.847 C1684.789 1287.847 1679.496 1282.905 1679.496 1276.808 C1679.496 1270.711 1684.789 1265.768 1691.317 1265.768 C1697.845 1265.768 1703.137 1270.711 1703.137 1276.808 Z" class="cls-86"/>
+      <path d="M1694.863 1276.808 C1694.863 1277.686 1694.489 1278.529 1693.824 1279.15 C1693.159 1279.771 1692.257 1280.12 1691.317 1280.12 C1690.376 1280.12 1689.474 1279.771 1688.809 1279.15 C1688.144 1278.529 1687.771 1277.686 1687.771 1276.808 C1687.771 1275.929 1688.144 1275.087 1688.809 1274.466 C1689.474 1273.845 1690.376 1273.496 1691.317 1273.496 C1692.257 1273.496 1693.159 1273.845 1693.824 1274.466 C1694.489 1275.087 1694.863 1275.929 1694.863 1276.808 Z" class="cls-22"/>
+      <path d="M2767.805 1690.001 C2767.805 1695.663 2762.891 1700.252 2756.829 1700.252 C2750.768 1700.252 2745.854 1695.663 2745.854 1690.001 C2745.854 1684.34 2750.768 1679.75 2756.829 1679.75 C2762.891 1679.75 2767.805 1684.34 2767.805 1690.001 Z" class="cls-87"/>
+      <path d="M2760.038 1690.001 C2760.038 1690.796 2759.7 1691.558 2759.098 1692.12 C2758.496 1692.682 2757.68 1692.998 2756.829 1692.998 C2755.979 1692.998 2755.163 1692.682 2754.561 1692.12 C2753.959 1691.558 2753.621 1690.796 2753.621 1690.001 C2753.621 1689.207 2753.959 1688.445 2754.561 1687.883 C2755.163 1687.321 2755.979 1687.005 2756.829 1687.005 C2757.68 1687.005 2758.496 1687.321 2759.098 1687.883 C2759.7 1688.445 2760.038 1689.207 2760.038 1690.001 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M2813.422 -21.194 C2807.587 -15.144 2799.317 -13.655 2794.95 -17.866 C2790.584 -22.078 2791.775 -30.397 2797.61 -36.446 C2803.445 -42.496 2811.715 -43.985 2816.082 -39.773 C2820.448 -35.562 2819.257 -27.243 2813.422 -21.194 Z" class="cls-88"/>
+      <path d="M2808.001 -26.423 C2806.167 -24.522 2803.568 -24.054 2802.195 -25.377 C2800.823 -26.701 2801.197 -29.316 2803.031 -31.217 C2804.865 -33.118 2807.464 -33.586 2808.837 -32.262 C2810.209 -30.939 2809.835 -28.324 2808.001 -26.423 Z" class="cls-6"/>
+      <path d="M3783.479 1863.038 C3777.227 1869.519 3768.366 1871.115 3763.688 1866.602 C3759.01 1862.09 3760.286 1853.177 3766.538 1846.695 C3772.79 1840.214 3781.651 1838.618 3786.329 1843.131 C3791.007 1847.643 3789.732 1856.556 3783.479 1863.038 Z" class="cls-89"/>
+      <path d="M3777.606 1857.372 C3776.686 1858.327 3775.529 1858.978 3774.391 1859.183 C3773.252 1859.388 3772.226 1859.13 3771.537 1858.466 C3770.848 1857.801 3770.553 1856.784 3770.717 1855.64 C3770.881 1854.495 3771.49 1853.315 3772.411 1852.361 C3773.331 1851.406 3774.488 1850.755 3775.626 1850.55 C3776.765 1850.345 3777.791 1850.603 3778.48 1851.268 C3779.169 1851.932 3779.464 1852.949 3779.3 1854.094 C3779.136 1855.238 3778.527 1856.418 3777.606 1857.372 Z" class="cls-17"/>
+      <path d="M3883.844 1274.14 C3878.842 1279.325 3871.753 1280.602 3868.01 1276.992 C3864.268 1273.382 3865.288 1266.252 3870.29 1261.066 C3875.292 1255.881 3882.38 1254.604 3886.123 1258.214 C3889.866 1261.825 3888.845 1268.955 3883.844 1274.14 Z" class="cls-90"/>
+      <path d="M3879.1 1269.564 C3878.379 1270.311 3877.474 1270.821 3876.583 1270.982 C3875.692 1271.142 3874.889 1270.94 3874.35 1270.42 C3873.811 1269.9 3873.58 1269.104 3873.708 1268.208 C3873.836 1267.312 3874.313 1266.389 3875.034 1265.642 C3875.754 1264.895 3876.66 1264.385 3877.55 1264.225 C3878.441 1264.064 3879.245 1264.266 3879.784 1264.787 C3880.323 1265.307 3880.554 1266.102 3880.426 1266.998 C3880.297 1267.894 3879.82 1268.817 3879.1 1269.564 Z" class="cls-6"/>
+      <path d="M3276.835 625.184 C3271.416 630.801 3263.737 632.184 3259.682 628.273 C3255.628 624.362 3256.733 616.638 3262.152 611.02 C3267.57 605.403 3275.25 604.02 3279.304 607.931 C3283.359 611.842 3282.253 619.566 3276.835 625.184 Z" class="cls-91"/>
+      <path d="M3271.752 620.281 C3270.085 622.009 3267.722 622.435 3266.475 621.232 C3265.227 620.028 3265.567 617.651 3267.234 615.923 C3268.902 614.195 3271.265 613.769 3272.512 614.972 C3273.76 616.176 3273.42 618.552 3271.752 620.281 Z" class="cls-20"/>
+      <path d="M2378.058 676.529 C2372.222 682.578 2363.952 684.068 2359.586 679.856 C2355.219 675.644 2356.41 667.326 2362.245 661.276 C2368.081 655.227 2376.351 653.737 2380.717 657.949 C2385.084 662.161 2383.893 670.479 2378.058 676.529 Z" class="cls-92"/>
+      <path d="M2372.523 671.19 C2371.683 672.062 2370.627 672.657 2369.587 672.844 C2368.548 673.031 2367.611 672.795 2366.982 672.189 C2366.353 671.582 2366.083 670.654 2366.233 669.608 C2366.383 668.563 2366.939 667.486 2367.78 666.615 C2368.62 665.743 2369.677 665.148 2370.716 664.961 C2371.755 664.774 2372.692 665.01 2373.321 665.616 C2373.95 666.223 2374.22 667.151 2374.07 668.197 C2373.92 669.242 2373.364 670.319 2372.523 671.19 Z" class="cls-22"/>
+      <path d="M2694.718 1773.414 C2689.299 1779.031 2681.62 1780.414 2677.565 1776.503 C2673.511 1772.592 2674.616 1764.868 2680.035 1759.251 C2685.453 1753.633 2693.133 1752.25 2697.187 1756.161 C2701.242 1760.072 2700.136 1767.797 2694.718 1773.414 Z" class="cls-93"/>
+      <path d="M2689.522 1768.402 C2688.762 1769.191 2687.806 1769.729 2686.866 1769.898 C2685.925 1770.068 2685.077 1769.854 2684.508 1769.305 C2683.939 1768.756 2683.695 1767.917 2683.831 1766.971 C2683.966 1766.025 2684.47 1765.051 2685.23 1764.262 C2685.991 1763.474 2686.946 1762.936 2687.887 1762.766 C2688.827 1762.597 2689.675 1762.81 2690.244 1763.359 C2690.813 1763.908 2691.057 1764.748 2690.921 1765.694 C2690.786 1766.64 2690.283 1767.614 2689.522 1768.402 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M1091.652 1550.918 C1091.652 1554.784 1088.518 1557.918 1084.652 1557.918 C1080.786 1557.918 1077.652 1554.784 1077.652 1550.918 C1077.652 1547.052 1080.786 1543.918 1084.652 1543.918 C1088.518 1543.918 1091.652 1547.052 1091.652 1550.918 Z" class="cls-94"/>
+      <path d="M1086.852 1550.918 C1086.852 1552.133 1085.867 1553.118 1084.652 1553.118 C1083.437 1553.118 1082.452 1552.133 1082.452 1550.918 C1082.452 1549.703 1083.437 1548.718 1084.652 1548.718 C1085.867 1548.718 1086.852 1549.703 1086.852 1550.918 Z" class="cls-6"/>
+      <path d="M2370.152 1864.918 C2370.152 1869.06 2366.794 1872.418 2362.652 1872.418 C2358.509 1872.418 2355.152 1869.06 2355.152 1864.918 C2355.152 1860.776 2358.509 1857.418 2362.652 1857.418 C2366.794 1857.418 2370.152 1860.776 2370.152 1864.918 Z" class="cls-95"/>
+      <path d="M2364.952 1864.918 C2364.952 1865.528 2364.709 1866.113 2364.278 1866.545 C2363.847 1866.976 2363.262 1867.218 2362.652 1867.218 C2362.042 1867.218 2361.457 1866.976 2361.025 1866.545 C2360.594 1866.113 2360.352 1865.528 2360.352 1864.918 C2360.352 1864.308 2360.594 1863.723 2361.025 1863.292 C2361.457 1862.861 2362.042 1862.618 2362.652 1862.618 C2363.262 1862.618 2363.847 1862.861 2364.278 1863.292 C2364.709 1863.723 2364.952 1864.308 2364.952 1864.918 Z" class="cls-17"/>
+      <path d="M2155.652 1637.918 C2155.652 1641.232 2152.965 1643.918 2149.652 1643.918 C2146.338 1643.918 2143.652 1641.232 2143.652 1637.918 C2143.652 1634.605 2146.338 1631.918 2149.652 1631.918 C2152.965 1631.918 2155.652 1634.605 2155.652 1637.918 Z" class="cls-96"/>
+      <path d="M2151.452 1637.918 C2151.452 1638.396 2151.262 1638.853 2150.924 1639.191 C2150.587 1639.529 2150.129 1639.718 2149.652 1639.718 C2149.174 1639.718 2148.716 1639.529 2148.379 1639.191 C2148.041 1638.853 2147.852 1638.396 2147.852 1637.918 C2147.852 1637.441 2148.041 1636.983 2148.379 1636.645 C2148.716 1636.308 2149.174 1636.118 2149.652 1636.118 C2150.129 1636.118 2150.587 1636.308 2150.924 1636.645 C2151.262 1636.983 2151.452 1637.441 2151.452 1637.918 Z" class="cls-6"/>
+      <path d="M1590.152 1616.918 C1590.152 1620.508 1587.241 1623.418 1583.652 1623.418 C1580.062 1623.418 1577.152 1620.508 1577.152 1616.918 C1577.152 1613.328 1580.062 1610.418 1583.652 1610.418 C1587.241 1610.418 1590.152 1613.328 1590.152 1616.918 Z" class="cls-97"/>
+      <path d="M1585.652 1616.918 C1585.652 1618.023 1584.756 1618.918 1583.652 1618.918 C1582.547 1618.918 1581.652 1618.023 1581.652 1616.918 C1581.652 1615.814 1582.547 1614.918 1583.652 1614.918 C1584.756 1614.918 1585.652 1615.814 1585.652 1616.918 Z" class="cls-20"/>
+      <path d="M1200.652 1920.918 C1200.652 1924.784 1197.518 1927.918 1193.652 1927.918 C1189.786 1927.918 1186.652 1924.784 1186.652 1920.918 C1186.652 1917.052 1189.786 1913.918 1193.652 1913.918 C1197.518 1913.918 1200.652 1917.052 1200.652 1920.918 Z" class="cls-98"/>
+      <path d="M1195.752 1920.918 C1195.752 1921.475 1195.53 1922.009 1195.137 1922.403 C1194.743 1922.797 1194.209 1923.018 1193.652 1923.018 C1193.095 1923.018 1192.56 1922.797 1192.167 1922.403 C1191.773 1922.009 1191.552 1921.475 1191.552 1920.918 C1191.552 1920.361 1191.773 1919.827 1192.167 1919.433 C1192.56 1919.039 1193.095 1918.818 1193.652 1918.818 C1194.209 1918.818 1194.743 1919.039 1195.137 1919.433 C1195.53 1919.827 1195.752 1920.361 1195.752 1920.918 Z" class="cls-22"/>
+      <path d="M1831.152 2182.918 C1831.152 2186.508 1828.241 2189.418 1824.652 2189.418 C1821.062 2189.418 1818.152 2186.508 1818.152 2182.918 C1818.152 2179.328 1821.062 2176.418 1824.652 2176.418 C1828.241 2176.418 1831.152 2179.328 1831.152 2182.918 Z" class="cls-99"/>
+      <path d="M1826.552 2182.918 C1826.552 2183.422 1826.351 2183.905 1825.995 2184.262 C1825.639 2184.618 1825.155 2184.818 1824.652 2184.818 C1824.148 2184.818 1823.664 2184.618 1823.308 2184.262 C1822.952 2183.905 1822.752 2183.422 1822.752 2182.918 C1822.752 2182.414 1822.952 2181.931 1823.308 2181.575 C1823.664 2181.218 1824.148 2181.018 1824.652 2181.018 C1825.155 2181.018 1825.639 2181.218 1825.995 2181.575 C1826.351 2181.931 1826.552 2182.414 1826.552 2182.918 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M2044.182 2228.262 C2044.182 2232.217 2039.983 2235.424 2034.803 2235.424 C2029.623 2235.424 2025.424 2232.217 2025.424 2228.262 C2025.424 2224.307 2029.623 2221.101 2034.803 2221.101 C2039.983 2221.101 2044.182 2224.307 2044.182 2228.262 Z" class="cls-100"/>
+      <path d="M2037.751 2228.262 C2037.751 2229.505 2036.431 2230.513 2034.803 2230.513 C2033.175 2230.513 2031.855 2229.505 2031.855 2228.262 C2031.855 2227.019 2033.175 2226.011 2034.803 2226.011 C2036.431 2226.011 2037.751 2227.019 2037.751 2228.262 Z" class="cls-6"/>
+      <path d="M3757.25 2549.511 C3757.25 2553.749 3752.751 2557.184 3747.201 2557.184 C3741.651 2557.184 3737.151 2553.749 3737.151 2549.511 C3737.151 2545.273 3741.651 2541.838 3747.201 2541.838 C3752.751 2541.838 3757.25 2545.273 3757.25 2549.511 Z" class="cls-101"/>
+      <path d="M3750.283 2549.511 C3750.283 2550.135 3749.958 2550.734 3749.38 2551.175 C3748.802 2551.616 3748.018 2551.864 3747.201 2551.864 C3746.383 2551.864 3745.599 2551.616 3745.022 2551.175 C3744.444 2550.734 3744.119 2550.135 3744.119 2549.511 C3744.119 2548.887 3744.444 2548.289 3745.022 2547.847 C3745.599 2547.406 3746.383 2547.158 3747.201 2547.158 C3748.018 2547.158 3748.802 2547.406 3749.38 2547.847 C3749.958 2548.289 3750.283 2548.887 3750.283 2549.511 Z" class="cls-17"/>
+      <path d="M3469.841 2317.271 C3469.841 2320.661 3466.241 2323.409 3461.801 2323.409 C3457.361 2323.409 3453.762 2320.661 3453.762 2317.271 C3453.762 2313.88 3457.361 2311.132 3461.801 2311.132 C3466.241 2311.132 3469.841 2313.88 3469.841 2317.271 Z" class="cls-102"/>
+      <path d="M3464.213 2317.271 C3464.213 2317.759 3463.959 2318.227 3463.507 2318.573 C3463.054 2318.918 3462.441 2319.112 3461.801 2319.112 C3461.161 2319.112 3460.548 2318.918 3460.096 2318.573 C3459.643 2318.227 3459.389 2317.759 3459.389 2317.271 C3459.389 2316.782 3459.643 2316.314 3460.096 2315.968 C3460.548 2315.623 3461.161 2315.429 3461.801 2315.429 C3462.441 2315.429 3463.054 2315.623 3463.507 2315.968 C3463.959 2316.314 3464.213 2316.782 3464.213 2317.271 Z" class="cls-6"/>
+      <path d="M2712.125 2295.786 C2712.125 2299.459 2708.225 2302.436 2703.415 2302.436 C2698.605 2302.436 2694.706 2299.459 2694.706 2295.786 C2694.706 2292.113 2698.605 2289.136 2703.415 2289.136 C2708.225 2289.136 2712.125 2292.113 2712.125 2295.786 Z" class="cls-103"/>
+      <path d="M2706.095 2295.786 C2706.095 2296.916 2704.895 2297.832 2703.415 2297.832 C2701.935 2297.832 2700.735 2296.916 2700.735 2295.786 C2700.735 2294.656 2701.935 2293.74 2703.415 2293.74 C2704.895 2293.74 2706.095 2294.656 2706.095 2295.786 Z" class="cls-20"/>
+      <path d="M2190.232 2606.804 C2190.232 2610.759 2186.033 2613.966 2180.853 2613.966 C2175.673 2613.966 2171.473 2610.759 2171.473 2606.804 C2171.473 2602.849 2175.673 2599.642 2180.853 2599.642 C2186.033 2599.642 2190.232 2602.849 2190.232 2606.804 Z" class="cls-104"/>
+      <path d="M2183.666 2606.804 C2183.666 2607.374 2183.37 2607.92 2182.842 2608.323 C2182.315 2608.726 2181.599 2608.952 2180.853 2608.952 C2180.106 2608.952 2179.391 2608.726 2178.863 2608.323 C2178.335 2607.92 2178.039 2607.374 2178.039 2606.804 C2178.039 2606.234 2178.335 2605.688 2178.863 2605.285 C2179.391 2604.882 2180.106 2604.655 2180.853 2604.655 C2181.599 2604.655 2182.315 2604.882 2182.842 2605.285 C2183.37 2605.688 2183.666 2606.234 2183.666 2606.804 Z" class="cls-22"/>
+      <path d="M3035.042 2874.852 C3035.042 2878.525 3031.142 2881.502 3026.332 2881.502 C3021.522 2881.502 3017.623 2878.525 3017.623 2874.852 C3017.623 2871.18 3021.522 2868.202 3026.332 2868.202 C3031.142 2868.202 3035.042 2871.18 3035.042 2874.852 Z" class="cls-105"/>
+      <path d="M3028.878 2874.852 C3028.878 2875.368 3028.61 2875.862 3028.132 2876.227 C3027.655 2876.591 3027.007 2876.796 3026.332 2876.796 C3025.657 2876.796 3025.009 2876.591 3024.532 2876.227 C3024.055 2875.862 3023.786 2875.368 3023.786 2874.852 C3023.786 2874.337 3024.055 2873.842 3024.532 2873.478 C3025.009 2873.113 3025.657 2872.908 3026.332 2872.908 C3027.007 2872.908 3027.655 2873.113 3028.132 2873.478 C3028.61 2873.842 3028.878 2874.337 3028.878 2874.852 Z" class="cls-24"/>
+    </g>
+    <g>
+      <path d="M2490.75 1530.918 C2490.75 1538.098 2484.93 1543.918 2477.75 1543.918 C2470.57 1543.918 2464.75 1538.098 2464.75 1530.918 C2464.75 1523.739 2470.57 1517.918 2477.75 1517.918 C2484.93 1517.918 2490.75 1523.739 2490.75 1530.918 Z" class="cls-106"/>
+      <path d="M2481.15 1530.918 C2481.15 1531.82 2480.792 1532.685 2480.154 1533.322 C2479.517 1533.96 2478.652 1534.318 2477.75 1534.318 C2476.848 1534.318 2475.983 1533.96 2475.346 1533.322 C2474.708 1532.685 2474.35 1531.82 2474.35 1530.918 C2474.35 1530.016 2474.708 1529.152 2475.346 1528.514 C2475.983 1527.876 2476.848 1527.518 2477.75 1527.518 C2478.652 1527.518 2479.517 1527.876 2480.154 1528.514 C2480.792 1529.152 2481.15 1530.016 2481.15 1530.918 Z" class="cls-6"/>
+      <path d="M1536.25 2165.918 C1536.25 2173.374 1530.206 2179.418 1522.75 2179.418 C1515.294 2179.418 1509.25 2173.374 1509.25 2165.918 C1509.25 2158.462 1515.294 2152.418 1522.75 2152.418 C1530.206 2152.418 1536.25 2158.462 1536.25 2165.918 Z" class="cls-107"/>
+      <path d="M1526.25 2165.918 C1526.25 2167.851 1524.683 2169.418 1522.75 2169.418 C1520.817 2169.418 1519.25 2167.851 1519.25 2165.918 C1519.25 2163.985 1520.817 2162.418 1522.75 2162.418 C1524.683 2162.418 1526.25 2163.985 1526.25 2165.918 Z" class="cls-27"/>
+    </g>
+    <g>
+      <path d="M2692.44 2362.941 C2688.469 2372.434 2677.143 2376.738 2667.142 2372.555 C2657.142 2368.371 2652.254 2357.284 2656.225 2347.791 C2660.196 2338.298 2671.523 2333.994 2681.523 2338.178 C2691.524 2342.361 2696.411 2353.448 2692.44 2362.941 Z" class="cls-108"/>
+      <path d="M2679.068 2357.347 C2678.57 2358.54 2677.592 2359.474 2676.351 2359.946 C2675.111 2360.418 2673.708 2360.387 2672.452 2359.862 C2671.196 2359.336 2670.189 2358.359 2669.654 2357.144 C2669.119 2355.93 2669.098 2354.577 2669.597 2353.385 C2670.095 2352.193 2671.073 2351.258 2672.314 2350.787 C2673.554 2350.315 2674.957 2350.345 2676.213 2350.871 C2677.469 2351.396 2678.476 2352.374 2679.011 2353.588 C2679.546 2354.803 2679.567 2356.155 2679.068 2357.347 Z" class="cls-6"/>
+      <path d="M1011.7 2646.374 C1007.576 2656.232 995.814 2660.702 985.429 2656.357 C975.044 2652.013 969.968 2640.499 974.092 2630.641 C978.216 2620.783 989.978 2616.313 1000.363 2620.658 C1010.748 2625.002 1015.824 2636.515 1011.7 2646.374 Z" class="cls-109"/>
+      <path d="M997.771 2640.547 C996.702 2643.103 993.653 2644.261 990.96 2643.135 C988.268 2642.009 986.952 2639.024 988.021 2636.468 C989.09 2633.912 992.14 2632.753 994.832 2633.88 C997.524 2635.006 998.84 2637.991 997.771 2640.547 Z" class="cls-27"/>
+    </g>
+  </g>
+</svg>

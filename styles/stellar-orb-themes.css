@@ -1,0 +1,1088 @@
+/* ==========================================================================
+   Stellar Orb Map — colour themes (v0.4.0)
+   --------------------------------------------------------------------------
+   Every colour setting lives in themes.js, which derives all tokens below from
+   ONE primary colour. This file is split into explicit style blocks:
+     1. Theme tokens (defaults on :root, overwritten on <html> by themes.js)
+     2. Window shells and title bars
+     3. Editor: toolbar, viewport, buttons, saved popover
+     4. Editor: inspector, tabs, panels, inputs, pickers, info editor
+     5. Orb: glass, labels, "you are here", route card, buttons
+     6. Astro-information card
+     7. Modal dialogs (jump confirmation, export file name)
+     8. Settings window
+     9. Accent effects shared by all windows
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   BLOCK 1. Theme tokens — default "Aurora" palette (same values themes.js
+   derives from #73d8ff). themes.js rewrites them on every appearance change.
+   -------------------------------------------------------------------------- */
+:root {
+  --som-accent: #73d8ff;
+  --som-accent-rgb: 115, 216, 255;
+  --som-accent-strong: #b0e9ff;
+  --som-accent-deep: #00a4e3;
+  --som-accent-muted: #6bb7d4;
+  --som-bg-0: #050d11;
+  --som-bg-0-rgb: 5, 13, 17;
+  --som-bg-1: #071419;
+  --som-bg-1-rgb: 7, 20, 25;
+  --som-bg-2: #0a1b22;
+  --som-bg-2-rgb: 10, 27, 34;
+  --som-bg-3: #0d242d;
+  --som-bg-3-rgb: 13, 36, 45;
+  --som-bg-4: #12313d;
+  --som-bg-4-rgb: 18, 49, 61;
+  --som-bg-5: #184151;
+  --som-bg-5-rgb: 24, 65, 81;
+  --som-text-strong: #f5f8fa;
+  --som-text: #e4edf1;
+  --som-text-soft: #bdd3db;
+  --som-text-muted: #84adbd;
+  --som-text-faint: #568799;
+}
+
+/* Legacy module variables: map them onto the same derived theme so text and
+   borders inherited from older rules follow the selected primary colour too. */
+.stellar-orb-map {
+  --som-ink: var(--som-text);
+  --som-ink-soft: var(--som-text-soft);
+  --som-muted: var(--som-text-muted);
+  --som-faint: var(--som-text-faint);
+  --som-cyan: var(--som-accent);
+  --som-bg: var(--som-bg-0);
+  --som-panel: var(--som-bg-2);
+  --som-line: rgba(var(--som-accent-rgb), 0.17);
+}
+
+/* --------------------------------------------------------------------------
+   BLOCK 2. Window shells and title bars
+   -------------------------------------------------------------------------- */
+.som-editor-window,
+.som-settings-window,
+.som-modal {
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background: var(--som-bg-0);
+  color: var(--som-text);
+}
+
+.som-editor-window > .window-header,
+.som-settings-window > .window-header {
+  background: linear-gradient(180deg, var(--som-bg-3) 0%, var(--som-bg-2) 100%);
+  border-bottom: 1px solid rgba(var(--som-accent-rgb), 0.22);
+  color: var(--som-text-strong);
+}
+
+.som-editor-window > .window-header .window-title,
+.som-settings-window > .window-header .window-title {
+  color: var(--som-text-strong);
+}
+
+.som-editor-window > .window-header .header-control,
+.som-settings-window > .window-header .header-control {
+  color: var(--som-text-muted);
+}
+
+.som-editor-window > .window-header .header-control:hover,
+.som-settings-window > .window-header .header-control:hover {
+  color: var(--som-text-strong);
+}
+
+/* Explicit inline-SVG detach/close controls for both framed windows. */
+.som-editor-window > .window-header > .som-window-control,
+.som-settings-window > .window-header > .som-window-control {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin: 0 1px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--som-text-muted);
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.som-editor-window > .window-header > .som-window-control svg,
+.som-settings-window > .window-header > .som-window-control svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.som-editor-window > .window-header > .som-window-control:hover,
+.som-settings-window > .window-header > .som-window-control:hover {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.35);
+  background: rgba(var(--som-accent-rgb), 0.16);
+}
+
+.som-editor-window > .window-header > .som-window-close:hover,
+.som-settings-window > .window-header > .som-window-close:hover {
+  color: #ffd2d8;
+  border-color: rgba(255, 132, 148, 0.35);
+  background: rgba(255, 86, 110, 0.17);
+}
+
+.som-editor-window > .window-content,
+.som-settings-window > .window-content {
+  background: transparent;
+  color: var(--som-text);
+}
+
+/* --------------------------------------------------------------------------
+   BLOCK 3. Editor: toolbar, viewport, buttons, saved popover
+   -------------------------------------------------------------------------- */
+.som-editor-window .som-editor {
+  background: var(--som-bg-0);
+  color: var(--som-text);
+}
+
+.som-editor .som-editor-toolbar {
+  background: linear-gradient(180deg, var(--som-bg-2) 0%, var(--som-bg-1) 100%);
+  border-bottom-color: rgba(var(--som-accent-rgb), 0.22);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.som-editor .som-brand-text strong {
+  color: var(--som-text-strong);
+}
+
+.som-editor .som-brand-mark {
+  color: var(--som-accent-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.34);
+  background: radial-gradient(circle at 30% 20%, rgba(var(--som-accent-rgb), 0.34), rgba(var(--som-bg-3-rgb), 0.72));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.15), 0 0 18px rgba(var(--som-accent-rgb), 0.18);
+}
+
+/* The cluster name/counters keep the specifically requested warm gold. */
+.som-editor .som-stats {
+  color: #D3B784;
+}
+
+.som-editor .som-tools {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: var(--som-bg-0);
+}
+
+.som-editor .som-tool {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-tool:hover {
+  color: var(--som-text-strong);
+  background: rgba(var(--som-accent-rgb), 0.1);
+}
+
+.som-editor .som-tool.is-active {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.5);
+  background: linear-gradient(180deg, rgba(var(--som-accent-rgb), 0.34), rgba(var(--som-accent-rgb), 0.13));
+  box-shadow: 0 0 16px rgba(var(--som-accent-rgb), 0.2), inset 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.som-editor .som-tool.is-active svg {
+  color: var(--som-accent-strong);
+  opacity: 1;
+}
+
+.som-editor .som-save-status {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-button-group {
+  border-color: rgba(var(--som-accent-rgb), 0.16);
+  background: var(--som-bg-0);
+}
+
+.som-editor .som-icon-button,
+.som-editor .som-text-button {
+  color: var(--som-text-soft);
+}
+
+.som-editor .som-icon-button:hover:not(:disabled),
+.som-editor .som-text-button:hover:not(:disabled) {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.4);
+  background: rgba(var(--som-accent-rgb), 0.14);
+}
+
+.som-editor .som-icon-button:active:not(:disabled),
+.som-editor .som-text-button:active:not(:disabled) {
+  background: rgba(var(--som-accent-rgb), 0.22);
+}
+
+.som-editor .som-text-button.is-active {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.45);
+  background: linear-gradient(180deg, rgba(var(--som-accent-rgb), 0.28), rgba(var(--som-accent-rgb), 0.11));
+}
+
+.som-editor .som-seed-row .som-icon-button {
+  border-color: rgba(var(--som-accent-rgb), 0.24);
+  background: var(--som-bg-0);
+}
+
+/* 3D viewport backdrop: stars + tinted radial base instead of hard-coded blue. */
+.som-editor .som-editor-viewport {
+  background:
+    radial-gradient(1.2px 1.2px at 12% 22%, rgba(var(--som-accent-rgb), 0.58), transparent 100%),
+    radial-gradient(1px 1px at 31% 69%, rgba(255, 255, 255, 0.42), transparent 100%),
+    radial-gradient(1.4px 1.4px at 47% 14%, rgba(var(--som-accent-rgb), 0.5), transparent 100%),
+    radial-gradient(1px 1px at 68% 34%, rgba(255, 255, 255, 0.38), transparent 100%),
+    radial-gradient(1.5px 1.5px at 83% 62%, rgba(var(--som-accent-rgb), 0.54), transparent 100%),
+    radial-gradient(1px 1px at 58% 88%, rgba(255, 255, 255, 0.36), transparent 100%),
+    radial-gradient(1px 1px at 91% 14%, rgba(var(--som-accent-rgb), 0.46), transparent 100%),
+    radial-gradient(1.1px 1.1px at 22% 87%, rgba(255, 255, 255, 0.34), transparent 100%),
+    radial-gradient(ellipse at 50% 44%, rgba(var(--som-accent-rgb), 0.2) 0%, rgba(var(--som-bg-2-rgb), 0.88) 44%, var(--som-bg-0) 100%);
+}
+
+.som-editor .som-editor-viewport::after {
+  box-shadow: inset 0 0 96px rgba(var(--som-bg-0-rgb), 0.7);
+}
+
+.som-editor .som-editor-hint,
+.som-editor .som-editor-legend {
+  border-color: rgba(var(--som-accent-rgb), 0.2);
+  background: rgba(var(--som-bg-1-rgb), 0.84);
+  color: var(--som-text-soft);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+}
+
+.som-editor .som-editor-legend .som-legend-item,
+.som-editor .som-editor-legend > span {
+  color: var(--som-text-soft);
+}
+
+/* Saved clusters popover. */
+.som-editor .som-saved-popover {
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background: linear-gradient(165deg, rgba(var(--som-bg-2-rgb), 0.99), rgba(var(--som-bg-0-rgb), 0.995));
+  color: var(--som-text);
+}
+
+.som-editor .som-saved-head .som-icon-button {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-saved-list {
+  scrollbar-color: rgba(var(--som-accent-rgb), 0.35) transparent;
+}
+
+.som-editor .som-saved-item {
+  border-color: rgba(var(--som-accent-rgb), 0.16);
+  background: rgba(var(--som-bg-1-rgb), 0.7);
+  color: var(--som-text-soft);
+}
+
+.som-editor .som-saved-item:hover {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.45);
+  background: rgba(var(--som-accent-rgb), 0.16);
+}
+
+.som-editor .som-saved-empty {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-saved-folder {
+  border-top-color: rgba(var(--som-accent-rgb), 0.16);
+  color: var(--som-text-faint);
+}
+
+/* Toast notifications. */
+.som-editor .som-editor-toast {
+  border-color: rgba(var(--som-accent-rgb), 0.32);
+  background: rgba(var(--som-bg-2-rgb), 0.97);
+  color: var(--som-text-strong);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.som-editor .som-editor-toast[data-kind="success"] {
+  border-color: rgba(var(--som-accent-rgb), 0.55);
+}
+
+.som-editor .som-editor-toast[data-kind="warning"] {
+  border-color: rgba(255, 190, 110, 0.48);
+  color: #ffe1b3;
+}
+
+.som-editor .som-editor-toast[data-kind="error"] {
+  border-color: rgba(255, 124, 142, 0.5);
+  color: #ffd2d8;
+}
+
+/* --------------------------------------------------------------------------
+   BLOCK 4. Editor: inspector, tabs, panels, inputs, pickers, info editor
+   -------------------------------------------------------------------------- */
+.som-editor .som-inspector {
+  border-left-color: rgba(var(--som-accent-rgb), 0.2);
+  background: linear-gradient(180deg, var(--som-bg-1) 0%, var(--som-bg-0) 100%);
+  scrollbar-color: rgba(var(--som-accent-rgb), 0.35) transparent;
+}
+
+.som-editor .som-inspector::-webkit-scrollbar-thumb {
+  background: rgba(var(--som-accent-rgb), 0.3);
+}
+
+.som-editor .som-search input {
+  border-color: rgba(var(--som-accent-rgb), 0.24);
+  background: var(--som-bg-0);
+  color: var(--som-text);
+}
+
+.som-editor .som-search input::placeholder {
+  color: var(--som-text-faint);
+}
+
+.som-editor .som-search input:hover {
+  border-color: rgba(var(--som-accent-rgb), 0.42);
+}
+
+.som-editor .som-search input:focus {
+  border-color: rgba(var(--som-accent-rgb), 0.7);
+  background: var(--som-bg-1);
+  box-shadow: 0 0 0 3px rgba(var(--som-accent-rgb), 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.som-editor .som-search-icon {
+  color: var(--som-text-faint);
+}
+
+.som-editor .som-search-clear {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-search-clear:hover {
+  background: rgba(var(--som-accent-rgb), 0.16);
+  color: var(--som-text-strong);
+}
+
+.som-editor .som-search-results {
+  border-color: rgba(var(--som-accent-rgb), 0.26);
+  background: var(--som-bg-1);
+}
+
+.som-editor .som-search-result {
+  color: var(--som-text-soft);
+}
+
+.som-editor .som-search-result:hover {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background: rgba(var(--som-accent-rgb), 0.15);
+}
+
+.som-editor .som-search-result-meta,
+.som-editor .som-search-empty,
+.som-editor .som-search-more {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-inspector-tabs {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: var(--som-bg-0);
+}
+
+.som-editor .som-inspector-tab {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-inspector-tab:hover {
+  color: var(--som-text-strong);
+  background: rgba(var(--som-accent-rgb), 0.1);
+}
+
+.som-editor .som-inspector-tab.is-active {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.46);
+  background: linear-gradient(180deg, rgba(var(--som-accent-rgb), 0.28), rgba(var(--som-accent-rgb), 0.11));
+  box-shadow: 0 0 14px rgba(var(--som-accent-rgb), 0.16), inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.som-editor .som-panel {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: linear-gradient(155deg, var(--som-bg-2), var(--som-bg-1));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.som-editor .som-kicker {
+  color: var(--som-accent-muted);
+}
+
+.som-editor .som-panel-desc,
+.som-editor .som-field,
+.som-editor .som-field > span:first-child {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-field small {
+  color: var(--som-text-faint);
+}
+
+.som-editor .som-chip {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: var(--som-bg-0);
+  color: var(--som-text-muted);
+}
+
+/* Generic form controls. */
+.som-editor input[type="text"],
+.som-editor input[type="number"],
+.som-editor select {
+  border-color: rgba(var(--som-accent-rgb), 0.24);
+  background: var(--som-bg-0);
+  color: var(--som-text);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.som-editor input::placeholder {
+  color: var(--som-text-faint);
+}
+
+.som-editor input[type="text"]:hover,
+.som-editor input[type="number"]:hover,
+.som-editor select:hover {
+  border-color: rgba(var(--som-accent-rgb), 0.42);
+}
+
+.som-editor input[type="text"]:focus,
+.som-editor input[type="number"]:focus,
+.som-editor select:focus {
+  border-color: rgba(var(--som-accent-rgb), 0.72);
+  background: var(--som-bg-1);
+  box-shadow: 0 0 0 3px rgba(var(--som-accent-rgb), 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-editor select option {
+  background: var(--som-bg-1);
+  color: var(--som-text);
+}
+
+.som-editor .som-coord-grid label > span {
+  color: var(--som-accent-muted);
+}
+
+.som-editor .som-facts {
+  border-color: rgba(var(--som-accent-rgb), 0.14);
+  background: var(--som-bg-0);
+}
+
+.som-editor .som-fact {
+  border-bottom-color: rgba(var(--som-accent-rgb), 0.1);
+  color: var(--som-text-soft);
+}
+
+.som-editor .som-fact > span:first-child {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-type-swatch {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: var(--som-bg-0);
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-type-swatch:hover {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.42);
+  background: rgba(var(--som-accent-rgb), 0.12);
+}
+
+.som-editor .som-type-swatch.is-selected {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.68);
+  background: rgba(var(--som-accent-rgb), 0.18);
+  box-shadow: 0 0 0 2px rgba(var(--som-accent-rgb), 0.14), inset 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.som-editor .som-binary-toggle {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: var(--som-bg-0);
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-binary-toggle:hover {
+  border-color: rgba(var(--som-accent-rgb), 0.36);
+}
+
+.som-editor .som-binary-track {
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background: var(--som-bg-2);
+}
+
+.som-editor .som-binary-toggle input:checked ~ .som-binary-track {
+  border-color: rgba(var(--som-accent-rgb), 0.62);
+  background: linear-gradient(180deg, rgba(var(--som-accent-rgb), 0.36), rgba(var(--som-accent-rgb), 0.16));
+  box-shadow: 0 0 10px rgba(var(--som-accent-rgb), 0.22), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.som-editor .som-binary-toggle input:checked ~ .som-binary-track .som-binary-thumb {
+  background: radial-gradient(circle at 35% 30%, var(--som-text-strong), var(--som-accent-strong) 55%, var(--som-accent) 100%);
+  box-shadow: 0 0 8px rgba(var(--som-accent-rgb), 0.8);
+}
+
+.som-editor .som-secondary-field {
+  border-color: rgba(var(--som-accent-rgb), 0.24);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.1), rgba(var(--som-bg-2-rgb), 0.55));
+}
+
+.som-editor .som-secondary-label {
+  color: var(--som-text-soft);
+}
+
+.som-editor .som-create-scenes-block {
+  border-top-color: rgba(var(--som-accent-rgb), 0.15);
+}
+
+.som-editor .som-create-scenes-block small {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-secondary-button {
+  border-color: rgba(var(--som-accent-rgb), 0.42);
+  background: rgba(var(--som-accent-rgb), 0.13);
+  color: var(--som-text-strong);
+}
+
+.som-editor .som-secondary-button:hover:not(:disabled) {
+  border-color: rgba(var(--som-accent-rgb), 0.74);
+  background: rgba(var(--som-accent-rgb), 0.24);
+  color: var(--som-text-strong);
+  box-shadow: 0 0 16px rgba(var(--som-accent-rgb), 0.2);
+}
+
+/* starDisplayScale (now an individual star field). */
+.som-editor .som-scale-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.som-editor .som-scale-row input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--som-accent);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.som-editor .som-scale-row input[type="number"] {
+  flex: 0 0 70px;
+  width: 70px;
+  padding: 0 6px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.som-editor .som-star-scale-field {
+  margin-bottom: 2px;
+}
+
+/* Astro-information editor. */
+.som-editor .som-info-editor {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: var(--som-bg-0);
+}
+
+.som-editor .som-info-editor-title {
+  color: var(--som-accent-muted);
+}
+
+.som-editor .som-info-editor-hint {
+  color: var(--som-text-muted);
+}
+
+.som-editor .som-mini-button {
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background: rgba(var(--som-accent-rgb), 0.1);
+  color: var(--som-text-soft);
+}
+
+.som-editor .som-mini-button:hover {
+  background: rgba(var(--som-accent-rgb), 0.22);
+  color: var(--som-text-strong);
+}
+
+.som-editor .som-info-custom {
+  border-top-color: rgba(var(--som-accent-rgb), 0.16);
+}
+
+.som-editor .som-info-edit-label {
+  color: var(--som-text-soft);
+}
+
+.som-editor .som-info-static,
+.som-editor .som-info-mini {
+  color: var(--som-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   BLOCK 5. Orb: glass, labels, "you are here", route card, buttons
+   -------------------------------------------------------------------------- */
+.som-orb {
+  color: var(--som-text);
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.14) 0%, rgba(var(--som-accent-rgb), 0.07) 22%, rgba(var(--som-accent-rgb), 0) 43%),
+    radial-gradient(circle at 66% 78%, rgba(var(--som-accent-rgb), 0.12) 0%, rgba(var(--som-accent-rgb), 0) 40%),
+    radial-gradient(circle at 50% 48%, rgba(var(--som-bg-5-rgb), 0.9) 0%, rgba(var(--som-bg-3-rgb), 0.93) 38%, rgba(var(--som-bg-2-rgb), 0.95) 64%, rgba(var(--som-bg-1-rgb), 0.97) 84%, rgba(var(--som-bg-0-rgb), 0.985) 100%);
+  box-shadow:
+    0 0 0 1.5px rgba(var(--som-accent-rgb), 0.74),
+    inset 0 0 0 1.5px rgba(var(--som-accent-strong-rgb, 255, 255, 255), 0.25),
+    inset 0 0 22px rgba(var(--som-accent-rgb), 0.42),
+    inset 0 -28px 54px rgba(var(--som-bg-0-rgb), 0.8),
+    0 0 0 4px rgba(var(--som-accent-rgb), 0.12),
+    0 0 24px rgba(var(--som-accent-rgb), 0.42),
+    0 0 68px rgba(var(--som-accent-rgb), 0.25),
+    0 22px 50px rgba(0, 0, 0, 0.48);
+}
+
+.som-orb::before {
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.17) 0%, rgba(var(--som-accent-rgb), 0.06) 18%, transparent 33%),
+    radial-gradient(circle at 77% 83%, rgba(var(--som-accent-rgb), 0.1) 0%, transparent 30%);
+  box-shadow:
+    inset 0 0 15px 2px rgba(var(--som-accent-rgb), 0.3),
+    inset 0 0 70px rgba(var(--som-accent-rgb), 0.17);
+}
+
+.som-orb::after {
+  background:
+    radial-gradient(ellipse 44% 13% at 32% 3.2%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 80%),
+    radial-gradient(ellipse 24% 8% at 76% 96%, rgba(var(--som-accent-rgb), 0.2) 0%, transparent 80%);
+}
+
+.stellar-orb-map .som-star-label {
+  border-color: rgba(var(--som-accent-rgb), 0.26);
+  background: rgba(var(--som-bg-0-rgb), 0.8);
+  color: var(--som-text-strong);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.38), 0 0 12px rgba(var(--som-accent-rgb), 0.12);
+}
+
+.stellar-orb-map .som-star-label.is-ordinary {
+  color: var(--som-text-soft);
+  background: rgba(var(--som-bg-0-rgb), 0.6);
+  border-color: rgba(var(--som-accent-rgb), 0.16);
+}
+
+.stellar-orb-map .som-star-label.is-hovered {
+  color: var(--som-text-strong);
+  background: rgba(var(--som-bg-2-rgb), 0.92);
+  border-color: rgba(var(--som-accent-rgb), 0.62);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.42), 0 0 14px rgba(var(--som-accent-rgb), 0.2);
+}
+
+.stellar-orb-map .som-star-label.is-pending {
+  color: var(--som-text-strong);
+  background: rgba(var(--som-bg-2-rgb), 0.92);
+  border-color: rgba(var(--som-accent-rgb), 0.68);
+  box-shadow: 0 0 15px rgba(var(--som-accent-rgb), 0.24);
+}
+
+.som-location {
+  border-color: rgba(var(--som-accent-rgb), 0.34);
+  background: rgba(var(--som-bg-1-rgb), 0.82);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.24), inset 0 1px rgba(255, 255, 255, 0.07), 0 0 18px rgba(var(--som-accent-rgb), 0.12);
+}
+
+.som-location-name {
+  color: var(--som-text-strong);
+}
+
+.som-location.is-unknown {
+  border-color: rgba(var(--som-accent-rgb), 0.22);
+  background: rgba(var(--som-bg-1-rgb), 0.76);
+}
+
+.som-location.is-unknown .som-location-name {
+  color: var(--som-text-soft);
+}
+
+.som-location.is-unknown .som-eyebrow {
+  color: var(--som-text-muted);
+}
+
+.som-route-card {
+  border-color: rgba(var(--som-accent-rgb), 0.32);
+  background: linear-gradient(155deg, rgba(var(--som-bg-2-rgb), 0.95), rgba(var(--som-bg-0-rgb), 0.96));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.08), 0 0 24px rgba(var(--som-accent-rgb), 0.14);
+  color: var(--som-text);
+}
+
+.som-route-kicker {
+  color: var(--som-text-muted);
+}
+
+.som-route-node {
+  color: var(--som-text);
+}
+
+.som-route-note {
+  color: var(--som-text-muted);
+}
+
+.som-route-arrow {
+  color: var(--som-accent-muted);
+}
+
+.som-route-dismiss {
+  color: var(--som-text-muted);
+}
+
+.som-route-dismiss:hover {
+  background: rgba(var(--som-accent-rgb), 0.18);
+  color: var(--som-text-strong);
+}
+
+.som-orb .som-orb-button {
+  border-color: rgba(var(--som-accent-rgb), 0.45);
+  background: radial-gradient(circle at 35% 25%, rgba(var(--som-accent-rgb), 0.26), rgba(var(--som-bg-1-rgb), 0.88));
+  color: var(--som-text-soft);
+}
+
+.som-orb .som-orb-button:not(.som-orb-close):hover {
+  border-color: rgba(var(--som-accent-rgb), 0.88);
+  background: radial-gradient(circle at 35% 25%, rgba(var(--som-accent-rgb), 0.68), rgba(var(--som-bg-3-rgb), 0.96));
+  color: var(--som-text-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.25), 0 0 18px rgba(var(--som-accent-rgb), 0.38);
+}
+
+.som-orb .som-orb-lock.is-active {
+  color: #ffe3a0;
+  border-color: rgba(255, 214, 130, 0.85);
+  background: radial-gradient(circle at 35% 25%, rgba(132, 100, 38, 0.96), rgba(37, 27, 12, 0.96));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.25), 0 0 18px rgba(255, 196, 85, 0.4);
+}
+
+.som-route-card .som-jump-button {
+  border-color: rgba(var(--som-accent-rgb), 0.5);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.32), rgba(var(--som-bg-2-rgb), 0.95));
+  color: var(--som-text-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.som-route-card .som-jump-button:hover:not(:disabled) {
+  color: var(--som-text-strong);
+  border-color: rgba(var(--som-accent-rgb), 0.92);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.5), rgba(var(--som-bg-3-rgb), 0.96));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px rgba(255, 255, 255, 0.2), 0 0 16px rgba(var(--som-accent-rgb), 0.32);
+}
+
+.som-empty {
+  color: var(--som-text-soft);
+}
+
+.som-empty strong {
+  color: var(--som-text-strong);
+}
+
+.som-empty span {
+  color: var(--som-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   BLOCK 6. Astro-information card
+   -------------------------------------------------------------------------- */
+.som-info-card {
+  border-color: rgba(var(--som-accent-rgb), 0.42);
+  background: linear-gradient(160deg, var(--som-bg-2) 0%, var(--som-bg-0) 100%);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48), inset 0 1px rgba(255, 255, 255, 0.08), 0 0 32px rgba(var(--som-accent-rgb), 0.14);
+  color: var(--som-text);
+}
+
+.som-info-header {
+  border-bottom-color: rgba(var(--som-accent-rgb), 0.26);
+}
+
+.som-info-eyebrow {
+  color: var(--som-accent-strong);
+}
+
+.som-info-title {
+  color: var(--som-text-strong);
+}
+
+.som-info-row {
+  color: var(--som-text);
+}
+
+.som-info-label {
+  color: var(--som-text-soft);
+}
+
+.som-info-value {
+  color: var(--som-text-strong);
+}
+
+.som-info-row.is-binary {
+  border-color: rgba(var(--som-accent-rgb), 0.5);
+  background: rgba(var(--som-accent-rgb), 0.16);
+  color: var(--som-text-strong);
+}
+
+/* --------------------------------------------------------------------------
+   BLOCK 7. Modal dialogs — jump confirmation (non-modal) and export prompt
+   -------------------------------------------------------------------------- */
+.som-modal-backdrop {
+  background: radial-gradient(circle at 50% 45%, rgba(var(--som-bg-2-rgb), 0.55), rgba(var(--som-bg-0-rgb), 0.82));
+}
+
+.som-modal {
+  border-color: rgba(var(--som-accent-rgb), 0.38);
+  background: linear-gradient(160deg, var(--som-bg-2), var(--som-bg-0) 75%);
+  color: var(--som-text);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 255, 255, 0.08), 0 0 40px rgba(var(--som-accent-rgb), 0.14);
+}
+
+/* Non-blocking jump dialog: no backdrop, the rest of the screen stays usable. */
+.som-modal-root.is-nonmodal {
+  pointer-events: none;
+}
+
+.som-modal-root.is-nonmodal .som-modal {
+  pointer-events: auto;
+}
+
+.som-modal-root.is-nonmodal .som-modal-backdrop {
+  display: none !important;
+}
+
+.som-modal-title {
+  color: var(--som-text-strong);
+}
+
+.som-modal-body {
+  color: var(--som-text-soft);
+}
+
+.som-modal-error {
+  border-color: rgba(255, 126, 147, 0.4);
+  background: rgba(120, 24, 42, 0.35);
+  color: #ffc5cd;
+}
+
+.som-modal-root .som-modal-button {
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background: var(--som-bg-1);
+  color: var(--som-text-soft);
+}
+
+.som-modal-root .som-modal-button:hover:not(:disabled) {
+  border-color: rgba(var(--som-accent-rgb), 0.62);
+  background: rgba(var(--som-accent-rgb), 0.18);
+  color: var(--som-text-strong);
+}
+
+.som-modal-root .som-modal-confirm {
+  border-color: rgba(var(--som-accent-rgb), 0.62);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.36), rgba(var(--som-bg-2-rgb), 0.95));
+  color: var(--som-text-strong);
+}
+
+.som-modal-root .som-modal-confirm:hover:not(:disabled) {
+  border-color: rgba(var(--som-accent-rgb), 0.94);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.52), rgba(var(--som-bg-3-rgb), 0.96));
+  color: var(--som-text-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 16px rgba(var(--som-accent-rgb), 0.26);
+}
+
+.som-modal-body .som-jump-intro {
+  color: var(--som-text-soft);
+}
+
+.som-jump-chain {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: var(--som-bg-0);
+}
+
+.som-jump-chip {
+  border-color: rgba(var(--som-accent-rgb), 0.26);
+  color: var(--som-text);
+}
+
+.som-jump-chip.is-unbound {
+  color: var(--som-text-faint);
+}
+
+.som-jump-arrow {
+  color: var(--som-accent-muted);
+}
+
+.som-modal-body .som-jump-options legend {
+  color: var(--som-text-muted);
+}
+
+.som-jump-option {
+  border-color: rgba(var(--som-accent-rgb), 0.2);
+  background: var(--som-bg-0);
+}
+
+.som-jump-option:has(input:checked) {
+  border-color: rgba(var(--som-accent-rgb), 0.58);
+  background: rgba(var(--som-accent-rgb), 0.14);
+}
+
+.som-jump-option-text strong {
+  color: var(--som-text-strong);
+}
+
+.som-jump-option-dest {
+  color: var(--som-text-muted);
+}
+
+.som-modal-root .som-jump-intermediate,
+.som-modal-root .som-export-name {
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background: var(--som-bg-0);
+  color: var(--som-text);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-modal-root .som-jump-intermediate:focus,
+.som-modal-root .som-export-name:focus {
+  border-color: rgba(var(--som-accent-rgb), 0.72);
+  box-shadow: 0 0 0 3px rgba(var(--som-accent-rgb), 0.15), inset 0 1px 3px rgba(0, 0, 0, 0.24);
+}
+
+.som-export-field {
+  color: var(--som-text-muted);
+}
+
+.som-export-dialog small {
+  color: var(--som-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   BLOCK 8. Settings window
+   -------------------------------------------------------------------------- */
+.som-settings-window {
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background: var(--som-bg-0);
+  color: var(--som-text);
+}
+
+.som-settings-window .som-settings {
+  background: radial-gradient(circle at 18% 0%, rgba(var(--som-accent-rgb), 0.16), transparent 55%), var(--som-bg-0);
+  color: var(--som-text);
+}
+
+.som-settings-window .som-settings-hero {
+  border-bottom-color: rgba(var(--som-accent-rgb), 0.16);
+}
+
+.som-settings-window .som-settings-heading {
+  color: var(--som-text-strong);
+}
+
+.som-settings-window .som-settings-lead {
+  color: var(--som-text-muted);
+}
+
+.som-settings-window .som-settings-section {
+  border-color: rgba(var(--som-accent-rgb), 0.18);
+  background: linear-gradient(155deg, var(--som-bg-2), var(--som-bg-1));
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.035);
+}
+
+.som-settings-window .som-settings-section-title {
+  color: var(--som-accent-muted);
+}
+
+.som-settings-window .som-setting-copy strong {
+  color: var(--som-text-strong);
+}
+
+.som-settings-window .som-setting-copy small {
+  color: var(--som-text-muted);
+}
+
+.som-settings-window select.som-setting-select,
+.som-settings-window .som-setting-number {
+  border-color: rgba(var(--som-accent-rgb), 0.3);
+  background-color: var(--som-bg-0);
+  color: var(--som-text);
+}
+
+.som-settings-window select.som-setting-select:focus,
+.som-settings-window .som-setting-number:focus {
+  border-color: rgba(var(--som-accent-rgb), 0.72);
+  box-shadow: 0 0 0 3px rgba(var(--som-accent-rgb), 0.15);
+}
+
+.som-settings-window select.som-setting-select option {
+  background: var(--som-bg-1);
+  color: var(--som-text);
+}
+
+.som-settings-window .som-appearance-preview {
+  border-color: rgba(var(--som-accent-rgb), 0.16);
+  background: var(--som-bg-0);
+  color: var(--som-text-muted);
+}
+
+.som-settings-window .som-appearance-caption strong {
+  color: var(--som-text-strong);
+}
+
+.som-settings-window .som-settings-note {
+  color: var(--som-text-muted);
+}
+
+.som-settings-window .som-settings-footer {
+  border-top-color: rgba(var(--som-accent-rgb), 0.16);
+  background: rgba(var(--som-bg-1-rgb), 0.8);
+}
+
+.som-settings-window .som-settings-cancel,
+.som-settings-window .som-settings-save {
+  border-color: rgba(var(--som-accent-rgb), 0.32);
+  background: var(--som-bg-1);
+  color: var(--som-text-soft);
+}
+
+.som-settings-window .som-settings-cancel:hover {
+  border-color: rgba(var(--som-accent-rgb), 0.62);
+  background: rgba(var(--som-accent-rgb), 0.18);
+  color: var(--som-text-strong);
+}
+
+.som-settings-window .som-settings-save {
+  border-color: rgba(var(--som-accent-rgb), 0.64);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.38), rgba(var(--som-bg-2-rgb), 0.95));
+  color: var(--som-text-strong);
+}
+
+.som-settings-window .som-settings-save:hover {
+  border-color: rgba(var(--som-accent-rgb), 0.94);
+  background: linear-gradient(160deg, rgba(var(--som-accent-rgb), 0.52), rgba(var(--som-bg-3-rgb), 0.95));
+  color: var(--som-text-strong);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 0 16px rgba(var(--som-accent-rgb), 0.26);
+}
+
+/* --------------------------------------------------------------------------
+   BLOCK 9. Accent effects shared by all windows
+   -------------------------------------------------------------------------- */
+.som-editor .som-primary {
+  border-color: rgba(var(--som-accent-rgb), 0.58);
+  background: linear-gradient(180deg, rgba(var(--som-accent-rgb), 0.5), rgba(var(--som-accent-rgb), 0.22));
+  color: var(--som-text-strong);
+  box-shadow: 0 4px 18px rgba(var(--som-accent-rgb), 0.22), inset 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.som-editor .som-primary:hover {
+  box-shadow: 0 6px 22px rgba(var(--som-accent-rgb), 0.32), inset 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.som-route-card[data-kind="route"][data-free-flight="true"] .som-jump-button {
+  border-color: rgba(var(--som-accent-rgb), 0.55);
+}

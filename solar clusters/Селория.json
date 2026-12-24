@@ -1,0 +1,373 @@
+{
+  "name": "Селория",
+  "schemaVersion": 1,
+  "stars": [
+    {
+      "id": "gen-18244s0-0",
+      "name": "Пеласт",
+      "x": 7.304,
+      "y": 13.023,
+      "z": 8.563,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "9ljkMPdCpLzIXNNs",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-1",
+      "name": "Умулон",
+      "x": 12.078,
+      "y": -5.187,
+      "z": -0.301,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "FFoavRcglj7DZnO6",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      },
+      "starDisplayScale": 1
+    },
+    {
+      "id": "gen-18244s0-2",
+      "name": "Селиэль",
+      "x": -0.705,
+      "y": 0.747,
+      "z": -0.91,
+      "spectralType": "F",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "LjtjhuDg7lhrgRIQ",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-3",
+      "name": "Дариат",
+      "x": 5.097,
+      "y": 6.104,
+      "z": -5.99,
+      "spectralType": "NEUTRON",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "LqHUlxCYlhnoa47o",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-4",
+      "name": "Миоория",
+      "x": -10.619,
+      "y": 9.227,
+      "z": -6.833,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "5EVprFxSCQvsQTZJ",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-5",
+      "name": "Илион",
+      "x": -14.387,
+      "y": 10.55,
+      "z": 2.001,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "CCWigly8F7HSkhX4",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-6",
+      "name": "Цирад",
+      "x": -1.158,
+      "y": 4.39,
+      "z": 8.971,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "K9H02d2xdy5WUCYZ",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-7",
+      "name": "Илэль",
+      "x": 3.596,
+      "y": -0.678,
+      "z": 9.06,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "gONTmSLoZ47jGCvU",
+      "info": {
+        "planets": 5,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [
+          "stations"
+        ],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-8",
+      "name": "Умарис",
+      "x": -4.223,
+      "y": -2.833,
+      "z": -4.02,
+      "spectralType": "G",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "ft7yiQLUIJeTAt45",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-9",
+      "name": "Мориэль",
+      "x": 0.425,
+      "y": -9.182,
+      "z": 13.947,
+      "spectralType": "Y",
+      "secondarySpectralType": "M",
+      "tertiarySpectralType": "D",
+      "sceneId": "qG52L9q1hywp2Jra",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      },
+      "secondaryDisplayScale": 3.5,
+      "starDisplayScale": 5,
+      "tertiaryDisplayScale": 4.7
+    },
+    {
+      "id": "gen-18244s0-10",
+      "name": "Крииэль",
+      "x": -20.517,
+      "y": -3.191,
+      "z": -2.981,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "u3Rxsus0JWa9PTjn",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    },
+    {
+      "id": "gen-18244s0-11",
+      "name": "Талея",
+      "x": -5.973,
+      "y": -20.125,
+      "z": -6.005,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "tertiarySpectralType": null,
+      "sceneId": "Aq1HMHdfeXnlheHS",
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": [],
+        "order": [
+          "binary",
+          "starType",
+          "planets",
+          "stations",
+          "affiliation",
+          "population",
+          "danger"
+        ]
+      }
+    }
+  ],
+  "routes": []
+}

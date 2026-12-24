@@ -1,0 +1,30 @@
+{
+  "id": "stellar-orb-map",
+  "title": "Stellar Orb Map",
+  "description": "Звёздная сфера — Трёхмерная карта звёздных систем в полупрозрачной стеклянной сфере. Трассы, маршруты в парсеках, привязка систем к сценам Foundry и визуальный редактор для ведущего.",
+  "version": "0.6.0",
+  "authors": [
+    {
+      "name": "Rakbet"
+    }
+  ],
+  "license": "LICENSE",
+  "readme": "README.md",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.367"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/stellar-orb-map.css",
+    "styles/stellar-orb-themes.css"
+  ],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" },
+    { "lang": "ru", "name": "Русский", "path": "lang/ru.json" },
+    { "lang": "es", "name": "Español", "path": "lang/es.json" },
+    { "lang": "zh", "name": "中文", "path": "lang/zh.json" }
+  ]
+}

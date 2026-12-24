@@ -1,0 +1,672 @@
+{
+  "name": "Драуна",
+  "schemaVersion": 1,
+  "stars": [
+    {
+      "id": "gen-1m07qsl-0",
+      "name": "Альания",
+      "x": -1.424,
+      "y": 2.445,
+      "z": -1.838,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-1",
+      "name": "Астрос",
+      "x": -1.897,
+      "y": 5.354,
+      "z": -13.96,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-2",
+      "name": "Вестейн",
+      "x": 4.563,
+      "y": 14.377,
+      "z": 7.437,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-3",
+      "name": "Вестида",
+      "x": 2.448,
+      "y": -2.143,
+      "z": -0.878,
+      "spectralType": "O",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-4",
+      "name": "Валерин",
+      "x": 9.438,
+      "y": 3.941,
+      "z": -4.185,
+      "spectralType": "G",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-5",
+      "name": "Дорулон",
+      "x": -4.915,
+      "y": 0.003,
+      "z": -3.402,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-6",
+      "name": "Умиэль",
+      "x": 4.541,
+      "y": -10.288,
+      "z": -6.815,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-7",
+      "name": "Цеоорн",
+      "x": 7.304,
+      "y": -6.363,
+      "z": 1.065,
+      "spectralType": "G",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-8",
+      "name": "Гарорн",
+      "x": 0.361,
+      "y": -7.028,
+      "z": -12.865,
+      "spectralType": "A",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-9",
+      "name": "Орира",
+      "x": 3.34,
+      "y": 12.472,
+      "z": -2.898,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-10",
+      "name": "Заранта",
+      "x": -10.078,
+      "y": 1.563,
+      "z": 16.194,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-11",
+      "name": "Криида",
+      "x": -9.377,
+      "y": -5.286,
+      "z": -0.62,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-12",
+      "name": "Норулон",
+      "x": 8.164,
+      "y": 18.412,
+      "z": -5.324,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-13",
+      "name": "Люмат",
+      "x": 3.444,
+      "y": 2.025,
+      "z": -1.925,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-14",
+      "name": "Ксанания",
+      "x": 10.852,
+      "y": -6.861,
+      "z": -0.951,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-15",
+      "name": "Эонулон",
+      "x": 6.873,
+      "y": 0.442,
+      "z": 7.141,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-16",
+      "name": "Криум",
+      "x": -5.437,
+      "y": -7.942,
+      "z": -8.432,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-17",
+      "name": "Невида",
+      "x": -5.845,
+      "y": 10.396,
+      "z": 15.036,
+      "spectralType": "F",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-18",
+      "name": "Полания",
+      "x": -10.01,
+      "y": -1.158,
+      "z": 3.942,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-19",
+      "name": "Люмера",
+      "x": 5,
+      "y": -1.41,
+      "z": 5.711,
+      "spectralType": "Y",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-20",
+      "name": "Тариус",
+      "x": -4.029,
+      "y": -0.575,
+      "z": -14.074,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-21",
+      "name": "Миоарис",
+      "x": -1.733,
+      "y": -14.505,
+      "z": -2.338,
+      "spectralType": "M",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-22",
+      "name": "Полуна",
+      "x": -0.535,
+      "y": -1.914,
+      "z": -3.122,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    },
+    {
+      "id": "gen-1m07qsl-23",
+      "name": "Юморн",
+      "x": -7.106,
+      "y": 4.841,
+      "z": -14.695,
+      "spectralType": "K",
+      "secondarySpectralType": null,
+      "sceneId": null,
+      "starDisplayScale": 1,
+      "info": {
+        "planets": 0,
+        "habitablePlanets": 0,
+        "terraformedPlanets": 0,
+        "stations": 0,
+        "affiliation": "",
+        "population": "",
+        "danger": "",
+        "hidden": [],
+        "custom": []
+      }
+    }
+  ],
+  "routes": [
+    {
+      "a": "gen-1m07qsl-0",
+      "b": "gen-1m07qsl-22"
+    },
+    {
+      "a": "gen-1m07qsl-22",
+      "b": "gen-1m07qsl-13"
+    },
+    {
+      "a": "gen-1m07qsl-13",
+      "b": "gen-1m07qsl-3"
+    },
+    {
+      "a": "gen-1m07qsl-0",
+      "b": "gen-1m07qsl-5"
+    },
+    {
+      "a": "gen-1m07qsl-3",
+      "b": "gen-1m07qsl-7"
+    },
+    {
+      "a": "gen-1m07qsl-7",
+      "b": "gen-1m07qsl-14"
+    },
+    {
+      "a": "gen-1m07qsl-3",
+      "b": "gen-1m07qsl-19"
+    },
+    {
+      "a": "gen-1m07qsl-19",
+      "b": "gen-1m07qsl-15"
+    },
+    {
+      "a": "gen-1m07qsl-5",
+      "b": "gen-1m07qsl-11"
+    },
+    {
+      "a": "gen-1m07qsl-11",
+      "b": "gen-1m07qsl-18"
+    },
+    {
+      "a": "gen-1m07qsl-11",
+      "b": "gen-1m07qsl-16"
+    },
+    {
+      "a": "gen-1m07qsl-16",
+      "b": "gen-1m07qsl-8"
+    },
+    {
+      "a": "gen-1m07qsl-8",
+      "b": "gen-1m07qsl-20"
+    },
+    {
+      "a": "gen-1m07qsl-20",
+      "b": "gen-1m07qsl-23"
+    },
+    {
+      "a": "gen-1m07qsl-23",
+      "b": "gen-1m07qsl-1"
+    },
+    {
+      "a": "gen-1m07qsl-8",
+      "b": "gen-1m07qsl-6"
+    },
+    {
+      "a": "gen-1m07qsl-6",
+      "b": "gen-1m07qsl-21"
+    },
+    {
+      "a": "gen-1m07qsl-13",
+      "b": "gen-1m07qsl-4"
+    },
+    {
+      "a": "gen-1m07qsl-4",
+      "b": "gen-1m07qsl-9"
+    },
+    {
+      "a": "gen-1m07qsl-9",
+      "b": "gen-1m07qsl-12"
+    },
+    {
+      "a": "gen-1m07qsl-9",
+      "b": "gen-1m07qsl-2"
+    },
+    {
+      "a": "gen-1m07qsl-2",
+      "b": "gen-1m07qsl-17"
+    },
+    {
+      "a": "gen-1m07qsl-18",
+      "b": "gen-1m07qsl-10"
+    },
+    {
+      "a": "gen-1m07qsl-0",
+      "b": "gen-1m07qsl-13"
+    },
+    {
+      "a": "gen-1m07qsl-1",
+      "b": "gen-1m07qsl-20"
+    },
+    {
+      "a": "gen-1m07qsl-3",
+      "b": "gen-1m07qsl-22"
+    },
+    {
+      "a": "gen-1m07qsl-4",
+      "b": "gen-1m07qsl-22"
+    },
+    {
+      "a": "gen-1m07qsl-5",
+      "b": "gen-1m07qsl-22"
+    },
+    {
+      "a": "gen-1m07qsl-12",
+      "b": "gen-1m07qsl-2"
+    },
+    {
+      "a": "gen-1m07qsl-14",
+      "b": "gen-1m07qsl-6"
+    },
+    {
+      "a": "gen-1m07qsl-15",
+      "b": "gen-1m07qsl-7"
+    },
+    {
+      "a": "gen-1m07qsl-17",
+      "b": "gen-1m07qsl-10"
+    },
+    {
+      "a": "gen-1m07qsl-18",
+      "b": "gen-1m07qsl-5"
+    },
+    {
+      "a": "gen-1m07qsl-21",
+      "b": "gen-1m07qsl-16"
+    }
+  ]
+}
