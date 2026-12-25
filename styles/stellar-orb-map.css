@@ -975,7 +975,7 @@
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   min-height: 62px;
   padding: 11px 16px;
   z-index: 6;
@@ -988,7 +988,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-width: 0;
 }
 
@@ -1010,22 +1010,6 @@
   height: 19px;
 }
 
-.som-editor .som-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.som-editor .som-brand-text strong {
-  color: #ecf7ff;
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.25;
-  letter-spacing: 0.012em;
-  white-space: nowrap;
-}
-
 .som-editor .som-stats {
   color: #84a9cd;
   font-family: "Segoe UI", var(--som-font);
@@ -1034,6 +1018,21 @@
   letter-spacing: 0.012em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* Cluster name and system/route counters sit to the right of the tool buttons. */
+.som-editor .som-toolbar-meta {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.som-editor .som-toolbar-meta .som-stats {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .som-editor .som-tools {
@@ -1542,14 +1541,15 @@
   position: relative;
   z-index: 4;
   display: flex;
-  flex: 0 0 326px;
+  flex: 0 0 336px;
   flex-direction: column;
   gap: 8px;
-  width: 326px;
+  width: 336px;
   min-width: 0;
   padding: 12px 14px 14px;
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   border-left: 1px solid rgba(102, 178, 255, 0.16);
   background: linear-gradient(180deg, rgba(9, 25, 48, 0.985), rgba(5, 16, 34, 0.995));
   scrollbar-color: rgba(95, 162, 230, 0.35) transparent;
@@ -2206,10 +2206,6 @@
     padding: 10px 12px;
   }
 
-  .som-editor .som-brand-text strong {
-    font-size: 14px;
-  }
-
   .som-editor .som-text-button {
     width: 30px;
     padding: 0;
@@ -2225,8 +2221,8 @@
   }
 
   .som-editor .som-inspector {
-    flex-basis: 304px;
-    width: 304px;
+    flex-basis: 314px;
+    width: 314px;
   }
 
   .som-editor .som-editor-legend {
@@ -2239,10 +2235,6 @@
 }
 
 @container som-editor (max-width: 1000px) {
-  .som-editor .som-brand-text {
-    display: none;
-  }
-
   .som-editor .som-tool span {
     display: none;
   }
@@ -2257,8 +2249,8 @@
   }
 
   .som-editor .som-inspector {
-    flex-basis: 288px;
-    width: 288px;
+    flex-basis: 298px;
+    width: 298px;
     padding: 12px 10px 16px;
   }
 
@@ -3003,7 +2995,7 @@
 }
 
 .som-editor .som-star-scale-field {
-  margin-bottom: 10px;
+  margin: 2px 0 0;
 }
 
 /* Astro-information editor (Selected system tab). */
@@ -3730,7 +3722,8 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.3;
-  text-transform: uppercase;
+  /* Sentence case: «Имя скопления» with a capital first letter. */
+  text-transform: none;
 }
 
 .som-editor .som-cluster-name-field > span {
@@ -3750,7 +3743,7 @@
 
 /* Triple star switch and the companion scale sliders. */
 .som-editor .som-triple-toggle {
-  margin-top: 1px;
+  margin-top: 4px;
 }
 
 .som-editor .som-secondary-field .som-companion-scale-field {
@@ -3888,4 +3881,158 @@
 .som-editor .som-info-editor > .som-mini-button {
   align-self: flex-start;
   margin-top: 1px;
+}
+
+/* ==========================================================================
+   9. v0.7.0 — multiple-star controls, hidden systems and wrapped tooltip
+   ========================================================================== */
+
+/* The primary scale slider now lives directly under the primary colour picker. */
+.som-editor .som-field > .som-star-scale-field {
+  margin-top: 2px;
+  padding: 8px 9px 7px;
+  border-radius: 10px;
+  border: 1px solid rgba(108, 175, 245, 0.16);
+  background: rgba(3, 13, 29, 0.36);
+}
+
+.som-editor .som-star-scale-field > span:first-child {
+  color: #cfe9ff;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.som-editor .som-star-scale-field .som-scale-row input[type="number"] {
+  height: 28px;
+  min-height: 28px;
+  font-size: 11px;
+}
+
+/* Binary/triple display density: a full-width slider strip below the colours. */
+.som-editor .som-field.som-density-field {
+  margin-top: 2px;
+  padding: 8px 9px 7px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 205, 120, 0.24);
+  background: linear-gradient(160deg, rgba(63, 44, 14, 0.3), rgba(12, 19, 35, 0.4));
+}
+
+.som-editor .som-density-field > span:first-child {
+  color: #d3b784;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+}
+
+.som-editor .som-density-field .som-scale-row input[type="range"] {
+  accent-color: #e7bd70;
+}
+
+.som-editor .som-density-field .som-scale-row input[type="number"] {
+  height: 28px;
+  min-height: 28px;
+  font-size: 11px;
+}
+
+/* GM-only switch: a hidden system is omitted from every player-facing map. */
+.som-editor .som-hidden-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid rgba(108, 175, 245, 0.16);
+  background: rgba(3, 13, 29, 0.36);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.som-editor .som-hidden-toggle:hover {
+  border-color: rgba(126, 198, 255, 0.34);
+}
+
+.som-editor .som-hidden-toggle:has(input:checked) {
+  border-color: rgba(255, 205, 120, 0.46);
+  background: linear-gradient(160deg, rgba(63, 44, 14, 0.36), rgba(12, 19, 35, 0.42));
+}
+
+.som-editor .som-hidden-toggle > input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: #e7bd70;
+  cursor: pointer;
+}
+
+.som-editor .som-hidden-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.som-editor .som-hidden-copy strong {
+  color: #a9c9e8;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.som-editor .som-hidden-toggle:has(input:checked) .som-hidden-copy strong {
+  color: #ffd98a;
+}
+
+.som-editor .som-hidden-copy small {
+  color: #7091b2;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+/* «Изменения для всех»: a real, accessible tooltip that wraps into 3 lines. */
+.som-editor .som-info-editor-head {
+  position: relative;
+  z-index: 2;
+}
+
+.som-editor .som-info-apply-all-tooltip {
+  position: absolute;
+  top: calc(100% + 6px);
+  /* Borrow the editor's side padding so 150+ characters wrap into 3 lines. */
+  left: -10px;
+  right: -10px;
+  z-index: 20;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(var(--som-accent-rgb), 0.38);
+  background: rgba(5, 18, 38, 0.98);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  color: #cfe4f8;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.14s ease, visibility 0.14s ease;
+}
+
+.som-editor .som-info-apply-all:hover + .som-info-apply-all-tooltip,
+.som-editor .som-info-apply-all:focus-within + .som-info-apply-all-tooltip {
+  opacity: 1;
+  visibility: visible;
 }

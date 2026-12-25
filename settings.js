@@ -7,7 +7,7 @@
  * the CSS custom properties they produce live separately in themes.js.
  *
  * Registered settings:
- *   • language            — "auto" or ru / en / es / zh
+ *   • language            — "auto" or ru / en / es / pt / zh
  *   • appearance          — a colour scheme or a standard CSS palette colour
  *   • freeFlight          — allow direct flights between systems without routes
  *   • freeFlightRange     — maximum free-flight distance in parsecs
@@ -48,7 +48,7 @@ export const DEFAULT_MODULE_SETTINGS = Object.freeze({
 export const FREE_FLIGHT_RANGE_MIN = 0.1;
 export const FREE_FLIGHT_RANGE_MAX = 100000;
 
-const LANGUAGES = Object.freeze(["auto", "ru", "en", "es", "zh"]);
+const LANGUAGES = Object.freeze(["auto", "ru", "en", "es", "pt", "zh"]);
 export const GENERATOR_SCRIPTS = Object.freeze(["auto", "cyrillic", "latin"]);
 
 let translate = (text) => String(text);
@@ -200,7 +200,7 @@ export function registerModuleSettings(trFn) {
     {
       key: MODULE_SETTING_KEYS.generatorScript,
       name: t("Письменность генерации скоплений"),
-      hint: t("«Авто» использует латиницу для английского, испанского и китайского интерфейса и кириллицу для русского."),
+      hint: t("«Авто» использует латиницу для английского, испанского, португальского и китайского интерфейса и кириллицу для русского."),
       scope: "client",
       config: false,
       type: stringField,
@@ -270,6 +270,7 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
       ["ru", "Русский"],
       ["en", "English"],
       ["es", "Español"],
+      ["pt", "Português"],
       ["zh", "中文"],
     ]
       .map(([value, label]) => `<option value="${value}"${current.language === value ? " selected" : ""}>${label}</option>`)
@@ -310,7 +311,7 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
             <label class="som-setting-row">
               <span class="som-setting-copy">
                 <strong>${t("Письменность генерации скоплений")}</strong>
-                <small>${t("«Авто» использует латиницу для английского, испанского и китайского интерфейса и кириллицу для русского.")}</small>
+                <small>${t("«Авто» использует латиницу для английского, испанского, португальского и китайского интерфейса и кириллицу для русского.")}</small>
               </span>
               <select class="som-setting-select" data-setting="generatorScript" aria-label="${t("Письменность генерации скоплений")}">${generatorScriptOptions}</select>
             </label>

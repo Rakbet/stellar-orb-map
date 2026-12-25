@@ -29,7 +29,6 @@
   "МАРШРУТ НЕДОСТУПЕН": "ROUTE UNAVAILABLE",
   "Нет доступной цепочки трасс от системы «{active}» до выбранной системы.": "No chain of routes connects {active} to the selected system.",
   "Маршрут от {active} до {selected} недоступен.": "No route from {active} to {selected}.",
-
   "Редактор звёздной карты": "Star Map Editor",
   "Открыть редактор звёздной карты": "Open the star map editor",
   "Редактор звёздной карты доступен только ведущему.": "Only the GM can use the Star Map Editor.",
@@ -98,7 +97,6 @@
   "Сгенерировать скопление": "Generate cluster",
   "Загрузка…": "Loading…",
   "Сохранённых скоплений пока нет. Нажмите «Экспорт», чтобы сохранить текущую карту.": "No saved clusters yet. Click Export to save the current map.",
-
   "Новая система": "New system",
   "Новая система {n}": "New system {n}",
   "Не удалось сохранить карту. Проверьте права ведущего и соединение.": "Could not save the map. Check GM permissions and your connection.",
@@ -153,7 +151,6 @@
   "Данные карты должны быть объектом.": "Map data must be an object.",
   "Поле stars должно быть массивом.": "The stars field must be an array.",
   "Поле routes должно быть массивом.": "The routes field must be an array.",
-
   "Звёздная карта": "Star map",
   "Общие данные звёздной карты мира.": "Shared star map data for this world.",
   "Положение звёздной сферы": "Stellar orb position",
@@ -161,7 +158,6 @@
   "Открыть звёздную сферу": "Open the Stellar Orb",
   "Открывает трёхмерную карту звёздных путей.": "Opens the three-dimensional star routes map.",
   "Доступно только ведущему.": "Only available to the GM.",
-
   "Зафиксировать вид": "Lock view",
   "Снять фиксацию вида": "Unlock view",
   "Прыжок": "Jump",
@@ -179,7 +175,6 @@
   "Прыжок совершён: «{from}» → «{to}». Сцена «{scene}» активирована.": "Jump complete: “{from}” → “{to}”. Scene “{scene}” activated.",
   "Прыжок совершён: «{from}» → «{to}».": "Jump complete: “{from}” → “{to}”.",
   "Не удалось совершить прыжок: {error}": "Could not complete the jump: {error}",
-
   "сцена не назначена": "no scene bound",
   "сцена «{scene}»": "scene “{scene}”",
   "Запрос на прыжок от игрока {player}: из системы «{from}».": "Jump request from player {player}: from system “{from}”.",
@@ -196,7 +191,6 @@
   "Подтвердить прыжок": "Confirm jump",
   "Отмена": "Cancel",
   "Выберите, куда совершить прыжок.": "Choose where to jump.",
-
   "Бурый карлик (Y)": "Brown dwarf (Y)",
   "Белый карлик (D)": "White dwarf (D)",
   "Спектральный класс второй звезды": "Spectral class of the second star",
@@ -208,7 +202,6 @@
   "Сохранить скопление": "Save cluster",
   "Сохранить": "Save",
   "Укажите имя файла.": "Enter a file name.",
-
   "Карточка астроинформации": "Astro-information card",
   "Добавить поле": "Add field",
   "Отметьте поля, которые должны показываться в карточке системы.": "Tick the fields that should be shown on the system card.",
@@ -296,14 +289,11 @@
   "Масштаб звёзд · starDisplayScale": "Star scale · starDisplayScale",
   "Множитель размера всех звёзд и их компаньонов. Меняйте для читаемости карты.": "Size multiplier for all stars and their companions. Adjust for map readability.",
   "Настройки модуля": "Module settings",
-
   "Фокус на выделении": "Focus on selection",
   "Центром вращения и приближения становится выбранная система — в сфере и в редакторе.": "The selected system becomes the pivot of rotation and zoom in both the orb and the editor.",
   "Масштаб звёзд": "Star scale",
   "Индивидуальный размер этой звезды и её компаньона. Сохраняется в файле карты.": "Individual size of this star and its companion. Saved in the map file.",
-
   "Письменность генерации скоплений": "Cluster-name script",
-  "«Авто» использует латиницу для английского, испанского и китайского интерфейса и кириллицу для русского.": "“Auto” uses Latin for English, Spanish and Chinese interfaces, and Cyrillic for Russian.",
   "Авто (по языку)": "Auto (by language)",
   "Кириллица": "Cyrillic",
   "Латиница": "Latin",
@@ -328,5 +318,10 @@
   "Тройная система": "Triple system",
   "{planets} (из них обитаема — {habitable})": "{planets} (habitable — {habitable})",
   "Порядок, видимость и добавленные поля будут применяться ко всем карточкам скопления. Значения полей останутся индивидуальными.": "Order, visibility and added fields will apply to every card in the cluster. Field values remain individual.",
-  "Создаст папку сцен с именем скопления и по сцене для каждой звезды. Уже созданные и привязанные сцены переиспользуются, дубликаты не создаются.": "Creates a scene folder named after the cluster and one scene per star. Existing and bound scenes are reused; no duplicates are created."
+  "Создаст папку сцен с именем скопления и по сцене для каждой звезды. Уже созданные и привязанные сцены переиспользуются, дубликаты не создаются.": "Creates a scene folder named after the cluster and one scene per star. Existing and bound scenes are reused; no duplicates are created.",
+  "Плотность системы": "System density",
+  "Чем больше значение, тем плотнее звёзды двойной или тройной системы расположены друг к другу.": "The higher the value, the closer the stars of a binary or triple system are packed together.",
+  "Скрытая система": "Hidden system",
+  "Система не отображается в сфере игроков и не участвует в их маршрутах. В редакторе она остаётся видимой.": "The system is not shown in the players' orb and does not participate in their routes. It remains visible in the editor.",
+  "«Авто» использует латиницу для английского, испанского, португальского и китайского интерфейса и кириллицу для русского.": "“Auto” uses Latin for English, Spanish, Portuguese and Chinese interfaces, and Cyrillic for Russian."
 }

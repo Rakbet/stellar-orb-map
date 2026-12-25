@@ -150,10 +150,6 @@
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
 }
 
-.som-editor .som-brand-text strong {
-  color: var(--som-text-strong);
-}
-
 .som-editor .som-brand-mark {
   color: var(--som-accent-strong);
   border-color: rgba(var(--som-accent-rgb), 0.34);

@@ -29,7 +29,6 @@
   "МАРШРУТ НЕДОСТУПЕН": "RUTA NO DISPONIBLE",
   "Нет доступной цепочки трасс от системы «{active}» до выбранной системы.": "Ninguna cadena de rutas conecta {active} con el sistema seleccionado.",
   "Маршрут от {active} до {selected} недоступен.": "No hay ruta de {active} a {selected}.",
-
   "Редактор звёздной карты": "Editor del mapa estelar",
   "Открыть редактор звёздной карты": "Abrir el editor del mapa estelar",
   "Редактор звёздной карты доступен только ведущему.": "El editor del mapa estelar solo está disponible para el GM.",
@@ -98,7 +97,6 @@
   "Сгенерировать скопление": "Generar cúmulo",
   "Загрузка…": "Cargando…",
   "Сохранённых скоплений пока нет. Нажмите «Экспорт», чтобы сохранить текущую карту.": "Aún no hay cúmulos guardados. Pulsa «Exportar» para guardar el mapa actual.",
-
   "Новая система": "Nuevo sistema",
   "Новая система {n}": "Nuevo sistema {n}",
   "Не удалось сохранить карту. Проверьте права ведущего и соединение.": "No se pudo guardar el mapa. Comprueba los permisos del GM y la conexión.",
@@ -153,7 +151,6 @@
   "Данные карты должны быть объектом.": "Los datos del mapa deben ser un objeto.",
   "Поле stars должно быть массивом.": "El campo stars debe ser una lista.",
   "Поле routes должно быть массивом.": "El campo routes debe ser una lista.",
-
   "Звёздная карта": "Mapa estelar",
   "Общие данные звёздной карты мира.": "Datos compartidos del mapa estelar del mundo.",
   "Положение звёздной сферы": "Posición de la esfera estelar",
@@ -161,7 +158,6 @@
   "Открыть звёздную сферу": "Abrir la Esfera Estelar",
   "Открывает трёхмерную карту звёздных путей.": "Abre el mapa tridimensional de rutas estelares.",
   "Доступно только ведущему.": "Solo disponible para el GM.",
-
   "Зафиксировать вид": "Fijar vista",
   "Снять фиксацию вида": "Liberar vista",
   "Прыжок": "Salto",
@@ -179,7 +175,6 @@
   "Прыжок совершён: «{from}» → «{to}». Сцена «{scene}» активирована.": "Salto realizado: «{from}» → «{to}». Escena «{scene}» activada.",
   "Прыжок совершён: «{from}» → «{to}».": "Salto realizado: «{from}» → «{to}».",
   "Не удалось совершить прыжок: {error}": "No se pudo realizar el salto: {error}",
-
   "сцена не назначена": "escena no asignada",
   "сцена «{scene}»": "escena «{scene}»",
   "Запрос на прыжок от игрока {player}: из системы «{from}».": "Solicitud de salto del jugador {player}: desde el sistema «{from}».",
@@ -196,7 +191,6 @@
   "Подтвердить прыжок": "Confirmar salto",
   "Отмена": "Cancelar",
   "Выберите, куда совершить прыжок.": "Elija a dónde saltar.",
-
   "Бурый карлик (Y)": "Enana marrón (Y)",
   "Белый карлик (D)": "Enana blanca (D)",
   "Спектральный класс второй звезды": "Clase espectral de la segunda estrella",
@@ -208,7 +202,6 @@
   "Сохранить скопление": "Guardar cúmulo",
   "Сохранить": "Guardar",
   "Укажите имя файла.": "Indique un nombre de archivo.",
-
   "Карточка астроинформации": "Tarjeta de astroinformación",
   "Добавить поле": "Añadir campo",
   "Отметьте поля, которые должны показываться в карточке системы.": "Marque los campos que deben mostrarse en la tarjeta del sistema.",
@@ -296,14 +289,11 @@
   "Масштаб звёзд · starDisplayScale": "Escala de estrellas · starDisplayScale",
   "Множитель размера всех звёзд и их компаньонов. Меняйте для читаемости карты.": "Multiplicador de tamaño de todas las estrellas y sus compañeras. Ajústelo para mejorar la lectura del mapa.",
   "Настройки модуля": "Ajustes del módulo",
-
   "Фокус на выделении": "Foco en la selección",
   "Центром вращения и приближения становится выбранная система — в сфере и в редакторе.": "El sistema seleccionado se convierte en el centro de rotación y zoom en la esfera y en el editor.",
   "Масштаб звёзд": "Escala de estrellas",
   "Индивидуальный размер этой звезды и её компаньона. Сохраняется в файле карты.": "Tamaño individual de esta estrella y su compañera. Se guarda en el archivo del mapa.",
-
   "Письменность генерации скоплений": "Escritura de los nombres de cúmulos",
-  "«Авто» использует латиницу для английского, испанского и китайского интерфейса и кириллицу для русского.": "«Auto» usa latín para las interfaces en inglés, español y chino, y cirílico para el ruso.",
   "Авто (по языку)": "Auto (según el idioma)",
   "Кириллица": "Cirílico",
   "Латиница": "Latino",
@@ -328,5 +318,10 @@
   "Тройная система": "Sistema triple",
   "{planets} (из них обитаема — {habitable})": "{planets} (habitables — {habitable})",
   "Порядок, видимость и добавленные поля будут применяться ко всем карточкам скопления. Значения полей останутся индивидуальными.": "El orden, la visibilidad y los campos añadidos se aplicarán a todas las fichas del cúmulo. Los valores de los campos seguirán siendo individuales.",
-  "Создаст папку сцен с именем скопления и по сцене для каждой звезды. Уже созданные и привязанные сцены переиспользуются, дубликаты не создаются.": "Crea una carpeta de escenas con el nombre del cúmulo y una escena por estrella. Las escenas existentes y vinculadas se reutilizan; no se crean duplicados."
+  "Создаст папку сцен с именем скопления и по сцене для каждой звезды. Уже созданные и привязанные сцены переиспользуются, дубликаты не создаются.": "Crea una carpeta de escenas con el nombre del cúmulo y una escena por estrella. Las escenas existentes y vinculadas se reutilizan; no se crean duplicados.",
+  "Плотность системы": "Densidad del sistema",
+  "Чем больше значение, тем плотнее звёзды двойной или тройной системы расположены друг к другу.": "Cuanto mayor sea el valor, más juntas estarán las estrellas de un sistema binario o triple.",
+  "Скрытая система": "Sistema oculto",
+  "Система не отображается в сфере игроков и не участвует в их маршрутах. В редакторе она остаётся видимой.": "El sistema no se muestra en el orbe de los jugadores y no participa en sus rutas. Sigue visible en el editor.",
+  "«Авто» использует латиницу для английского, испанского, португальского и китайского интерфейса и кириллицу для русского.": "«Auto» usa latín para las interfaces en inglés, español, portugués y chino, y cirílico para el ruso."
 }
