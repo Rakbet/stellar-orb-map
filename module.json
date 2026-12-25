@@ -30,6 +30,10 @@
   ],
   "url": "https://github.com/Rakbet/stellar-orb-map",
   "manifest": "https://github.com/Rakbet/stellar-orb-map/releases/latest/download/module.json",
+<<<<<<< Updated upstream
   "download": "https://github.com/Rakbet/stellar-orb-map/releases/download/v0.7.0/stellar-orb-map.zip",
+=======
+  "download": "https://github.com/Rakbet/stellar-orb-map/releases/download/v0.6.0-beta/stellar-orb-map.zip",
+>>>>>>> Stashed changes
   "flags": {}
 }
