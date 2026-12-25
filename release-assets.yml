@@ -1,0 +1,31 @@
+name: Build Release Assets
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare zip archive
+        run: |
+          mkdir -p dist
+          zip -r dist/stellar-orb-map.zip . -x ".git/*" ".github/*" "dist/*"
+
+      - name: Prepare manifest json
+        run: |
+          # Если module.json уже лежит в репозитории — просто копируем или обновляем версию
+          cp module.json dist/module.json
+
+      - name: Upload assets to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$TAG" dist/stellar-orb-map.zip dist/module.json --clobber
