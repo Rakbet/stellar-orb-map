@@ -334,5 +334,15 @@
   "Помехи": "Interferência",
   "Интенсивность искажений на сфере, когда скрытая система активна. Значение 0% отключает эффект.": "Intensidade dos efeitos no orbe enquanto o sistema oculto está ativo. 0% desativa o efeito.",
   "Показать, как видят игроки": "Mostrar como os jogadores veem",
-  "Показать вид мастера": "Mostrar visão do mestre"
+  "Показать вид мастера": "Mostrar visão do mestre",
+  "Настройки скопления": "Configurações do aglomerado",
+  "НАСТРОЙКИ СКОПЛЕНИЯ": "CONFIGURAÇÕES DO AGLOMERADO",
+  "Имя скопления и общие эффекты для всей карты на сфере игроков.": "Nome do aglomerado e efeitos compartilhados para todo o mapa no orbe dos jogadores.",
+  "ЭФФЕКТЫ СФЕРЫ": "EFEITOS DO ORBE",
+  "Глитчи": "Glitches",
+  "Искажение": "Distorção",
+  "Размытие": "Desfoque",
+  "Общие эффекты для всей карты на сфере игроков. Значение 0% отключает эффект.": "Efeitos compartilhados para todo o mapa no orbe dos jogadores. O valor 0% desativa o efeito.",
+  "Неизвестно": "Desconhecido",
+  "Система скрыта ведущим. Местоположение неизвестно.": "O sistema está oculto pelo mestre. Localização desconhecida."
 }

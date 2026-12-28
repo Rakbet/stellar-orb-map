@@ -334,5 +334,15 @@
   "Помехи": "Interferencias",
   "Интенсивность искажений на сфере, когда скрытая система активна. Значение 0% отключает эффект.": "Intensidad de los efectos en el orbe mientras el sistema oculto está activo. El 0 % desactiva el efecto.",
   "Показать, как видят игроки": "Mostrar como lo ven los jugadores",
-  "Показать вид мастера": "Mostrar vista del director"
+  "Показать вид мастера": "Mostrar vista del director",
+  "Настройки скопления": "Ajustes del cúmulo",
+  "НАСТРОЙКИ СКОПЛЕНИЯ": "AJUSTES DEL CÚMULO",
+  "Имя скопления и общие эффекты для всей карты на сфере игроков.": "Nombre del cúmulo y efectos comunes para todo el mapa en el orbe de los jugadores.",
+  "ЭФФЕКТЫ СФЕРЫ": "EFECTOS DEL ORBE",
+  "Глитчи": "Glitches",
+  "Искажение": "Distorsión",
+  "Размытие": "Desenfoque",
+  "Общие эффекты для всей карты на сфере игроков. Значение 0% отключает эффект.": "Efectos comunes para todo el mapa en el orbe de los jugadores. El valor 0% desactiva el efecto.",
+  "Неизвестно": "Desconocido",
+  "Система скрыта ведущим. Местоположение неизвестно.": "El sistema está oculto por el director de juego. Ubicación desconocida."
 }

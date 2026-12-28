@@ -334,5 +334,15 @@
   "Помехи": "Interference",
   "Интенсивность искажений на сфере, когда скрытая система активна. Значение 0% отключает эффект.": "Effect strength on the orb while the hidden system is active. 0% turns the effect off.",
   "Показать, как видят игроки": "Show as players see it",
-  "Показать вид мастера": "Show GM view"
+  "Показать вид мастера": "Show GM view",
+  "Настройки скопления": "Cluster settings",
+  "НАСТРОЙКИ СКОПЛЕНИЯ": "CLUSTER SETTINGS",
+  "Имя скопления и общие эффекты для всей карты на сфере игроков.": "Cluster name and shared effects for the whole map on the players' orb.",
+  "ЭФФЕКТЫ СФЕРЫ": "ORB EFFECTS",
+  "Глитчи": "Glitches",
+  "Искажение": "Distortion",
+  "Размытие": "Blur",
+  "Общие эффекты для всей карты на сфере игроков. Значение 0% отключает эффект.": "Shared effects for the whole map on the players' orb. 0% turns the effect off.",
+  "Неизвестно": "Unknown",
+  "Система скрыта ведущим. Местоположение неизвестно.": "The system is hidden by the GM. Location unknown."
 }
