@@ -322,6 +322,17 @@
   "Плотность системы": "System density",
   "Чем больше значение, тем плотнее звёзды двойной или тройной системы расположены друг к другу.": "The higher the value, the closer the stars of a binary or triple system are packed together.",
   "Скрытая система": "Hidden system",
-  "Система не отображается в сфере игроков и не участвует в их маршрутах. В редакторе она остаётся видимой.": "The system is not shown in the players' orb and does not participate in their routes. It remains visible in the editor.",
-  "«Авто» использует латиницу для английского, испанского, португальского и китайского интерфейса и кириллицу для русского.": "“Auto” uses Latin for English, Spanish, Portuguese and Chinese interfaces, and Cyrillic for Russian."
+  "Система скрыта от игроков и не участвует в их маршрутах. В редакторе она остаётся видимой, а на сфере игроков проявляется искажённой, только пока активна.": "The system is hidden from players and does not participate in their routes. It stays visible in the editor and appears distorted on the players' orb only while it is active.",
+  "«Авто» использует латиницу для английского, испанского, португальского и китайского интерфейса и кириллицу для русского.": "“Auto” uses Latin for English, Spanish, Portuguese and Chinese interfaces, and Cyrillic for Russian.",
+  "Особое поле": "Special field",
+  "Значение особого поля": "Special field value",
+  "Цвет фона особого поля": "Special field background colour",
+  "Красный фон": "Red background",
+  "Синий фон": "Blue background",
+  "Зелёный фон": "Green background",
+  "Расфокус": "Defocus",
+  "Помехи": "Interference",
+  "Интенсивность искажений на сфере, когда скрытая система активна. Значение 0% отключает эффект.": "Effect strength on the orb while the hidden system is active. 0% turns the effect off.",
+  "Показать, как видят игроки": "Show as players see it",
+  "Показать вид мастера": "Show GM view"
 }

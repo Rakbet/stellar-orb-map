@@ -322,6 +322,17 @@
   "Плотность системы": "Densidad del sistema",
   "Чем больше значение, тем плотнее звёзды двойной или тройной системы расположены друг к другу.": "Cuanto mayor sea el valor, más juntas estarán las estrellas de un sistema binario o triple.",
   "Скрытая система": "Sistema oculto",
-  "Система не отображается в сфере игроков и не участвует в их маршрутах. В редакторе она остаётся видимой.": "El sistema no se muestra en el orbe de los jugadores y no participa en sus rutas. Sigue visible en el editor.",
-  "«Авто» использует латиницу для английского, испанского, португальского и китайского интерфейса и кириллицу для русского.": "«Auto» usa latín para las interfaces en inglés, español, portugués y chino, y cirílico para el ruso."
+  "Система скрыта от игроков и не участвует в их маршрутах. В редакторе она остаётся видимой, а на сфере игроков проявляется искажённой, только пока активна.": "El sistema está oculto para los jugadores y no participa en sus rutas. Sigue visible en el editor y aparece distorsionado en el orbe de los jugadores solo mientras está activo.",
+  "«Авто» использует латиницу для английского, испанского, португальского и китайского интерфейса и кириллицу для русского.": "«Auto» usa latín para las interfaces en inglés, español, portugués y chino, y cirílico para el ruso.",
+  "Особое поле": "Campo especial",
+  "Значение особого поля": "Valor del campo especial",
+  "Цвет фона особого поля": "Color de fondo del campo especial",
+  "Красный фон": "Fondo rojo",
+  "Синий фон": "Fondo azul",
+  "Зелёный фон": "Fondo verde",
+  "Расфокус": "Desenfoque",
+  "Помехи": "Interferencias",
+  "Интенсивность искажений на сфере, когда скрытая система активна. Значение 0% отключает эффект.": "Intensidad de los efectos en el orbe mientras el sistema oculto está activo. El 0 % desactiva el efecto.",
+  "Показать, как видят игроки": "Mostrar como lo ven los jugadores",
+  "Показать вид мастера": "Mostrar vista del director"
 }

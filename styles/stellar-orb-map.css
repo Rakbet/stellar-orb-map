@@ -4036,3 +4036,298 @@
   opacity: 1;
   visibility: visible;
 }
+
+/* ==========================================================================
+   10. v0.7.5 — two-line cluster stats, hidden-system controls/effects,
+       special card field, stacked star types and the GM player-view eye
+   ========================================================================== */
+
+/* Cluster name on top; systems/routes beneath in a smaller gold-tinted font. */
+.som-editor .som-editor-toolbar .som-toolbar-meta .som-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+  white-space: nowrap;
+  line-height: 1.1;
+  text-overflow: clip;
+}
+
+.som-editor .som-toolbar-meta .som-stats-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: #f0d39b;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.012em;
+  text-overflow: ellipsis;
+}
+
+.som-editor .som-toolbar-meta .som-stats-counts {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: #b99c6d;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.014em;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+}
+
+/* Two intensity sliders directly below the "Hidden system" switch. */
+.som-editor .som-hidden-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 9px 10px 8px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 205, 120, 0.2);
+  background: rgba(8, 16, 28, 0.48);
+}
+
+.som-editor .som-hidden-effects[hidden] {
+  display: none !important;
+}
+
+.som-editor .som-hidden-effect {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.som-editor .som-hidden-effect-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  color: #dfc38e;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.025em;
+}
+
+.som-editor .som-hidden-effect-head output {
+  color: #ffd98a;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.som-editor .som-hidden-effect input[type="range"] {
+  width: 100%;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: #e7bd70;
+  cursor: pointer;
+}
+
+.som-editor .som-hidden-effects > small {
+  color: #718fae;
+  font-family: "Segoe UI", var(--som-font);
+  font-size: 9.5px;
+  font-weight: 400;
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+
+/* The special field is the first built-in row; its colour chips mirror the
+   red / blue / green pill backgrounds available on the orb card. */
+.som-editor .som-info-edit-row.is-special .som-info-edit-label {
+  color: #ffe0a6;
+}
+
+.som-editor .som-info-special-value {
+  flex: 1 1 100%;
+}
+
+.som-editor .som-special-colors {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 0;
+}
+
+.som-editor .som-special-color {
+  position: relative;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.34), inset 0 1px rgba(255, 255, 255, 0.25);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.som-editor .som-special-color.is-red {
+  background: radial-gradient(circle at 35% 28%, #f06a78, #a51f3d);
+}
+
+.som-editor .som-special-color.is-blue {
+  background: radial-gradient(circle at 35% 28%, #70baff, #205fb8);
+}
+
+.som-editor .som-special-color.is-green {
+  background: radial-gradient(circle at 35% 28%, #7be3a1, #1a8c56);
+}
+
+.som-editor .som-special-color:hover {
+  transform: scale(1.1);
+}
+
+.som-editor .som-special-color[aria-checked="true"] {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.24), 0 0 10px rgba(255, 255, 255, 0.25);
+}
+
+.som-editor .som-special-color:focus-visible {
+  outline: 2px solid #bce7ff;
+  outline-offset: 2px;
+}
+
+/* Star types in the editor card are a vertical plain list, aligned at the
+   left edge of the first type. */
+.som-editor .som-info-static.som-info-star-types {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.som-info-star-type {
+  display: block;
+}
+
+/* Orb astro-information card: the binary/triple types become a plain list.
+   Fixed label column + value column keeps every star exactly under the first. */
+.som-info-row.is-star-types {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 0.32em;
+  align-items: start;
+}
+
+.som-info-row.is-star-types .som-info-label {
+  white-space: nowrap;
+}
+
+.som-info-value.som-info-star-types {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* First card field: a pill like "Двойная система", with a configurable
+   red / blue / green background. Descendant overrides beat later theme rules. */
+.som-info-row.is-special {
+  display: inline-flex;
+  align-items: baseline;
+  align-self: flex-start;
+  gap: 0.3em;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.42;
+  letter-spacing: 0.012em;
+  overflow-wrap: anywhere;
+}
+
+.som-info-row.is-special .som-info-label {
+  flex: 0 0 auto;
+  color: inherit;
+  font-weight: 800;
+}
+
+.som-info-row.is-special .som-info-value {
+  min-width: 0;
+  color: inherit;
+}
+
+.som-info-row.is-special.is-special-red {
+  border-color: rgba(255, 143, 156, 0.7);
+  background: linear-gradient(135deg, rgba(132, 29, 48, 0.9), rgba(84, 16, 31, 0.88));
+  color: #ffe5e9;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.14), 0 2px 9px rgba(151, 29, 51, 0.26);
+}
+
+.som-info-row.is-special.is-special-blue {
+  border-color: rgba(136, 198, 255, 0.72);
+  background: linear-gradient(135deg, rgba(29, 86, 161, 0.9), rgba(15, 52, 108, 0.9));
+  color: #e3f2ff;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.14), 0 2px 9px rgba(26, 91, 174, 0.27);
+}
+
+.som-info-row.is-special.is-special-green {
+  border-color: rgba(116, 228, 160, 0.7);
+  background: linear-gradient(135deg, rgba(20, 109, 65, 0.9), rgba(11, 67, 43, 0.9));
+  color: #e0ffec;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.14), 0 2px 9px rgba(18, 114, 68, 0.26);
+}
+
+/* Editor: hidden systems and all routes touching them are dimmed, not removed. */
+.stellar-orb-map .som-star-label.is-hidden-shaded {
+  opacity: 0.46;
+  color: #9dafc4;
+  border-color: rgba(154, 172, 195, 0.28);
+  border-style: dashed;
+  background: rgba(10, 19, 34, 0.68);
+  filter: saturate(0.48);
+  box-shadow: none;
+}
+
+.som-orb .som-star-label.is-hidden-signal.is-active {
+  text-shadow: -1.5px 0 rgba(255, 82, 106, 0.74), 1.5px 0 rgba(91, 207, 255, 0.76);
+  animation: som-hidden-signal-label 1.9s steps(2, end) infinite;
+}
+
+@keyframes som-hidden-signal-label {
+  0%, 86%, 100% { opacity: 1; filter: none; }
+  88% { opacity: 0.72; filter: blur(0.45px); }
+  92% { opacity: 0.94; filter: none; }
+  95% { opacity: 0.8; filter: blur(0.3px); }
+}
+
+/* GM-only eye on the orb rim. */
+.som-orb .som-orb-button[hidden] {
+  display: none !important;
+}
+
+.som-orb .som-orb-eye {
+  left: 59.4%;
+  top: 5.5%;
+}
+
+.som-orb .som-orb-eye.is-active,
+.som-orb .som-orb-eye.is-active:hover {
+  opacity: 1;
+  color: #ffe6ad;
+  border-color: rgba(255, 216, 132, 0.92);
+  background: radial-gradient(circle at 35% 25%, rgba(139, 105, 39, 0.97), rgba(35, 26, 11, 0.97));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4), inset 0 1px rgba(255, 255, 255, 0.25), 0 0 18px rgba(255, 196, 85, 0.44);
+}
+
+.som-orb.is-player-preview .som-orb-viewport {
+  filter: saturate(0.96);
+}
