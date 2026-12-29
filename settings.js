@@ -1,5 +1,5 @@
 /**
- * Stellar Orb Map — module settings (v0.4.0).
+ * Stellar Orb Map — module settings (v0.8.0).
  *
  * This ES module has no external dependencies: it only imports the local
  * themes.js. It is the single place where module settings are declared and is
@@ -14,6 +14,12 @@
  *   • showInfoCard        — show/hide the astro-information card in the orb
  *   • focusOnSelection    — orbit/zoom around the selected system
  *   • generatorScript     — "auto" | "cyrillic" | "latin" for cluster names
+ *   • sceneBackground     — default background image for "Create and bind scenes"
+ *   • sceneBackgroundColor— default scene background colour (#rrggbb)
+ *   • sceneGridOpacity    — default grid opacity (0…1)
+ *   • scenePadding        — default scene padding (0…0.5)
+ *   • sceneTokenVision    — default token vision (off)
+ *   • sceneGlobalLight    — default global illumination (on)
  *
  * The settings window is available from the editor toolbar button and from a
  * menu entry in Foundry's "Configure Settings" (game.settings.registerMenu).
@@ -33,7 +39,42 @@ export const MODULE_SETTING_KEYS = Object.freeze({
   showInfoCard: "showInfoCard",
   focusOnSelection: "focusOnSelection",
   generatorScript: "generatorScript",
+  sceneBackground: "sceneBackground",
+  sceneBackgroundColor: "sceneBackgroundColor",
+  sceneGridOpacity: "sceneGridOpacity",
+  scenePadding: "scenePadding",
+  sceneTokenVision: "sceneTokenVision",
+  sceneGlobalLight: "sceneGlobalLight",
 });
+
+/**
+ * Defaults used by "Создать и привязать сцены". The background is stored as a
+ * short module-relative path for readability in the settings field;
+ * resolveSceneBackgroundPath() expands it to Foundry's module data path.
+ */
+export const DEFAULT_SCENE_DEFAULTS = Object.freeze({
+  background: "resources/star_system_background.jpg",
+  backgroundColor: "#0e0e20",
+  gridOpacity: 0,
+  padding: 0,
+  tokenVision: false,
+  globalLight: true,
+});
+
+/** The keys of the six world-scoped scene-default settings. */
+export const SCENE_SETTING_KEYS = Object.freeze({
+  background: MODULE_SETTING_KEYS.sceneBackground,
+  backgroundColor: MODULE_SETTING_KEYS.sceneBackgroundColor,
+  gridOpacity: MODULE_SETTING_KEYS.sceneGridOpacity,
+  padding: MODULE_SETTING_KEYS.scenePadding,
+  tokenVision: MODULE_SETTING_KEYS.sceneTokenVision,
+  globalLight: MODULE_SETTING_KEYS.sceneGlobalLight,
+});
+
+export const SCENE_GRID_OPACITY_MIN = 0;
+export const SCENE_GRID_OPACITY_MAX = 1;
+export const SCENE_PADDING_MIN = 0;
+export const SCENE_PADDING_MAX = 0.5;
 
 export const DEFAULT_MODULE_SETTINGS = Object.freeze({
   language: "auto",
@@ -43,6 +84,7 @@ export const DEFAULT_MODULE_SETTINGS = Object.freeze({
   showInfoCard: true,
   focusOnSelection: false,
   generatorScript: "auto",
+  sceneDefaults: DEFAULT_SCENE_DEFAULTS,
 });
 
 export const FREE_FLIGHT_RANGE_MIN = 0.1;
@@ -65,6 +107,14 @@ function t(text, params) {
   } catch {
     return String(text);
   }
+}
+
+function escapeAttribute(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 }
 
 /** main.ts subscribes here to refresh the orb/editor when a setting changes. */
@@ -91,6 +141,91 @@ export function clampFreeFlightRange(value) {
   return clampNumber(value, fallback, FREE_FLIGHT_RANGE_MIN, FREE_FLIGHT_RANGE_MAX);
 }
 
+/** Clamp a number to the given range, using the fallback for non-numeric input. */
+function clampSceneNumber(value, fallback, min, max) {
+  const number = typeof value === "number" ? value : (typeof value === "string" && value.trim() !== "" ? Number(value) : NaN);
+  if (!Number.isFinite(number)) return fallback;
+  return Math.min(max, Math.max(min, number));
+}
+
+/** Normalize the default scene background path shown in the settings field. */
+export function normalizeSceneBackground(value) {
+  if (typeof value !== "string") return DEFAULT_SCENE_DEFAULTS.background;
+  const trimmed = value.trim().slice(0, 512);
+  return trimmed || DEFAULT_SCENE_DEFAULTS.background;
+}
+
+/**
+ * Turn the user-facing image path into a Foundry data path. FilePicker
+ * returns full paths such as modules/<id>/... or worlds/<world>/...; those are
+ * kept as-is. The short default resources/... is resolved inside this module.
+ */
+export function resolveSceneBackgroundPath(value) {
+  const path = normalizeSceneBackground(value);
+  if (/^(?:modules|worlds|systems|assets|data|https?:|data:|blob:|\/)/i.test(path)) return path;
+  return `modules/${MODULE_ID}/${path.replace(/^\.?\//, "")}`;
+}
+
+/** Normalize a scene background colour to lowercase #rrggbb. */
+export function normalizeSceneBackgroundColor(value) {
+  if (typeof value !== "string") return DEFAULT_SCENE_DEFAULTS.backgroundColor;
+  let color = value.trim().toLowerCase();
+  if (/^#[0-9a-f]{3}$/.test(color)) color = `#${color[1]}${color[1]}${color[2]}${color[2]}${color[3]}${color[3]}`;
+  return /^#[0-9a-f]{6}$/.test(color) ? color : DEFAULT_SCENE_DEFAULTS.backgroundColor;
+}
+
+/** Clamp the default grid opacity to 0…1 (0 means an invisible grid). */
+export function normalizeSceneGridOpacity(value) {
+  return clampSceneNumber(value, DEFAULT_SCENE_DEFAULTS.gridOpacity, SCENE_GRID_OPACITY_MIN, SCENE_GRID_OPACITY_MAX);
+}
+
+/** Clamp the default scene padding to 0…0.5. */
+export function normalizeScenePadding(value) {
+  return clampSceneNumber(value, DEFAULT_SCENE_DEFAULTS.padding, SCENE_PADDING_MIN, SCENE_PADDING_MAX);
+}
+
+/** Coerce a boolean-like setting value without treating the string "false" as true. */
+function sceneBoolean(value, fallback) {
+  if (typeof value === "boolean") return value;
+  if (value === "true" || value === 1) return true;
+  if (value === "false" || value === 0) return false;
+  return fallback;
+}
+
+/** Coerce untrusted data into a complete set of scene defaults. */
+export function normalizeSceneDefaults(raw) {
+  const source = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  return {
+    background: normalizeSceneBackground(source.background ?? source.backgroundSrc ?? source.sceneBackground),
+    backgroundColor: normalizeSceneBackgroundColor(source.backgroundColor ?? source.color ?? source.sceneBackgroundColor),
+    gridOpacity: normalizeSceneGridOpacity(source.gridOpacity ?? source.gridAlpha ?? source.sceneGridOpacity),
+    padding: normalizeScenePadding(source.padding ?? source.scenePadding),
+    tokenVision: sceneBoolean(source.tokenVision ?? source.sceneTokenVision, DEFAULT_SCENE_DEFAULTS.tokenVision),
+    globalLight: sceneBoolean(source.globalLight ?? source.sceneGlobalLight, DEFAULT_SCENE_DEFAULTS.globalLight),
+  };
+}
+
+/** Read the world's six scene-default settings with safe built-in fallbacks. */
+export function getSceneDefaults() {
+  const g = globalThis.game;
+  const read = (key, fallback) => {
+    try {
+      const value = g?.settings?.get?.(MODULE_ID, key);
+      return value === undefined || value === null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  };
+  return normalizeSceneDefaults({
+    background: read(MODULE_SETTING_KEYS.sceneBackground, DEFAULT_SCENE_DEFAULTS.background),
+    backgroundColor: read(MODULE_SETTING_KEYS.sceneBackgroundColor, DEFAULT_SCENE_DEFAULTS.backgroundColor),
+    gridOpacity: read(MODULE_SETTING_KEYS.sceneGridOpacity, DEFAULT_SCENE_DEFAULTS.gridOpacity),
+    padding: read(MODULE_SETTING_KEYS.scenePadding, DEFAULT_SCENE_DEFAULTS.padding),
+    tokenVision: read(MODULE_SETTING_KEYS.sceneTokenVision, DEFAULT_SCENE_DEFAULTS.tokenVision),
+    globalLight: read(MODULE_SETTING_KEYS.sceneGlobalLight, DEFAULT_SCENE_DEFAULTS.globalLight),
+  });
+}
+
 /** Read all module settings with safe defaults (works before/without Foundry). */
 export function getModuleSettings() {
   const g = globalThis.game;
@@ -105,6 +240,7 @@ export function getModuleSettings() {
   const rawLanguage = String(read(MODULE_SETTING_KEYS.language, DEFAULT_MODULE_SETTINGS.language));
   const rawGeneratorScript = String(read(MODULE_SETTING_KEYS.generatorScript, DEFAULT_MODULE_SETTINGS.generatorScript));
   const appearance = resolveAppearance(read(MODULE_SETTING_KEYS.appearance, DEFAULT_MODULE_SETTINGS.appearance)).key;
+  const sceneDefaults = getSceneDefaults();
   return {
     language: LANGUAGES.includes(rawLanguage) ? rawLanguage : "auto",
     appearance,
@@ -113,6 +249,7 @@ export function getModuleSettings() {
     showInfoCard: read(MODULE_SETTING_KEYS.showInfoCard, DEFAULT_MODULE_SETTINGS.showInfoCard) !== false,
     focusOnSelection: read(MODULE_SETTING_KEYS.focusOnSelection, DEFAULT_MODULE_SETTINGS.focusOnSelection) === true,
     generatorScript: GENERATOR_SCRIPTS.includes(rawGeneratorScript) ? rawGeneratorScript : "auto",
+    sceneDefaults,
   };
 }
 
@@ -206,6 +343,60 @@ export function registerModuleSettings(trFn) {
       type: stringField,
       default: DEFAULT_MODULE_SETTINGS.generatorScript,
     },
+    {
+      key: MODULE_SETTING_KEYS.sceneBackground,
+      name: t("Фоновое изображение"),
+      hint: t("Изображение, назначаемое новым сценам при создании."),
+      scope: "world",
+      config: false,
+      type: stringField,
+      default: DEFAULT_SCENE_DEFAULTS.background,
+    },
+    {
+      key: MODULE_SETTING_KEYS.sceneBackgroundColor,
+      name: t("Цвет фона"),
+      hint: t("Цвет фона новых сцен в формате #rrggbb."),
+      scope: "world",
+      config: false,
+      type: stringField,
+      default: DEFAULT_SCENE_DEFAULTS.backgroundColor,
+    },
+    {
+      key: MODULE_SETTING_KEYS.sceneGridOpacity,
+      name: t("Непрозрачность сетки"),
+      hint: t("Непрозрачность сетки новых сцен: от 0 до 1."),
+      scope: "world",
+      config: false,
+      type: numberField({ nullable: false, min: SCENE_GRID_OPACITY_MIN, max: SCENE_GRID_OPACITY_MAX, step: 0.01 }),
+      default: DEFAULT_SCENE_DEFAULTS.gridOpacity,
+    },
+    {
+      key: MODULE_SETTING_KEYS.scenePadding,
+      name: t("Процент отступа"),
+      hint: t("Отступ (padding) новых сцен: от 0 до 0,5."),
+      scope: "world",
+      config: false,
+      type: numberField({ nullable: false, min: SCENE_PADDING_MIN, max: SCENE_PADDING_MAX, step: 0.01 }),
+      default: DEFAULT_SCENE_DEFAULTS.padding,
+    },
+    {
+      key: MODULE_SETTING_KEYS.sceneTokenVision,
+      name: t("Зрение токенов"),
+      hint: t("Включать зрение токенов у новых сцен."),
+      scope: "world",
+      config: false,
+      type: booleanField,
+      default: DEFAULT_SCENE_DEFAULTS.tokenVision,
+    },
+    {
+      key: MODULE_SETTING_KEYS.sceneGlobalLight,
+      name: t("Глобальное освещение"),
+      hint: t("Включать глобальное освещение у новых сцен."),
+      scope: "world",
+      config: false,
+      type: booleanField,
+      default: DEFAULT_SCENE_DEFAULTS.globalLight,
+    },
   ];
 
   for (const definition of definitions) {
@@ -224,7 +415,7 @@ export function registerModuleSettings(trFn) {
     settings.registerMenu(MODULE_ID, "settingsMenu", {
       name: t("Настройки звёздной сферы"),
       label: t("Открыть настройки"),
-      hint: t("Язык, цветовое оформление, свободный перелёт и карточка информации системы."),
+      hint: t("Язык, цветовое оформление, свободный перелёт, карточка информации и настройки сцен."),
       icon: "fa-solid fa-sliders",
       type: SettingsApp,
       restricted: false,
@@ -242,7 +433,9 @@ let settingsAppInstance = null;
  * ApplicationV2 window with all module options. It is opened by the gear
  * button in the map editor and by Foundry's settings menu entry.
  */
-export class SettingsApp extends foundry.applications.api.ApplicationV2 {
+const ApplicationV2 = globalThis.foundry?.applications?.api?.ApplicationV2 ?? class {};
+
+export class SettingsApp extends ApplicationV2 {
   static DEFAULT_OPTIONS = {
     id: "stellar-orb-map-settings",
     tag: "div",
@@ -296,7 +489,7 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
       <form class="som-settings-form" data-ref="form" novalidate>
         <header class="som-settings-hero">
           <h2 class="som-settings-heading">${t("Настройки звёздной сферы")}</h2>
-          <p class="som-settings-lead">${t("Язык, оформление, свободный перелёт и карточка информации системы.")}</p>
+          <p class="som-settings-lead">${t("Язык, цветовое оформление, свободный перелёт, карточка информации и настройки сцен.")}</p>
         </header>
         <div class="som-settings-scroll">
           <section class="som-settings-section">
@@ -364,6 +557,66 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
             <p class="som-settings-note">${t("Если между выбранными системами нет цепочки трасс, но расстояние между ними не больше дальности, карта строит прямой путь свободного перелёта.")}</p>
             ${isGM ? "" : `<p class="som-settings-note is-restricted">${t("Свободный перелёт может менять только ведущий.")}</p>`}
           </section>
+
+          <section class="som-settings-section som-scene-defaults" data-ref="sceneDefaultsSection">
+            <h3 class="som-settings-section-title">${t("Создать и привязать сцены")}</h3>
+            <p class="som-settings-note som-scene-defaults-note">${t("Параметры, которые получат сцены при нажатии «Создать и привязать сцены». Уже существующие сцены не изменяются.")}</p>
+            <div class="som-setting-row som-scene-background-row">
+              <span class="som-setting-copy">
+                <strong>${t("Фоновое изображение")}</strong>
+                <small>${t("Укажите файл изображения для фона новых сцен.")}</small>
+              </span>
+              <span class="som-scene-file-control">
+                <input type="text" class="som-setting-path" id="som-scene-background-path" data-setting="sceneBackground" value="${escapeAttribute(current.sceneDefaults.background)}" maxlength="512" autocomplete="off" spellcheck="false" aria-label="${t("Фоновое изображение")}"${isGM ? "" : " disabled"}>
+                <button type="button" class="som-scene-file-button" data-ref="sceneBackgroundButton" aria-label="${t("Выбрать файл")}" title="${t("Выбрать файл")}"${isGM ? "" : " disabled"}>${t("Выбрать файл")}</button>
+              </span>
+            </div>
+            <div class="som-setting-row som-setting-color-row">
+              <span class="som-setting-copy">
+                <strong>${t("Цвет фона")}</strong>
+                <small>${t("Цвет фона новых сцен в формате #rrggbb.")}</small>
+              </span>
+              <span class="som-scene-color-control">
+                <input type="color" class="som-setting-color" data-setting="sceneBackgroundColor" value="${current.sceneDefaults.backgroundColor}" aria-label="${t("Цвет фона")}"${isGM ? "" : " disabled"}>
+                <output class="som-scene-value" data-ref="sceneBackgroundColorValue">${current.sceneDefaults.backgroundColor}</output>
+              </span>
+            </div>
+            <label class="som-setting-row som-setting-range-row">
+              <span class="som-setting-copy">
+                <strong>${t("Непрозрачность сетки")}</strong>
+                <small>${t("Прозрачность сетки новых сцен: от 0 до 1.")}</small>
+              </span>
+              <span class="som-setting-range-control">
+                <input type="range" class="som-setting-range" id="som-scene-grid-opacity" data-setting="sceneGridOpacity" min="${SCENE_GRID_OPACITY_MIN}" max="${SCENE_GRID_OPACITY_MAX}" step="0.01" value="${current.sceneDefaults.gridOpacity}" aria-label="${t("Непрозрачность сетки")}"${isGM ? "" : " disabled"}>
+                <output class="som-setting-range-value" data-ref="sceneGridOpacityValue" for="som-scene-grid-opacity">${current.sceneDefaults.gridOpacity}</output>
+              </span>
+            </label>
+            <label class="som-setting-row som-setting-range-row">
+              <span class="som-setting-copy">
+                <strong>${t("Процент отступа")}</strong>
+                <small>${t("Отступ новых сцен: от 0 до 0,5.")}</small>
+              </span>
+              <span class="som-setting-range-control">
+                <input type="range" class="som-setting-range" id="som-scene-padding" data-setting="scenePadding" min="${SCENE_PADDING_MIN}" max="${SCENE_PADDING_MAX}" step="0.01" value="${current.sceneDefaults.padding}" aria-label="${t("Процент отступа")}"${isGM ? "" : " disabled"}>
+                <output class="som-setting-range-value" data-ref="scenePaddingValue" for="som-scene-padding">${current.sceneDefaults.padding}</output>
+              </span>
+            </label>
+            <label class="som-setting-toggle-row">
+              <span class="som-setting-copy">
+                <strong>${t("Зрение токенов")}</strong>
+                <small>${t("Включать зрение токенов у новых сцен.")}</small>
+              </span>
+              <input type="checkbox" class="som-setting-checkbox" data-setting="sceneTokenVision" role="switch"${current.sceneDefaults.tokenVision ? " checked" : ""} aria-label="${t("Зрение токенов")}"${isGM ? "" : " disabled"}>
+            </label>
+            <label class="som-setting-toggle-row">
+              <span class="som-setting-copy">
+                <strong>${t("Глобальное освещение")}</strong>
+                <small>${t("Включать глобальное освещение у новых сцен.")}</small>
+              </span>
+              <input type="checkbox" class="som-setting-checkbox" data-setting="sceneGlobalLight" role="switch"${current.sceneDefaults.globalLight ? " checked" : ""} aria-label="${t("Глобальное освещение")}"${isGM ? "" : " disabled"}>
+            </label>
+            ${isGM ? "" : `<p class="som-settings-note is-restricted">${t("Настройки сцен может менять только ведущий.")}</p>`}
+          </section>
           <div class="som-settings-error" data-ref="error" role="alert" hidden></div>
         </div>
         <footer class="som-settings-footer">
@@ -404,6 +657,16 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
     const freeFlight = root.querySelector('[data-setting="freeFlight"]');
     const range = root.querySelector('[data-setting="freeFlightRange"]');
     const rangeRow = root.querySelector('[data-ref="freeFlightRangeRow"]');
+    const sceneBackground = root.querySelector('[data-setting="sceneBackground"]');
+    const sceneBackgroundColor = root.querySelector('[data-setting="sceneBackgroundColor"]');
+    const sceneGridOpacity = root.querySelector('[data-setting="sceneGridOpacity"]');
+    const scenePadding = root.querySelector('[data-setting="scenePadding"]');
+    const sceneTokenVision = root.querySelector('[data-setting="sceneTokenVision"]');
+    const sceneGlobalLight = root.querySelector('[data-setting="sceneGlobalLight"]');
+    const sceneBackgroundButton = root.querySelector('[data-ref="sceneBackgroundButton"]');
+    const sceneBackgroundColorValue = root.querySelector('[data-ref="sceneBackgroundColorValue"]');
+    const sceneGridOpacityValue = root.querySelector('[data-ref="sceneGridOpacityValue"]');
+    const scenePaddingValue = root.querySelector('[data-ref="scenePaddingValue"]');
     const errorBox = root.querySelector('[data-ref="error"]');
     const swatch = root.querySelector('[data-ref="appearanceSwatch"]');
     const caption = root.querySelector('[data-ref="appearanceLabel"]');
@@ -418,10 +681,29 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
       if (swatch) swatch.style.setProperty("--som-preview-color", resolved.accent);
       if (caption) caption.textContent = resolved.kind === "scheme" ? t(resolved.label) : resolved.label;
     };
+    const updateScenePreviews = () => {
+      if (sceneBackgroundColorValue) {
+        sceneBackgroundColorValue.textContent = normalizeSceneBackgroundColor(sceneBackgroundColor?.value);
+      }
+      if (sceneGridOpacityValue) {
+        sceneGridOpacityValue.textContent = String(normalizeSceneGridOpacity(sceneGridOpacity?.value));
+      }
+      if (scenePaddingValue) {
+        scenePaddingValue.textContent = String(normalizeScenePadding(scenePadding?.value));
+      }
+    };
     freeFlight?.addEventListener("change", updateRangeVisibility);
     appearance?.addEventListener("change", updatePreview);
+    for (const control of [sceneBackgroundColor, sceneGridOpacity, scenePadding]) {
+      control?.addEventListener("input", updateScenePreviews);
+      control?.addEventListener("change", updateScenePreviews);
+    }
+    sceneBackgroundButton?.addEventListener("click", () => {
+      void this.pickSceneBackground(sceneBackground);
+    });
     updateRangeVisibility();
     updatePreview();
+    updateScenePreviews();
 
     root.querySelector('[data-ref="cancel"]')?.addEventListener("click", (event) => {
       event.preventDefault();
@@ -430,9 +712,44 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
 
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
-      void this.saveSettings({ language, generatorScript, appearance, showInfoCard, focusOnSelection, freeFlight, range, errorBox, isGM });
+      void this.saveSettings({
+        language, generatorScript, appearance, showInfoCard, focusOnSelection, freeFlight, range,
+        sceneBackground, sceneBackgroundColor, sceneGridOpacity, scenePadding, sceneTokenVision, sceneGlobalLight,
+        errorBox, isGM,
+      });
     });
     this.setupWindowControls();
+  }
+
+  /**
+   * Open Foundry's standard image FilePicker for the background field. The
+   * callback receives the data-root-relative path (for example
+   * modules/stellar-orb-map/resources/star_system_background.jpg).
+   */
+  async pickSceneBackground(input) {
+    if (!input || input.disabled) return;
+    const Picker = globalThis.foundry?.applications?.apps?.FilePicker?.implementation;
+    if (typeof Picker !== "function") {
+      input.focus?.();
+      input.select?.();
+      return;
+    }
+    try {
+      const current = resolveSceneBackgroundPath(input.value);
+      const picker = new Picker({
+        type: "image",
+        current,
+        callback: (path) => {
+          if (typeof path !== "string" || !path.trim()) return;
+          input.value = path.trim();
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        },
+      });
+      if (typeof picker?.browse === "function") await picker.browse();
+      else if (typeof picker?.render === "function") await picker.render({ force: true });
+    } catch (error) {
+      console.error(`[${MODULE_ID}] Не удалось открыть выбор фона сцены.`, error);
+    }
   }
 
   /** Explicit inline-SVG title-bar buttons: detach window and close window. */
@@ -487,7 +804,11 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
   }
 
   async saveSettings(controls) {
-    const { language, generatorScript, appearance, showInfoCard, focusOnSelection, freeFlight, range, errorBox, isGM } = controls;
+    const {
+      language, generatorScript, appearance, showInfoCard, focusOnSelection, freeFlight, range,
+      sceneBackground, sceneBackgroundColor, sceneGridOpacity, scenePadding, sceneTokenVision, sceneGlobalLight,
+      errorBox, isGM,
+    } = controls;
     const showError = (message) => {
       if (!errorBox) return;
       errorBox.textContent = message;
@@ -498,6 +819,12 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
       errorBox.textContent = "";
     }
     let rangeValue = FREE_FLIGHT_RANGE_MIN;
+    let sceneBackgroundValue = DEFAULT_SCENE_DEFAULTS.background;
+    let sceneBackgroundColorValue = DEFAULT_SCENE_DEFAULTS.backgroundColor;
+    let sceneGridOpacityValue = DEFAULT_SCENE_DEFAULTS.gridOpacity;
+    let scenePaddingValue = DEFAULT_SCENE_DEFAULTS.padding;
+    let sceneTokenVisionValue = DEFAULT_SCENE_DEFAULTS.tokenVision;
+    let sceneGlobalLightValue = DEFAULT_SCENE_DEFAULTS.globalLight;
     if (isGM) {
       const rawRange = Number(String(range?.value ?? "").replace(",", "."));
       if (!Number.isFinite(rawRange) || rawRange <= 0) {
@@ -510,6 +837,17 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
         return;
       }
       rangeValue = clampFreeFlightRange(rawRange);
+      if (sceneBackground && !String(sceneBackground.value ?? "").trim()) {
+        showError(t("Укажите путь к фоновому изображению сцены."));
+        sceneBackground.focus?.();
+        return;
+      }
+      sceneBackgroundValue = normalizeSceneBackground(sceneBackground?.value);
+      sceneBackgroundColorValue = normalizeSceneBackgroundColor(sceneBackgroundColor?.value);
+      sceneGridOpacityValue = normalizeSceneGridOpacity(sceneGridOpacity?.value);
+      scenePaddingValue = normalizeScenePadding(scenePadding?.value);
+      sceneTokenVisionValue = sceneTokenVision?.checked === true;
+      sceneGlobalLightValue = sceneGlobalLight?.checked === true;
     }
 
     const current = getModuleSettings();
@@ -523,6 +861,25 @@ export class SettingsApp extends foundry.applications.api.ApplicationV2 {
     if (isGM) {
       if (freeFlight && freeFlight.checked !== current.freeFlight) updates.push(["freeFlight", freeFlight.checked]);
       if (Math.abs(rangeValue - current.freeFlightRange) > 1e-9) updates.push(["freeFlightRange", rangeValue]);
+      const scene = current.sceneDefaults;
+      if (sceneBackground && sceneBackgroundValue !== scene.background) {
+        updates.push([MODULE_SETTING_KEYS.sceneBackground, sceneBackgroundValue]);
+      }
+      if (sceneBackgroundColor && sceneBackgroundColorValue !== scene.backgroundColor) {
+        updates.push([MODULE_SETTING_KEYS.sceneBackgroundColor, sceneBackgroundColorValue]);
+      }
+      if (sceneGridOpacity && Math.abs(sceneGridOpacityValue - scene.gridOpacity) > 1e-9) {
+        updates.push([MODULE_SETTING_KEYS.sceneGridOpacity, sceneGridOpacityValue]);
+      }
+      if (scenePadding && Math.abs(scenePaddingValue - scene.padding) > 1e-9) {
+        updates.push([MODULE_SETTING_KEYS.scenePadding, scenePaddingValue]);
+      }
+      if (sceneTokenVision && sceneTokenVisionValue !== scene.tokenVision) {
+        updates.push([MODULE_SETTING_KEYS.sceneTokenVision, sceneTokenVisionValue]);
+      }
+      if (sceneGlobalLight && sceneGlobalLightValue !== scene.globalLight) {
+        updates.push([MODULE_SETTING_KEYS.sceneGlobalLight, sceneGlobalLightValue]);
+      }
     }
 
     try {
