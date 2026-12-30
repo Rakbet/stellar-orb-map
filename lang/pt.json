@@ -372,5 +372,16 @@
   "Отражательная и тёмная туманность": "Nebulosa de reflexão e escura",
   "Планетарная туманность и остаток сверхновой": "Nebulosa planetária e remanescente de supernova",
   "Планетарная туманность / остаток сверхновой": "Nebulosa planetária / remanescente de supernova",
-  "Протопланетный диск": "Disco protoplanetário"
+  "Протопланетный диск": "Disco protoplanetário",
+  "Язык, цветовое оформление, свободный перелёт, карточка информации и фокус на выделении.": "Idioma, tema de cores, voo livre, cartão de informações e foco na seleção.",
+  "Включить эффекты": "Ativar efeitos",
+  "Включать или отключать выбранные эффекты сферы": "Ativar ou desativar os efeitos selecionados da esfera",
+  "Добавить ещё одно особое поле в карточку системы и перейти к его значению": "Adicionar outro campo especial ao cartão do sistema e ir para o seu valor",
+  "Удалить особое поле": "Excluir campo especial",
+  "Достигнут предел особых полей карточки.": "O limite de campos especiais do cartão foi atingido.",
+  "Имя скопления, общие эффекты для всей карты на сфере игроков и создание сцен.": "Nome do agrupamento, efeitos compartilhados para todo o mapa na esfera dos jogadores e criação de cenas.",
+  "Запрос на прыжок отклонён: исходная система или цель не найдены.": "Pedido de salto recusado: o sistema de origem ou o destino não foi encontrado.",
+  "Исходная система или цель прыжка не найдены.": "O sistema de origem ou o destino do salto não foi encontrado.",
+  "Ведущий отменил прыжок.": "O GM cancelou o salto.",
+  "Не удалось открыть окно подтверждения прыжка.": "Não foi possível abrir a janela de confirmação do salto."
 }

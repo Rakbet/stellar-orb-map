@@ -372,5 +372,16 @@
   "Отражательная и тёмная туманность": "Reflection and dark nebula",
   "Планетарная туманность и остаток сверхновой": "Planetary nebula and supernova remnant",
   "Планетарная туманность / остаток сверхновой": "Planetary nebula / supernova remnant",
-  "Протопланетный диск": "Protoplanetary disk"
+  "Протопланетный диск": "Protoplanetary disk",
+  "Язык, цветовое оформление, свободный перелёт, карточка информации и фокус на выделении.": "Language, color theme, free flight, information card and focus on selection.",
+  "Включить эффекты": "Enable effects",
+  "Включать или отключать выбранные эффекты сферы": "Turn the selected orb effects on or off",
+  "Добавить ещё одно особое поле в карточку системы и перейти к его значению": "Add another special field to the system card and jump to its value",
+  "Удалить особое поле": "Delete special field",
+  "Достигнут предел особых полей карточки.": "The limit of special card fields has been reached.",
+  "Имя скопления, общие эффекты для всей карты на сфере игроков и создание сцен.": "Cluster name, shared effects for the whole map on the players' orb and scene creation.",
+  "Запрос на прыжок отклонён: исходная система или цель не найдены.": "Jump request declined: the source system or destination was not found.",
+  "Исходная система или цель прыжка не найдены.": "The jump source system or destination was not found.",
+  "Ведущий отменил прыжок.": "The GM cancelled the jump.",
+  "Не удалось открыть окно подтверждения прыжка.": "Could not open the jump confirmation window."
 }
